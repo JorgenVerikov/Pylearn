@@ -7,3 +7,4 @@
 
 ## Menunggu persetujuan
 - (kosong)
+- 2026-12-12: repo asli hanya memfokuskan jalur setelah pilih tingkat; sesuai AGENTS.md bagian 2, Menengah/Mahir langsung membuka ujian.

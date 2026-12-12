@@ -69,3 +69,8 @@ VerticalScroll { scrollbar-size-vertical: 1; scrollbar-background: $background; 
 .body TextArea { height: 10; margin-bottom: 1; }
 .body Button { margin-bottom: 1; }
 .tokens { height: auto; layout: grid; grid-size: 4; grid-rows: 3; grid-gutter: 0 1; }
+
+#home, #book, #gear { height: 1fr; }
+#book, #gear { padding: 0 2; }
+#book Static, #gear Static { margin: 1 0; }
+.topic { width: 100%; }

@@ -2,9 +2,12 @@ from pathlib import Path
 
 from textual.app import App
 
+from pylearn_tui.content.loader import load_lesson
 from pylearn_tui.services import store
+from pylearn_tui.ui.screens.exam import ExamScreen
 from pylearn_tui.ui.screens.main import MainScreen
-from pylearn_tui.ui.theme import DARK, NAMES
+from pylearn_tui.ui.screens.onboarding import OnboardingScreen
+from pylearn_tui.ui.theme import NAMES, themes
 
 
 class PylearnApp(App):
@@ -17,9 +20,36 @@ class PylearnApp(App):
         self.user = store.load(state_path)
 
     def on_mount(self):
-        self.register_theme(DARK)
-        self.theme = NAMES.get(self.user.theme, "learn-dark")
-        self.push_screen(MainScreen())
+        self.apply_theme()
+        self.push_screen(MainScreen() if self.user.onboarded else OnboardingScreen())
+
+    def apply_theme(self):
+        for theme in themes(store.ACCENTS.get(self.user.accent, store.ACCENTS["blue"])):
+            self.register_theme(theme)
+        name = NAMES.get(self.user.theme, "learn-dark")
+        if self.theme == name:  # paksa muat ulang warna aksen
+            self.theme = "textual-dark"
+        self.theme = name
+
+    def save(self):
+        store.save(self.user, self.state_path)
+
+    def set_accent(self, accent: str):
+        self.user.accent = accent
+        self.save()
+        self.apply_theme()
+
+    def reset(self):
+        self.user = store.UserState(theme=self.user.theme, accent=self.user.accent, muted=self.user.muted)
+        self.save()
+        self.switch_screen(OnboardingScreen())
+
+    def finish_onboarding(self, name: str, exam_id: str | None, target: str | None):
+        self.user.name, self.user.onboarded = name, True
+        self.save()
+        self.switch_screen(MainScreen())
+        if exam_id:
+            self.push_screen(ExamScreen(load_lesson(exam_id), target))
 
     def complete(self, ids: list[str]):
         self.user.completed += [i for i in ids if i not in self.user.completed]

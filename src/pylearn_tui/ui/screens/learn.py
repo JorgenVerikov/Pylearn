@@ -60,8 +60,8 @@ def _path(units: list[Unit], n: int, state: dict[str, str]) -> Grid:
 
 
 class LearnView(VerticalScroll):
-    def __init__(self, units: list[Unit], completed: list[str]):
-        super().__init__()
+    def __init__(self, units: list[Unit], completed: list[str], **kwargs):
+        super().__init__(**kwargs)
         self.units, self.completed = units, completed
 
     def compose(self):

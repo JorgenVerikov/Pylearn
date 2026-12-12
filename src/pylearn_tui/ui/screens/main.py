@@ -2,11 +2,13 @@
 from textual import on
 from textual.containers import Container, Horizontal
 from textual.screen import Screen
-from textual.widgets import Button, Footer, Label
+from textual.widgets import Button, ContentSwitcher, Footer, Label
 
 from pylearn_tui.content.loader import load_curriculum, load_lesson
 from pylearn_tui.ui.screens.exam import ExamScreen
 from pylearn_tui.ui.screens.lesson import LessonScreen
+from pylearn_tui.ui.screens.materi import MateriView, ReaderScreen
+from pylearn_tui.ui.screens.settings import SettingsView
 from pylearn_tui.ui.icons import icon
 from pylearn_tui.ui.screens.learn import LearnView
 from pylearn_tui.ui.widgets import GRAY_LIGHT, WHITE, LessonCard
@@ -19,7 +21,12 @@ class MainScreen(Screen):
 
     def compose(self):
         yield Label("Belajar", id="head")
-        yield LearnView(load_curriculum(), self.app.user.completed)
+        units, done = load_curriculum(), self.app.user.completed
+        self.shown = list(done)
+        with ContentSwitcher(initial="home"):
+            yield LearnView(units, done, id="home")
+            yield MateriView(units, done, id="book")
+            yield SettingsView(id="gear")
         yield Horizontal(*(Container(Button(icon(name, color), id=f"tab-{name}", variant=v), classes="tab")
                            for name, color, v in (("home", WHITE, "primary"), ("book", GRAY_LIGHT, "default"), ("gear", GRAY_LIGHT, "default"))), id="nav")
         yield LessonCard(id="card")
@@ -47,18 +54,25 @@ class MainScreen(Screen):
             lesson = load_lesson(tile.lesson_id)
         except FileNotFoundError:
             return self.notify("Konten lesson ini belum dikonversi.")
-        self.shown = list(self.app.user.completed)
         screen = ExamScreen(lesson, tile.jump_to) if lesson.kind == "exam" else LessonScreen(lesson)
         self.app.push_screen(screen)
 
     async def on_screen_resume(self):
-        if self.shown is not None and self.shown != self.app.user.completed:
-            self.shown = None
+        if self.shown != self.app.user.completed:
             await self.recompose()
 
-    @on(Button.Pressed, "#tab-book, #tab-gear")
-    def tab_pressed(self):
-        self.notify("Layar ini belum tersedia (M7).")
+    @on(Button.Pressed, "#nav Button")
+    def tab_pressed(self, event: Button.Pressed):
+        name = event.button.id.removeprefix("tab-")
+        self.action_close_card()
+        self.query_one(ContentSwitcher).current = name
+        self.query_one("#head", Label).update({"home": "Belajar", "book": "Materi", "gear": "Pengaturan"}[name])
+        for tab in self.query("#nav Button"):
+            tab.variant = "primary" if tab is event.button else "default"
+
+    @on(Button.Pressed, ".topic")
+    def topic_pressed(self, event: Button.Pressed):
+        self.app.push_screen(ReaderScreen(event.button.value, str(event.button.label)))
 
     def on_click(self, event):
         card = self.query_one(LessonCard)
