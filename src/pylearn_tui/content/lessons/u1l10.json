@@ -1,0 +1,117 @@
+{
+  "kind": "exam",
+  "id": "u1l10",
+  "unit_id": "u1",
+  "title": "Ujian Unit 1 · Dasar Python",
+  "module_title": "Unit 1 (Variabel, Matematika & Tipe Data)",
+  "target_module": "Unit 2 · Percabangan",
+  "seconds": 180,
+  "quizzes": [
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil print dari kode ini?",
+      "code": [
+        "x = \"5\"",
+        "print(int(x) + 3)"
+      ],
+      "options": [
+        "8",
+        "53",
+        "Error",
+        "<class 'int'>"
+      ],
+      "answer": "8"
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Ubah 9.8 menjadi bilangan bulat int (9).",
+      "code": [
+        "n = ___(9.8)",
+        "print(n)"
+      ],
+      "options": [
+        "int",
+        "float",
+        "str",
+        "round"
+      ],
+      "answer": "int"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil dari 17 // 5?",
+      "options": [
+        "3",
+        "3.4",
+        "2",
+        "12"
+      ],
+      "answer": "3",
+      "code": [
+        "print(17 // 5)"
+      ]
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Isi is_ready dengan nilai True.",
+      "tokens": [
+        "true",
+        "=",
+        "is_ready",
+        "True"
+      ],
+      "answer": [
+        "is_ready",
+        "=",
+        "True"
+      ]
+    }
+  ],
+  "case_title": "Pemformat Struk Belanja",
+  "case_scenario": "Sebuah kedai kopi menyimpan harga barang sebagai teks (str). Ubah menjadi int, kurangi diskonnya, lalu cetak struk yang rapi.",
+  "starter": [
+    "item = \"Espresso\"",
+    "price_text = \"15\"",
+    "discount = 2",
+    "",
+    "# 1. Ubah price_text ke int lalu kurangi discount -> simpan ke final_price",
+    "# 2. Cetak persis: Espresso: 13",
+    ""
+  ],
+  "solution_code": [
+    "item = \"Espresso\"",
+    "price_text = \"15\"",
+    "discount = 2",
+    "final_price = int(price_text) - discount",
+    "print(f\"{item}: {final_price}\")"
+  ],
+  "objectives": [
+    {
+      "label": "Ubah price_text memakai int() dan isi final_price = 13",
+      "checks": [
+        {
+          "type": "code_contains",
+          "any": [
+            "int("
+          ]
+        },
+        {
+          "type": "global",
+          "name": "final_price",
+          "equals": 13
+        }
+      ]
+    },
+    {
+      "label": "Cetak output persis: Espresso: 13",
+      "checks": [
+        {
+          "type": "stdout",
+          "equals": [
+            "Espresso: 13"
+          ]
+        }
+      ]
+    }
+  ]
+}

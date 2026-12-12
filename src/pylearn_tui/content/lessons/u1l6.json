@@ -1,0 +1,37 @@
+{
+  "kind": "studio",
+  "id": "u1l6",
+  "title": "Operator Matematika (// % **)",
+  "learn_paras": [
+    "Python menyediakan operator aritmatika khusus selain +, -, *, dan /:"
+  ],
+  "bullets": [
+    "// (floor division) membuang sisa desimal: 10 // 3 hasilnya 3",
+    "% (modulo) mengambil sisa pembagian: 10 % 3 hasilnya 1",
+    "** (pangkat/exponent) menghitung perpangkatan: 3 ** 2 hasilnya 9"
+  ],
+  "mission_text": "Cetak tiga nilai dipisahkan spasi dalam satu baris: 17 // 5, 17 % 5, dan 2 ** 4:",
+  "example_code": [
+    "print(10 // 3, 10 % 3, 3 ** 2)  # 3 1 9"
+  ],
+  "mission_note": "Output yang diharapkan: 3 2 16",
+  "starter": [
+    "# Cetak floor division, modulo, dan pangkat",
+    "print()",
+    ""
+  ],
+  "hint_text": "Pisahkan dengan koma di dalam print(17 // 5, 17 % 5, 2 ** 4).",
+  "solution_code": [
+    "print(17 // 5, 17 % 5, 2 ** 4)"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "3 2 16"
+      ],
+      "msg": "Harusnya \"3 2 16\"."
+    }
+  ],
+  "success_msg": "Lulus! Floor division, sisa bagi, dan pangkat sudah tepat."
+}

@@ -1,0 +1,97 @@
+{
+  "kind": "classic",
+  "id": "u1l1",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Menampilkan Output dengan print()",
+      "body": "print() mengirimkan teks atau angka langsung ke layar terminal. Selalu bungkus teks dengan tanda kutip.",
+      "code": [
+        "print(\"Hello, Python!\")",
+        "print(7)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Menulis Komentar dengan #",
+      "body": "Apa pun setelah # pada satu baris akan diabaikan oleh Python. Komentar dipakai untuk menulis catatan manusia di dalam kode.",
+      "code": [
+        "# Baris ini dilewati",
+        "print(\"Runs!\")  # Catatan sebaris"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil print dari kode ini?",
+      "code": [
+        "print(\"Hello\")"
+      ],
+      "options": [
+        "Hello",
+        "hello",
+        "print",
+        "Error"
+      ],
+      "answer": "Hello",
+      "why": "print() menampilkan teks persis seperti yang tertulis di dalam tanda kutip."
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Isi bagian kosong untuk menampilkan teks di layar.",
+      "code": [
+        "___(\"Hi there\")"
+      ],
+      "options": [
+        "print",
+        "show",
+        "echo",
+        "say"
+      ],
+      "answer": "print",
+      "why": "Fungsi output bawaan Python adalah print()."
+    },
+    {
+      "kind": "study",
+      "title": "Beberapa Nilai di print()",
+      "body": "Pisahkan beberapa nilai dengan koma di dalam print() dan Python akan memberi spasi otomatis di antaranya.",
+      "tip": "Jangan pernah pakai // untuk komentar di Python—selalu gunakan #.",
+      "code": [
+        "print(\"Score:\", 10 + 5)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Susun baris yang mencetak 42.",
+      "tokens": [
+        ")",
+        "42",
+        "echo",
+        "(",
+        "print"
+      ],
+      "answer": [
+        "print",
+        "(",
+        "42",
+        ")"
+      ],
+      "why": "Panggil print dengan tanda kurung mengapit 42."
+    },
+    {
+      "kind": "code",
+      "prompt": "Cetak teks: Hello, Py!",
+      "goal": "Output yang diharapkan: Hello, Py!",
+      "starter": [
+        "# Cetak Hello, Py!",
+        ""
+      ],
+      "expected_out": [
+        "Hello, Py!"
+      ],
+      "why": "Tulis print(\"Hello, Py!\") dengan tanda baca persis."
+    }
+  ]
+}
