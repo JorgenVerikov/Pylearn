@@ -1,0 +1,28 @@
+{
+  "id": "u2l6",
+  "synopsis": "Gabungkan beberapa kondisi boolean dengan and (keduanya True) dan or (salah satu True).",
+  "tags": [
+    "and",
+    "or",
+    "logika majemuk"
+  ],
+  "sections": [
+    {
+      "title": "1. Menggabungkan Aturan",
+      "body": "Gunakan and jika semua syarat wajib terpenuhi; gunakan or jika cukup salah satu saja.",
+      "code": [
+        "age = 20",
+        "has_id = True",
+        "vip = False",
+        "print(age >= 18 and has_id)",
+        "print(vip or age >= 18)"
+      ],
+      "pitfall": "Python memakai kata and / or—bukan && atau ||."
+    }
+  ],
+  "playground": [
+    "ticket = False",
+    "vip = True",
+    "print(\"Masuk:\", ticket or vip)"
+  ]
+}

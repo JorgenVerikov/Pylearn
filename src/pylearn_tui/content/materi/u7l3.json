@@ -1,0 +1,28 @@
+{
+  "id": "u7l3",
+  "synopsis": "Tambah atau timpa key dengan d[key] = val dan hapus entri dengan .pop().",
+  "tags": [
+    "d[k] = v",
+    ".pop()",
+    "mutasi dict"
+  ],
+  "sections": [
+    {
+      "title": "1. Memperbarui & Menghapus",
+      "body": "Mengisi key baru akan menambahkannya; mengisi key yang sudah ada akan memperbarui nilainya.",
+      "code": [
+        "bag = {\"gold\": 10}",
+        "bag[\"gold\"] += 15",
+        "bag[\"potion\"] = 1",
+        "bag.pop(\"potion\")",
+        "print(bag)"
+      ]
+    }
+  ],
+  "playground": [
+    "score = {\"p1\": 10}",
+    "score[\"p1\"] = 50",
+    "score[\"p2\"] = 30",
+    "print(score)"
+  ]
+}

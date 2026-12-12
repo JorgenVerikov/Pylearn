@@ -1,0 +1,25 @@
+{
+  "id": "u6l10",
+  "synopsis": "Persiapan Ujian Unit 6: slicing string, metode teks (.strip, .split, .join, .replace), dan validasi karakter.",
+  "tags": [
+    "Ujian Unit 6",
+    "String",
+    "Normalisasi"
+  ],
+  "sections": [
+    {
+      "title": "Persiapan Ujian Unit 6",
+      "body": "Latih pembersihan username dengan merangkai `.strip()`, `.lower()`, dan `.replace()` sebelum ujian berwaktu.",
+      "code": [
+        "def clean_user(raw):",
+        "    return raw.strip().lower().replace(\" \", \"_\")",
+        "",
+        "print(clean_user(\"  Ada Lovelace \"))"
+      ]
+    }
+  ],
+  "playground": [
+    "s = \"  go \"",
+    "print(s.strip().upper(), \"123\".isdigit())"
+  ]
+}

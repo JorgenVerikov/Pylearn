@@ -1,0 +1,25 @@
+{
+  "id": "u3l2",
+  "synopsis": "Baca item berdasarkan indeks mulai dari nol [0] atau indeks negatif [-1] dari belakang.",
+  "tags": [
+    "indexing",
+    "[0]",
+    "[-1]",
+    "IndexError"
+  ],
+  "sections": [
+    {
+      "title": "1. Indeks Positif & Negatif",
+      "body": "Elemen pertama berada di indeks 0; elemen terakhir berada di indeks -1.",
+      "code": [
+        "items = [\"a\", \"b\", \"c\"]",
+        "print(items[0], items[-1])"
+      ],
+      "pitfall": "Membaca indeks di luar panjang list akan memunculkan IndexError."
+    }
+  ],
+  "playground": [
+    "letters = [\"x\", \"y\", \"z\"]",
+    "print(letters[1], letters[-1])"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "u7l8",
+  "synopsis": "Buat penghitung frekuensi dengan dict.get(k, 0) + 1 untuk merekap jumlah kemunculan item dalam satu kali jalan.",
+  "tags": [
+    "peta frekuensi",
+    "counts.get(k, 0)",
+    "histogram"
+  ],
+  "sections": [
+    {
+      "title": "1. Menghitung Frekuensi",
+      "body": "counts[w] = counts.get(w, 0) + 1 menangani baik kemunculan pertama suatu key maupun penambahan berikutnya.",
+      "code": [
+        "counts = {}",
+        "for w in [\"a\", \"b\", \"a\", \"c\", \"a\"]:",
+        "    counts[w] = counts.get(w, 0) + 1",
+        "print(counts)"
+      ]
+    }
+  ],
+  "playground": [
+    "votes = [\"yes\", \"no\", \"yes\", \"yes\"]",
+    "tally = {}",
+    "for v in votes:",
+    "    tally[v] = tally.get(v, 0) + 1",
+    "print(tally)"
+  ]
+}

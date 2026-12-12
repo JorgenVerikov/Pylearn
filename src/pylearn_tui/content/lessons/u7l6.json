@@ -1,0 +1,44 @@
+{
+  "kind": "studio",
+  "id": "u7l6",
+  "title": "Melacak Nilai Unik (not in)",
+  "learn_paras": [
+    "Periksa `if item not in seen:` sebelum append untuk menyaring nilai ganda sambil menjaga urutan aslinya."
+  ],
+  "mission_text": "Isi `seen` dengan nilai unik dari raw = [1, 2, 2, 3, 1] lalu cetak seen:",
+  "example_code": [
+    "tags = [\"x\", \"y\", \"x\"]",
+    "uniq = []",
+    "for t in tags:",
+    "    if t not in uniq:",
+    "        uniq.append(t)",
+    "print(uniq)  # ['x', 'y']"
+  ],
+  "mission_note": "Output yang diharapkan: [1, 2, 3]",
+  "starter": [
+    "raw = [1, 2, 2, 3, 1]",
+    "seen = []",
+    "for n in raw:",
+    "    # Simpan hanya nilai unik",
+    "    ",
+    "print(seen)"
+  ],
+  "hint_text": "Tulis `if n not in seen:` diikuti `seen.append(n)`.",
+  "solution_code": [
+    "raw = [1, 2, 2, 3, 1]",
+    "seen = []",
+    "for n in raw:",
+    "    if n not in seen:",
+    "        seen.append(n)",
+    "print(seen)"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "[1, 2, 3]"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Duplikat berhasil disaring."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "u4l6",
+  "synopsis": "Gunakan step positif dan negatif pada range() untuk mencetak kelipatan atau hitung mundur.",
+  "tags": [
+    "range(a, b, step)",
+    "kelipatan",
+    "mundur"
+  ],
+  "sections": [
+    {
+      "title": "1. Pola Step di range()",
+      "body": "Memberikan argumen ketiga pada `range(start, stop, step)` melompati beberapa angka sekaligus atau berjalan mundur jika negatif.",
+      "code": [
+        "for n in range(2, 9, 2):",
+        "    print(n)",
+        "print(\"Mundur:\", list(range(5, 0, -1)))"
+      ]
+    }
+  ],
+  "playground": [
+    "for x in range(10, 0, -3):",
+    "    print(x)"
+  ]
+}

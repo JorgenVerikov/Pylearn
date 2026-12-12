@@ -1,0 +1,49 @@
+{
+  "id": "u1l8",
+  "synopsis": "Periksa tipe nilai apa pun dengan type() dan konversi antar tipe dengan int(), float(), str(), serta bool().",
+  "tags": [
+    "type()",
+    "int()",
+    "float()",
+    "str()",
+    "bool()"
+  ],
+  "sections": [
+    {
+      "title": "1. Referensi Lengkap Tipe Data",
+      "body": "Gunakan type(val) untuk memeriksa tipe nilai, dan fungsi konversi seperti int(), float(), str(), serta bool() untuk mengubahnya.",
+      "items": [
+        {
+          "label": "int('7')",
+          "example": "7",
+          "desc": "Mengubah teks angka atau memotong desimal float (int(9.9) -> 9)."
+        },
+        {
+          "label": "float('2.5')",
+          "example": "2.5",
+          "desc": "Mengubah teks atau int menjadi angka desimal."
+        },
+        {
+          "label": "str(42)",
+          "example": "\"42\"",
+          "desc": "Mengubah nilai apa pun menjadi teks."
+        },
+        {
+          "label": "bool(x)",
+          "example": "True/False",
+          "desc": "0, '', [], None menjadi False; nilai tak kosong menjadi True."
+        }
+      ],
+      "code": [
+        "print(type(\"7\"))",
+        "print(int(\"7\") + 3)",
+        "print(\"Age: \" + str(20))"
+      ]
+    }
+  ],
+  "playground": [
+    "raw = \"15\"",
+    "num = int(raw) + 5",
+    "print(num, type(num))"
+  ]
+}

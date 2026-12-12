@@ -1,0 +1,102 @@
+{
+  "kind": "classic",
+  "id": "u7l4",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Loop Key Dictionary",
+      "body": "Loop `for k in my_dict:` mengunjungi setiap key satu per satu. Baca nilainya dengan my_dict[k].",
+      "code": [
+        "prices = {\"tea\": 4, \"cake\": 6}",
+        "for k in prices:",
+        "    print(k, prices[k])"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": ".keys() dan .values()",
+      "body": "Gunakan d.keys() untuk mendaftar semua key dan d.values() untuk mengumpulkan atau menjumlahkan semua nilai.",
+      "code": [
+        "prices = {\"tea\": 4, \"cake\": 6}",
+        "print(sum(prices.values()))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa yang diiterasi oleh `for k in my_dict:`?",
+      "options": [
+        "Key-nya",
+        "Hanya value-nya",
+        "Angka acak",
+        "Index 0, 1"
+      ],
+      "answer": "Key-nya",
+      "why": "Iterasi langsung pada dict menghasilkan key-key miliknya."
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Jumlahkan semua nilai di dalam prices.",
+      "code": [
+        "total = sum(prices.___())"
+      ],
+      "options": [
+        "values",
+        "keys",
+        "items",
+        "gets"
+      ],
+      "answer": "values",
+      "why": ".values() mengembalikan semua nilai yang tersimpan di dict."
+    },
+    {
+      "kind": "study",
+      "title": "Menjumlahkan dari Dict",
+      "body": "Kamu bisa meloop key dan menambahkan syarat if sebelum menjumlahkan nilainya.",
+      "tip": "Gunakan my_dict[k] di dalam loop kapan pun kamu butuh nilai pasangannya.",
+      "code": [
+        "inv = {\"pen\": 2, \"bag\": 8}",
+        "total = 0",
+        "for item in inv:",
+        "    if inv[item] > 3:",
+        "        total += inv[item]",
+        "print(total)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Loop setiap key k di dalam menu.",
+      "tokens": [
+        ":",
+        "menu",
+        "in",
+        "k",
+        "of",
+        "for"
+      ],
+      "answer": [
+        "for",
+        "k",
+        "in",
+        "menu",
+        ":"
+      ],
+      "why": "for k in menu: mengiterasi semua key."
+    },
+    {
+      "kind": "code",
+      "prompt": "Cetak jumlah seluruh nilai di scores memakai sum(scores.values()).",
+      "goal": "Output yang diharapkan: 45",
+      "starter": [
+        "scores = {\"a\": 15, \"b\": 30}",
+        ""
+      ],
+      "expected_out": [
+        "45"
+      ],
+      "why": "Tulis print(sum(scores.values()))."
+    }
+  ]
+}

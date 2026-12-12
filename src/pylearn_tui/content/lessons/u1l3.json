@@ -1,0 +1,95 @@
+{
+  "kind": "classic",
+  "id": "u1l3",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Membuat Variabel dengan =",
+      "body": "Variabel menyimpan nilai di bawah sebuah nama memakai satu tanda =. Letakkan nama di kiri dan nilainya di kanan.",
+      "code": [
+        "player = \"Ada\"",
+        "level = 1",
+        "print(player, level)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Aturan Penamaan Python",
+      "body": "Nama boleh memakai huruf, angka, dan _, dengan gaya standar snake_case (seperti player_score). Tidak boleh diawali angka atau memakai tanda hubung.",
+      "code": [
+        "player_score = 20",
+        "_tag = \"ok\"",
+        "print(player_score, _tag)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Simpan \"Ada\" ke dalam name.",
+      "code": [
+        "name ___ \"Ada\""
+      ],
+      "options": [
+        "=",
+        "==",
+        ":",
+        "=>"
+      ],
+      "answer": "=",
+      "why": "Tanda = tunggal mengisi nilai ke variabel."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mana nama variabel Python yang valid?",
+      "options": [
+        "user_age",
+        "2age",
+        "user-age",
+        "class"
+      ],
+      "answer": "user_age",
+      "why": "Tidak boleh diawali angka, memakai -, atau memakai kata kunci seperti class."
+    },
+    {
+      "kind": "study",
+      "title": "Membaca Kembali Variabel",
+      "body": "Setelah diisi, menulis nama variabel (tanpa kutip!) akan membaca nilai yang tersimpan di dalamnya.",
+      "tip": "print('name') mencetak teks literal; print(name) mencetak isi variabelnya.",
+      "code": [
+        "hero = \"Guido\"",
+        "print(hero)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Isi 10 ke dalam score.",
+      "tokens": [
+        "10",
+        "==",
+        "score",
+        "="
+      ],
+      "answer": [
+        "score",
+        "=",
+        "10"
+      ],
+      "why": "score = 10 menyimpan 10 ke variabel score."
+    },
+    {
+      "kind": "code",
+      "prompt": "Buat city = \"Tokyo\" lalu cetak city.",
+      "goal": "Output yang diharapkan: Tokyo",
+      "starter": [
+        "# Isi variabel city dan cetak",
+        ""
+      ],
+      "expected_out": [
+        "Tokyo"
+      ],
+      "why": "Tulis city = \"Tokyo\" lalu print(city)."
+    }
+  ]
+}

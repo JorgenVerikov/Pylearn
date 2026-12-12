@@ -1,0 +1,46 @@
+{
+  "id": "u7l9",
+  "synopsis": "Diagnosis dan perbaiki bug Python yang umum: NameError, TypeError, KeyError, IndexError, dan SyntaxError.",
+  "tags": [
+    "NameError",
+    "TypeError",
+    "KeyError",
+    "debugging"
+  ],
+  "sections": [
+    {
+      "title": "1. Panduan Error Umum",
+      "body": "Membaca nama error langsung memberi tahu apa yang bermasalah.",
+      "items": [
+        {
+          "label": "SyntaxError",
+          "example": "kurang ':'",
+          "desc": "Periksa titik dua pada if/for/def serta kecocokan kutip dan tanda kurung."
+        },
+        {
+          "label": "NameError",
+          "example": "scor vs score",
+          "desc": "Salah ketik atau variabel dipakai sebelum diisi."
+        },
+        {
+          "label": "TypeError",
+          "example": "\"Age: \" + 20",
+          "desc": "Tipe tidak cocok—gunakan str() atau int()."
+        },
+        {
+          "label": "KeyError / IndexError",
+          "example": "key / indeks hilang",
+          "desc": "Key tidak ada di dict atau indeks list melampaui batas."
+        }
+      ],
+      "code": [
+        "age = 20",
+        "print(\"Age: \" + str(age))"
+      ]
+    }
+  ],
+  "playground": [
+    "items = {\"a\": 10}",
+    "print(\"Nilai:\", items.get(\"b\", 0))"
+  ]
+}

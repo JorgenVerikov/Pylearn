@@ -1,0 +1,44 @@
+{
+  "kind": "studio",
+  "id": "u1l9",
+  "title": "f-string & Penggabungan Teks",
+  "learn_paras": [
+    "Awali string dengan f (seperti f\"...\") untuk menyisipkan variabel atau ekspresi matematika langsung di dalam {kurung_kurawal}.",
+    "f-string otomatis mengubah angka menjadi teks sehingga kamu tidak kena TypeError saat mencampur teks dan angka."
+  ],
+  "mission_text": "Menggunakan item = \"Tea\" dan price = 12, cetak \"Tea: 12 coins\" memakai f-string:",
+  "example_code": [
+    "city = \"Bandung\"",
+    "temp = 24",
+    "print(f\"{city}: {temp} C\")"
+  ],
+  "mission_note": "Output yang diharapkan: Tea: 12 coins",
+  "starter": [
+    "item = \"Tea\"",
+    "price = 12",
+    "# Cetak teks terformat menggunakan f\"...\"",
+    ""
+  ],
+  "hint_text": "Tulis print(f\"{item}: {price} coins\").",
+  "solution_code": [
+    "item = \"Tea\"",
+    "price = 12",
+    "print(f\"{item}: {price} coins\")"
+  ],
+  "checks": [
+    {
+      "type": "code_contains",
+      "any": [
+        "f\"",
+        "f'"
+      ]
+    },
+    {
+      "type": "stdout",
+      "equals": [
+        "Tea: 12 coins"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Format f-string sudah rapi."
+}

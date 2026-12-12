@@ -1,0 +1,57 @@
+{
+  "kind": "studio",
+  "id": "u2l7",
+  "title": "Negasi dengan not",
+  "learn_paras": [
+    "`not` membalikkan True menjadi False dan False menjadi True. Cara bacanya seperti kalimat biasa: `if not locked:`."
+  ],
+  "mission_text": "Cetak 'Play' saat `banned` bernilai False memakai operator `not`, selain itu cetak 'Blocked':",
+  "example_code": [
+    "locked = False",
+    "if not locked:",
+    "    print(\"Welcome\")",
+    "else:",
+    "    print(\"Locked\")"
+  ],
+  "mission_note": "Output yang diharapkan: Play",
+  "starter": [
+    "banned = False",
+    "# Periksa kondisi banned bernilai False memakai not",
+    ""
+  ],
+  "hint_text": "Tulis `if not banned:` lalu beri indentasi print(\"Play\").",
+  "solution_code": [
+    "banned = False",
+    "if not banned:",
+    "    print(\"Play\")",
+    "else:",
+    "    print(\"Blocked\")"
+  ],
+  "checks": [
+    {
+      "type": "code_contains",
+      "any": [
+        "not "
+      ]
+    },
+    {
+      "type": "run_with",
+      "vars": {
+        "banned": false
+      },
+      "stdout": [
+        "Play"
+      ]
+    },
+    {
+      "type": "run_with",
+      "vars": {
+        "banned": true
+      },
+      "stdout": [
+        "Blocked"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! `not` membalikkan kondisi dengan tepat."
+}

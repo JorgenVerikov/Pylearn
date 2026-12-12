@@ -1,0 +1,106 @@
+{
+  "kind": "classic",
+  "id": "u4l1",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Mengulang Item dengan for",
+      "body": "Loop for mengunjungi setiap elemen di dalam list secara berurutan tanpa perlu menulis print berulang kali.",
+      "code": [
+        "colors = [\"red\", \"blue\", \"gold\"]",
+        "for c in colors:",
+        "    print(c)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Loop for pada Huruf String",
+      "body": "String juga merupakan urutan! Loop for pada string akan membaca satu karakter per putaran.",
+      "code": [
+        "for ch in \"PY\":",
+        "    print(ch)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Ulangi setiap item di dalam list bag.",
+      "code": [
+        "for item ___ bag:",
+        "    print(item)"
+      ],
+      "options": [
+        "in",
+        "of",
+        "at",
+        "from"
+      ],
+      "answer": "in",
+      "why": "Python menggunakan kata kunci `in` di dalam header loop `for`."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa yang pertama kali tercetak?",
+      "code": [
+        "for c in [\"red\", \"blue\"]:",
+        "    print(c)"
+      ],
+      "options": [
+        "red",
+        "blue",
+        "colors",
+        "0"
+      ],
+      "answer": "red",
+      "why": "Loop berjalan dari elemen index 0 lebih dulu."
+    },
+    {
+      "kind": "study",
+      "title": "Indentasi & Titik Dua (:)",
+      "body": "Akhiri baris for dengan titik dua (:) dan beri indentasi 4 spasi pada semua baris di dalam loop.",
+      "tip": "Baris tanpa indentasi setelah loop hanya dijalankan satu kali sesudah loop selesai.",
+      "code": [
+        "for n in [1, 2]:",
+        "    print(\"Putaran:\", n)",
+        "print(\"Selesai\")"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Tulis header loop untuk tiap x di nums.",
+      "tokens": [
+        ":",
+        "nums",
+        "x",
+        "in",
+        "of",
+        "for"
+      ],
+      "answer": [
+        "for",
+        "x",
+        "in",
+        "nums",
+        ":"
+      ],
+      "why": "Struktur standar: for <var> in <urutan>:"
+    },
+    {
+      "kind": "code",
+      "prompt": "Gunakan loop for untuk mencetak tiap angka di [2, 4] pada baris terpisah.",
+      "goal": "Output yang diharapkan:\n2\n4",
+      "starter": [
+        "nums = [2, 4]",
+        "# Tulis loop for di bawah",
+        ""
+      ],
+      "expected_out": [
+        "2",
+        "4"
+      ],
+      "why": "Tulis `for n in nums:` diikuti `print(n)` berindentasi."
+    }
+  ]
+}

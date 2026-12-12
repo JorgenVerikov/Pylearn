@@ -1,0 +1,30 @@
+{
+  "id": "u4l10",
+  "synopsis": "Persiapan Ujian Unit 4: for, range(), while, break/continue, dan pola akumulator.",
+  "tags": [
+    "Ujian Unit 4",
+    "Loop",
+    "Akumulator"
+  ],
+  "sections": [
+    {
+      "title": "Persiapan Ujian Unit 4",
+      "body": "Latih diri menghitung dan menjumlahkan elemen yang memenuhi syarat di dalam loop for dan mengontrol loop dengan break/continue.",
+      "code": [
+        "scores = [45, 72, 88, 59, 60]",
+        "total = 0",
+        "for s in scores:",
+        "    if s >= 60:",
+        "        total += s",
+        "print(total)"
+      ]
+    }
+  ],
+  "playground": [
+    "count = 0",
+    "for n in range(1, 10):",
+    "    if n % 2 == 0:",
+    "        count += 1",
+    "print(\"Genap:\", count)"
+  ]
+}

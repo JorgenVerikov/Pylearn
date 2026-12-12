@@ -1,0 +1,24 @@
+{
+  "id": "u2l7",
+  "synopsis": "Balikkan nilai kondisi boolean menggunakan not.",
+  "tags": [
+    "not",
+    "negasi"
+  ],
+  "sections": [
+    {
+      "title": "1. Membalik Kondisi",
+      "body": "not membalik True menjadi False dan False menjadi True.",
+      "code": [
+        "banned = False",
+        "if not banned:",
+        "    print(\"Selamat datang!\")"
+      ],
+      "pitfall": "Gunakan `not x`, bukan `!x` di Python."
+    }
+  ],
+  "playground": [
+    "locked = False",
+    "print(\"Bisa buka:\", not locked)"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "studio",
+  "id": "u6l6",
+  "title": "strip(), split() & join()",
+  "learn_paras": [
+    "`.strip()` menghapus spasi di pinggir, `.split(sep)` memecah jadi list, dan `sep.join(list)` menyatukan item kembali menjadi string."
+  ],
+  "mission_text": "Hapus spasi di pinggir raw = \"  a,b,c  \", pecah dengan \",\", dan gabungkan memakai \"-\" (target: a-b-c):",
+  "example_code": [
+    "line = \" x | y | z \"",
+    "items = line.strip().split(\" | \")",
+    "print(\"/\".join(items))  # x/y/z"
+  ],
+  "mission_note": "Output yang diharapkan: a-b-c",
+  "starter": [
+    "raw = \"  a,b,c  \"",
+    "parts = raw.strip().split(\",\")",
+    "# Gabungkan parts memakai \"-\" lalu cetak",
+    ""
+  ],
+  "hint_text": "Tulis print(\"-\".join(parts)).",
+  "solution_code": [
+    "raw = \"  a,b,c  \"",
+    "parts = raw.strip().split(\",\")",
+    "print(\"-\".join(parts))"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "a-b-c"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Strip, split, dan join berjalan rapi."
+}

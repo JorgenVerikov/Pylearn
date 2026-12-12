@@ -1,0 +1,115 @@
+{
+  "kind": "exam",
+  "id": "u4l10",
+  "unit_id": "u4",
+  "title": "Ujian Unit 4 · Perulangan (Loop)",
+  "module_title": "Unit 4 (for, range(), while, break & continue)",
+  "target_module": "Unit 5 · Fungsi (def)",
+  "seconds": 210,
+  "quizzes": [
+    {
+      "kind": "cloze",
+      "prompt": "Keluar dari loop seketika saat x == 5.",
+      "code": [
+        "for x in items:",
+        "    if x == 5:",
+        "        ___"
+      ],
+      "options": [
+        "break",
+        "continue",
+        "stop",
+        "exit"
+      ],
+      "answer": "break"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Berapa angka terakhir yang dicetak oleh range(2, 8, 2)?",
+      "options": [
+        "6",
+        "8",
+        "7",
+        "4"
+      ],
+      "answer": "6",
+      "code": [
+        "for n in range(2, 8, 2):",
+        "    print(n)"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa fungsi `continue` di dalam perulangan?",
+      "options": [
+        "Melewati sisa putaran ini dan lanjut",
+        "Keluar penuh dari loop",
+        "Mengulang dari awal",
+        "Menutup program"
+      ],
+      "answer": "Melewati sisa putaran ini dan lanjut"
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Ulangi selama hp > 0 menggunakan while.",
+      "tokens": [
+        ":",
+        "0",
+        ">",
+        "hp",
+        "while",
+        "for"
+      ],
+      "answer": [
+        "while",
+        "hp",
+        ">",
+        "0",
+        ":"
+      ]
+    }
+  ],
+  "case_title": "Total Skor Lulus",
+  "case_scenario": "Iterasi daftar scores memakai loop for, jumlahkan hanya nilai >= 60 ke dalam total, dan hitung jumlah nilai yang lulus ke variabel count.",
+  "starter": [
+    "scores = [45, 72, 88, 59, 60, 95]",
+    "count = 0",
+    "total = 0",
+    "",
+    "# Loop scores; ambil hanya nilai >= 60",
+    "# Tambah count sebesar 1 dan tambahkan nilai ke total",
+    "",
+    "print(count)",
+    "print(total)"
+  ],
+  "solution_code": [
+    "count = 0",
+    "total = 0",
+    "for s in [45, 72, 88, 59, 60, 95]:",
+    "    if s >= 60:",
+    "        count += 1",
+    "        total += s"
+  ],
+  "objectives": [
+    {
+      "label": "count bernilai 4",
+      "checks": [
+        {
+          "type": "global",
+          "name": "count",
+          "equals": 4
+        }
+      ]
+    },
+    {
+      "label": "total bernilai 315",
+      "checks": [
+        {
+          "type": "global",
+          "name": "total",
+          "equals": 315
+        }
+      ]
+    }
+  ]
+}

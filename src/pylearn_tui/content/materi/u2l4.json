@@ -1,0 +1,30 @@
+{
+  "id": "u2l4",
+  "synopsis": "Tangani cabang cadangan dengan else: dan jaga konsistensi indentasi 4 spasi.",
+  "tags": [
+    "else:",
+    "indentasi",
+    "2 cabang"
+  ],
+  "sections": [
+    {
+      "title": "1. if / else",
+      "body": "Saat kondisi if bernilai False, Python menjalankan blok else: yang terindentasi.",
+      "code": [
+        "n = 12",
+        "if n < 10:",
+        "    print(\"kecil\")",
+        "else:",
+        "    print(\"besar\")"
+      ],
+      "pitfall": "Jangan menulis kondisi setelah else—cukup tulis else: saja."
+    }
+  ],
+  "playground": [
+    "temp = 16",
+    "if temp >= 25:",
+    "    print(\"Hangat\")",
+    "else:",
+    "    print(\"Sejuk\")"
+  ]
+}

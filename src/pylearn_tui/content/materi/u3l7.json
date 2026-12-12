@@ -1,0 +1,27 @@
+{
+  "id": "u3l7",
+  "synopsis": "Urutkan isi list secara langsung dari kecil ke besar menggunakan metode .sort().",
+  "tags": [
+    ".sort()",
+    "urutan naik",
+    "in-place"
+  ],
+  "sections": [
+    {
+      "title": "1. Mengurutkan List dengan .sort()",
+      "body": "Memanggil `scores.sort()` langsung mengatur ulang isi list `scores` dari terkecil ke terbesar tanpa mengembalikan list baru.",
+      "code": [
+        "scores = [40, 10, 90, 25]",
+        "scores.sort()",
+        "print(scores)",
+        "print(\"Terkecil:\", scores[0], \"Terbesar:\", scores[-1])"
+      ],
+      "pitfall": "Jangan menulis `x = nums.sort()` karena .sort() mengembalikan None."
+    }
+  ],
+  "playground": [
+    "nilai = [85, 60, 95, 70]",
+    "nilai.sort()",
+    "print(nilai)"
+  ]
+}

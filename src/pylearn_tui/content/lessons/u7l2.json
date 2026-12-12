@@ -1,0 +1,94 @@
+{
+  "kind": "classic",
+  "id": "u7l2",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "KeyError vs .get()",
+      "body": "Membaca d['missing'] dengan kurung siku akan crash KeyError jika key tidak ada. Pakailah d.get('missing', fallback)!",
+      "code": [
+        "player = {\"hp\": 100}",
+        "print(player.get(\"mana\", 0))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Mengecek Key dengan in",
+      "body": "Tulis \"key\" in my_dict untuk mengecek keberadaan key dengan aman (mengembalikan True atau False).",
+      "code": [
+        "user = {\"name\": \"Ada\"}",
+        "print(\"name\" in user)",
+        "print(\"role\" in user)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "choice",
+      "prompt": "Error apa yang muncul dari d['missing'] jika key tidak ada?",
+      "options": [
+        "KeyError",
+        "Mengembalikan 0",
+        "Mengembalikan False",
+        "Membuat key baru"
+      ],
+      "answer": "KeyError",
+      "why": "Akses kurung siku langsung memicu KeyError jika key hilang."
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Baca 'coins' dengan aman memakai nilai default 0.",
+      "code": [
+        "c = player.___(\"coins\", 0)"
+      ],
+      "options": [
+        "get",
+        "read",
+        "find",
+        "fetch"
+      ],
+      "answer": "get",
+      "why": ".get(key, default) mengembalikan default jika key tidak ada."
+    },
+    {
+      "kind": "study",
+      "title": "Nilai Kembalian Default Adalah None",
+      "body": "Memanggil d.get('x') tanpa argumen kedua akan mengembalikan None jika 'x' tidak ditemukan.",
+      "tip": "Selalu beri nilai default yang masuk akal seperti 0 atau '' saat menghitung.",
+      "code": [
+        "cfg = {\"theme\": \"dark\"}",
+        "print(cfg.get(\"lang\"))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Periksa apakah 'name' ada sebagai key di user.",
+      "tokens": [
+        "user",
+        "'name'",
+        "has",
+        "in"
+      ],
+      "answer": [
+        "'name'",
+        "in",
+        "user"
+      ],
+      "why": "'name' in user memeriksa key pada dictionary."
+    },
+    {
+      "kind": "code",
+      "prompt": "Gunakan .get() untuk membaca \"xp\" dari stats dengan default 50 lalu cetak.",
+      "goal": "Output yang diharapkan: 50",
+      "starter": [
+        "stats = {\"hp\": 100}",
+        ""
+      ],
+      "expected_out": [
+        "50"
+      ],
+      "why": "Tulis print(stats.get(\"xp\", 50))."
+    }
+  ]
+}

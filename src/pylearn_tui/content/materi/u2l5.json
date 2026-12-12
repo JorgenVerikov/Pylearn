@@ -1,0 +1,33 @@
+{
+  "id": "u2l5",
+  "synopsis": "Rangkai beberapa pengecekan berurutan dengan rapi menggunakan elif.",
+  "tags": [
+    "elif",
+    "penilaian",
+    "percabangan berurut"
+  ],
+  "sections": [
+    {
+      "title": "1. Percabangan Ganda elif",
+      "body": "Python mengevaluasi if, lalu tiap elif dari atas ke bawah, dan berhenti pada cabang pertama yang bernilai True.",
+      "code": [
+        "score = 80",
+        "if score >= 90:",
+        "    print(\"A\")",
+        "elif score >= 75:",
+        "    print(\"B\")",
+        "else:",
+        "    print(\"C\")"
+      ]
+    }
+  ],
+  "playground": [
+    "rank = 85",
+    "if rank >= 90:",
+    "    print(\"Emas\")",
+    "elif rank >= 70:",
+    "    print(\"Perak\")",
+    "else:",
+    "    print(\"Perunggu\")"
+  ]
+}

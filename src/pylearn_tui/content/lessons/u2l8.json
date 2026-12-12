@@ -1,0 +1,62 @@
+{
+  "kind": "studio",
+  "id": "u2l8",
+  "title": "Kondisi Bersarang (Nested)",
+  "learn_paras": [
+    "Kamu dapat menaruh if di dalam blok if lain (indentasi 8 spasi) untuk memeriksa syarat bertingkat."
+  ],
+  "mission_text": "Jika has_key True DAN power True, cetak 'Open'; jika power False, cetak 'No Power':",
+  "example_code": [
+    "logged_in = True",
+    "is_admin = False",
+    "if logged_in:",
+    "    if is_admin:",
+    "        print(\"Dashboard\")",
+    "    else:",
+    "        print(\"Profil\")"
+  ],
+  "mission_note": "Indentasi di dalam if kedua memakai 8 spasi.",
+  "starter": [
+    "has_key = True",
+    "power = True",
+    "if has_key:",
+    "    if power:",
+    "        ",
+    "    else:",
+    "        ",
+    ""
+  ],
+  "hint_text": "Indentasi print(\"Open\") di bawah `if power:` dan print(\"No Power\") di bawah `else:`.",
+  "solution_code": [
+    "has_key = True",
+    "power = True",
+    "if has_key:",
+    "    if power:",
+    "        print(\"Open\")",
+    "    else:",
+    "        print(\"No Power\")"
+  ],
+  "checks": [
+    {
+      "type": "run_with",
+      "vars": {
+        "has_key": true,
+        "power": true
+      },
+      "stdout": [
+        "Open"
+      ]
+    },
+    {
+      "type": "run_with",
+      "vars": {
+        "has_key": true,
+        "power": false
+      },
+      "stdout": [
+        "No Power"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Kondisi bersarang berjalan benar."
+}

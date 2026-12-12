@@ -1,0 +1,56 @@
+{
+  "kind": "studio",
+  "id": "u2l6",
+  "title": "Logika and / or",
+  "learn_paras": [
+    "Gabungkan kondisi dengan kata kunci Python: `and` mewajibkan KEDUA sisi True; `or` cukup SALAH SATU sisi True."
+  ],
+  "mission_text": "Cetak 'Enter' hanya saat age >= 18 dan has_id bernilai True, selain itu cetak 'Wait':",
+  "example_code": [
+    "is_member = True",
+    "credit = 50",
+    "if is_member and credit >= 20:",
+    "    print(\"Approved\")",
+    "else:",
+    "    print(\"Denied\")"
+  ],
+  "mission_note": "Output yang diharapkan untuk age=20, has_id=True adalah Enter.",
+  "starter": [
+    "age = 20",
+    "has_id = True",
+    "# Periksa kedua kondisi memakai and",
+    ""
+  ],
+  "hint_text": "Pakai `if age >= 18 and has_id:` lalu print(\"Enter\"), else print(\"Wait\").",
+  "solution_code": [
+    "age = 20",
+    "has_id = True",
+    "if age >= 18 and has_id:",
+    "    print(\"Enter\")",
+    "else:",
+    "    print(\"Wait\")"
+  ],
+  "checks": [
+    {
+      "type": "run_with",
+      "vars": {
+        "age": 20,
+        "has_id": true
+      },
+      "stdout": [
+        "Enter"
+      ]
+    },
+    {
+      "type": "run_with",
+      "vars": {
+        "age": 20,
+        "has_id": false
+      },
+      "stdout": [
+        "Wait"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Logika gabungan `and` berfungsi benar."
+}

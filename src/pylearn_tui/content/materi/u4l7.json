@@ -1,0 +1,30 @@
+{
+  "id": "u4l7",
+  "synopsis": "Hitung total dan jumlah elemen tersaring menggunakan variabel akumulator yang disiapkan sebelum loop.",
+  "tags": [
+    "akumulator",
+    "total += x",
+    "penghitung"
+  ],
+  "sections": [
+    {
+      "title": "1. Pola Akumulator",
+      "body": "Setel `total = 0` sebelum loop, perbarui `total += x` di dalam loop, lalu cetak setelah loop selesai.",
+      "code": [
+        "total = 0",
+        "for x in [5, 10, 15]:",
+        "    total += x",
+        "print(total)"
+      ],
+      "pitfall": "Menaruh `total = 0` di dalam loop akan mereset hitungan setiap putaran!"
+    }
+  ],
+  "playground": [
+    "scores = [40, 80, 90]",
+    "passing = 0",
+    "for s in scores:",
+    "    if s >= 60:",
+    "        passing += 1",
+    "print(\"Lulus:\", passing)"
+  ]
+}

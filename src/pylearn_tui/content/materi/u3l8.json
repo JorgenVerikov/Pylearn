@@ -1,0 +1,26 @@
+{
+  "id": "u3l8",
+  "synopsis": "Ringkas daftar angka dengan cepat memakai fungsi bawaan sum(), min(), dan max().",
+  "tags": [
+    "sum()",
+    "min()",
+    "max()",
+    "rata-rata"
+  ],
+  "sections": [
+    {
+      "title": "1. Statistik Sekejap",
+      "body": "Python menyediakan fungsi bawaan `sum()`, `min()`, dan `max()` untuk langsung menghitung jumlah total, nilai minimum, dan maksimum dari list angka.",
+      "code": [
+        "nums = [12, 5, 23, 10]",
+        "print(\"Total:\", sum(nums))",
+        "print(\"Min:\", min(nums), \"Max:\", max(nums))",
+        "print(\"Rata:\", sum(nums) / len(nums))"
+      ]
+    }
+  ],
+  "playground": [
+    "harga = [15, 30, 10, 25]",
+    "print(\"Total:\", sum(harga), \"Termurah:\", min(harga))"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "u5l3",
+  "synopsis": "Kembalikan hasil dengan return agar pemanggil bisa menyimpan atau memakai ulang output (berbeda dari print()).",
+  "tags": [
+    "return",
+    "None",
+    "vs print()"
+  ],
+  "sections": [
+    {
+      "title": "1. return vs print()",
+      "body": "print() hanya menampilkan teks di layar dan menghasilkan None; return menyerahkan nilai aslinya kembali ke pemanggil.",
+      "code": [
+        "def double(n):",
+        "    return n * 2",
+        "",
+        "ans = double(5) + 1",
+        "print(ans)"
+      ]
+    }
+  ],
+  "playground": [
+    "def area(w, h):",
+    "    return w * h",
+    "",
+    "print(area(3, 4) * 2)"
+  ]
+}

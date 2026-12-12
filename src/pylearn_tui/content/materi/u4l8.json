@@ -1,0 +1,28 @@
+{
+  "id": "u4l8",
+  "synopsis": "Bangun penghitung mundur dan pertumbuhan berbasis kondisi memakai while.",
+  "tags": [
+    "while",
+    "hitung mundur",
+    "-="
+  ],
+  "sections": [
+    {
+      "title": "1. Pola while Praktis",
+      "body": "Loop while sangat cocok untuk hitung mundur atau menggandakan angka hingga melewati batas tertentu.",
+      "code": [
+        "n = 3",
+        "while n > 0:",
+        "    print(n)",
+        "    n -= 1",
+        "print(\"Mulai!\")"
+      ]
+    }
+  ],
+  "playground": [
+    "energi = 100",
+    "while energi > 20:",
+    "    print(\"Energi:\", energi)",
+    "    energi -= 30"
+  ]
+}

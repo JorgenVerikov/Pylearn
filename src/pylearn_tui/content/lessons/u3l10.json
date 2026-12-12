@@ -1,0 +1,114 @@
+{
+  "kind": "exam",
+  "id": "u3l10",
+  "unit_id": "u3",
+  "title": "Ujian Unit 3 · List & Koleksi",
+  "module_title": "Unit 3 (Indexing, Slicing, Sort & Statistik List)",
+  "target_module": "Unit 4 · Perulangan (Loop)",
+  "seconds": 210,
+  "quizzes": [
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil print dari kode ini?",
+      "code": [
+        "nums = [10, 20, 30, 40]",
+        "print(nums[-1], nums[1:3])"
+      ],
+      "options": [
+        "40 [20, 30]",
+        "40 [20, 30, 40]",
+        "10 [10, 20]",
+        "Error"
+      ],
+      "answer": "40 [20, 30]"
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Urutkan list nums dari nilai terkecil ke terbesar.",
+      "code": [
+        "nums.___()"
+      ],
+      "options": [
+        "sort",
+        "order",
+        "count",
+        "append"
+      ],
+      "answer": "sort"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil dari [2, 5, 2, 8].count(2)?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "8"
+      ],
+      "answer": "2"
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Tambahkan 9 ke akhir list scores.",
+      "tokens": [
+        "9",
+        "(",
+        ".append",
+        "scores",
+        ")"
+      ],
+      "answer": [
+        "scores",
+        ".append",
+        "(",
+        "9",
+        ")"
+      ]
+    }
+  ],
+  "case_title": "Pengolah Daftar Skor",
+  "case_scenario": "Tambahkan bonus 100 ke list scores, urutkan list dari kecil ke besar memakai .sort(), lalu simpan nilai total ke variabel total.",
+  "starter": [
+    "scores = [70, 55, 85]",
+    "",
+    "# 1. Tambahkan 100 ke scores menggunakan .append()",
+    "# 2. Urutkan scores menggunakan .sort()",
+    "# 3. Hitung jumlah semua elemen ke variabel total",
+    "",
+    "print(scores)",
+    "print(total)"
+  ],
+  "solution_code": [
+    "scores = [70, 55, 85]",
+    "scores.append(100)",
+    "scores.sort()",
+    "total = sum(scores)"
+  ],
+  "objectives": [
+    {
+      "label": "scores berisi [55, 70, 85, 100] terurut",
+      "checks": [
+        {
+          "type": "global",
+          "name": "scores",
+          "equals": [
+            55,
+            70,
+            85,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "label": "total bernilai 310",
+      "checks": [
+        {
+          "type": "global",
+          "name": "total",
+          "equals": 310
+        }
+      ]
+    }
+  ]
+}

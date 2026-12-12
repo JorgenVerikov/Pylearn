@@ -1,0 +1,33 @@
+{
+  "kind": "studio",
+  "id": "u6l5",
+  "title": "Menyeragamkan Huruf Teks",
+  "learn_paras": [
+    "`.upper()` dan `.lower()` mengembalikan string baru dengan huruf besar semua atau kecil semua tanpa mengubah string asli."
+  ],
+  "mission_text": "Ubah `email` menjadi huruf kecil semua lalu cetak hasilnya:",
+  "example_code": [
+    "code = \"halo\"",
+    "print(code.upper())  # HALO"
+  ],
+  "mission_note": "Output yang diharapkan: ada@py.com",
+  "starter": [
+    "email = \"ADA@PY.COM\"",
+    "# Cetak email dalam huruf kecil",
+    ""
+  ],
+  "hint_text": "Tulis print(email.lower()).",
+  "solution_code": [
+    "email = \"ADA@PY.COM\"",
+    "print(email.lower())"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "ada@py.com"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Email berhasil diubah ke huruf kecil."
+}

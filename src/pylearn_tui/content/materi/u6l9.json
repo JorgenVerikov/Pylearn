@@ -1,0 +1,25 @@
+{
+  "id": "u6l9",
+  "synopsis": "Rangkai beberapa metode string sekaligus untuk mengekstrak dan memformat data dari baris teks mentah.",
+  "tags": [
+    "method chaining",
+    "ekstraksi teks",
+    "parsing"
+  ],
+  "sections": [
+    {
+      "title": "1. Ekstraksi Terstruktur",
+      "body": "Gabungkan `.strip()`, `.split(': ')`, pengambilan indeks, dan `.upper()` dalam satu alur yang bersih.",
+      "code": [
+        "line = \"  user: ada lovelace  \"",
+        "name = line.strip().split(\": \")[1].upper()",
+        "print(name)"
+      ]
+    }
+  ],
+  "playground": [
+    "log = \"  status: ok  \"",
+    "hasil = log.strip().split(\": \")[1].upper()",
+    "print(hasil)"
+  ]
+}

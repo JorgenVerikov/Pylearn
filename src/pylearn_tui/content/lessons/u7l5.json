@@ -1,0 +1,41 @@
+{
+  "kind": "studio",
+  "id": "u7l5",
+  "title": "Pasangan & Rekaman Data",
+  "learn_paras": [
+    "Dictionary memungkinkanmu memberi label pada setiap kolom data—seperti koordinat, buku, atau produk."
+  ],
+  "mission_text": "Hitung luas ke `area` dengan mengalikan nilai key `\"w\"` dan `\"h\"` dari dict `box`, lalu cetak `area`:",
+  "example_code": [
+    "item = {\"qty\": 3, \"cost\": 5}",
+    "total = item[\"qty\"] * item[\"cost\"]",
+    "print(total)  # 15"
+  ],
+  "mission_note": "Output yang diharapkan: 24",
+  "starter": [
+    "box = {\"w\": 6, \"h\": 4}",
+    "# Hitung area dari box[\"w\"] dan box[\"h\"]",
+    "area = ",
+    "print(area)"
+  ],
+  "hint_text": "Tulis `area = box[\"w\"] * box[\"h\"]`.",
+  "solution_code": [
+    "box = {\"w\": 6, \"h\": 4}",
+    "area = box[\"w\"] * box[\"h\"]",
+    "print(area)"
+  ],
+  "checks": [
+    {
+      "type": "global",
+      "name": "area",
+      "equals": 24
+    },
+    {
+      "type": "stdout",
+      "equals": [
+        "24"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Luas dihitung dari record dict."
+}

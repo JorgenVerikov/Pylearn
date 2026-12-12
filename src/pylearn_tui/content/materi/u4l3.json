@@ -1,0 +1,28 @@
+{
+  "id": "u4l3",
+  "synopsis": "Ulangi blok kode selama suatu kondisi bernilai True dengan loop while.",
+  "tags": [
+    "while",
+    "kondisi",
+    "infinite loop"
+  ],
+  "sections": [
+    {
+      "title": "1. Dasar Loop while",
+      "body": "Loop while mengevaluasi kondisinya sebelum tiap putaran. Pastikan variabel kontrol berubah agar kondisi kelak bernilai False.",
+      "code": [
+        "hp = 3",
+        "while hp > 0:",
+        "    print(\"HP:\", hp)",
+        "    hp -= 1"
+      ],
+      "pitfall": "Kondisi yang selalu True tanpa pembaruan variabel menyebabkan infinite loop."
+    }
+  ],
+  "playground": [
+    "n = 1",
+    "while n < 16:",
+    "    print(n)",
+    "    n *= 2"
+  ]
+}

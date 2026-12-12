@@ -1,0 +1,25 @@
+{
+  "id": "u6l3",
+  "synopsis": "Bersihkan spasi tepi dengan .strip(), pecah teks menjadi list dengan .split(), dan gabungkan dengan .join().",
+  "tags": [
+    ".strip()",
+    ".split()",
+    ".join()"
+  ],
+  "sections": [
+    {
+      "title": "1. Mengurai & Memformat Teks",
+      "body": "`.strip()` menghapus spasi awal/akhir; `.split(sep)` memecah string menjadi list; `sep.join(list)` menggabungkan item menjadi teks.",
+      "code": [
+        "raw = \"  a,b,c  \"",
+        "parts = raw.strip().split(\",\")",
+        "print(parts)",
+        "print(\"-\".join(parts))"
+      ]
+    }
+  ],
+  "playground": [
+    "words = \"  halo   dunia \".strip().split()",
+    "print(\"_\".join(words))"
+  ]
+}

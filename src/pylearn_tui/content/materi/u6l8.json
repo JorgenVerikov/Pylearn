@@ -1,0 +1,27 @@
+{
+  "id": "u6l8",
+  "synopsis": "Validasi isi teks apakah hanya terdiri dari angka atau huruf alfabet menggunakan .isdigit() dan .isalpha().",
+  "tags": [
+    ".isdigit()",
+    ".isalpha()",
+    "validasi input"
+  ],
+  "sections": [
+    {
+      "title": "1. Validasi Karakter String",
+      "body": "`.isdigit()` bernilai True jika seluruh karakter teks adalah digit 0–9. `.isalpha()` bernilai True jika seluruhnya huruf alfabet A–Z.",
+      "code": [
+        "pin = \"40291\"",
+        "code = \"PYID\"",
+        "print(pin.isdigit(), code.isalpha())",
+        "print(\"py3\".isalpha())"
+      ],
+      "pitfall": "Spasi atau tanda baca di dalam string membuat .isdigit() dan .isalpha() mengembalikan False."
+    }
+  ],
+  "playground": [
+    "usia = \"19\"",
+    "if usia.isdigit():",
+    "    print(\"Valid:\", int(usia) + 1)"
+  ]
+}

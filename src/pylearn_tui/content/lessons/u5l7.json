@@ -1,0 +1,55 @@
+{
+  "kind": "studio",
+  "id": "u5l7",
+  "title": "Fungsi Pengolah List",
+  "learn_paras": [
+    "Mengoper list ke dalam fungsi memungkinkan kita membungkus perhitungan berulang—seperti menghitung jumlah item yang memenuhi syarat—agar bisa dipakai pada list apa pun."
+  ],
+  "mission_text": "Lengkapi `count_high(nums)` agar menghitung dan mengembalikan berapa banyak angka >= 50:",
+  "example_code": [
+    "def count_zero(arr):",
+    "    c = 0",
+    "    for v in arr:",
+    "        if v == 0:",
+    "            c += 1",
+    "    return c",
+    "",
+    "print(count_zero([0, 1, 0]))  # 2"
+  ],
+  "mission_note": "Output yang diharapkan: 2",
+  "starter": [
+    "def count_high(nums):",
+    "    total = 0",
+    "    for n in nums:",
+    "        # Tambah total jika n >= 50",
+    "        ",
+    "    return total",
+    "",
+    "print(count_high([20, 55, 80, 10]))"
+  ],
+  "hint_text": "Tambahkan `if n >= 50:` dan di dalamnya `total += 1`.",
+  "solution_code": [
+    "def count_high(nums):",
+    "    total = 0",
+    "    for n in nums:",
+    "        if n >= 50:",
+    "            total += 1",
+    "    return total",
+    "",
+    "print(count_high([20, 55, 80, 10]))"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "2"
+      ]
+    },
+    {
+      "type": "call",
+      "expr": "count_high([10, 50, 90, 49])",
+      "last_line": "2"
+    }
+  ],
+  "success_msg": "Lulus! Fungsi pengolah list mengembalikan hitungan yang tepat."
+}

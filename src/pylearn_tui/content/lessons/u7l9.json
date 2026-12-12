@@ -1,0 +1,33 @@
+{
+  "kind": "studio",
+  "id": "u7l9",
+  "title": "Debugging Error Umum",
+  "learn_paras": [
+    "Mengenali jenis error dengan cepat membuatmu lebih mahir: perbaiki TypeError (`str + int`), salah ketik NameError, dan titik dua yang hilang."
+  ],
+  "mission_text": "Perbaiki kode rusak ini agar mencetak \"Age: 20\" tanpa TypeError:",
+  "example_code": [
+    "score = 95",
+    "print(\"Skor: \" + str(score))  # Skor: 95"
+  ],
+  "mission_note": "Output yang diharapkan: Age: 20",
+  "starter": [
+    "age = 20",
+    "# Perbaiki bug di bawah:",
+    "print(\"Age: \" + age)"
+  ],
+  "hint_text": "Bungkus `age` dengan `str(age)` atau pakai `print(f\"Age: {age}\")`.",
+  "solution_code": [
+    "age = 20",
+    "print(\"Age: \" + str(age))"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "Age: 20"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Bug berhasil diperbaiki."
+}

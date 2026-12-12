@@ -1,0 +1,23 @@
+{
+  "id": "u4l5",
+  "synopsis": "Terapkan loop for untuk memproses setiap item list secara terstruktur dan terindentasi.",
+  "tags": [
+    "for item in list",
+    "indentasi"
+  ],
+  "sections": [
+    {
+      "title": "1. Praktik Loop for",
+      "body": "Semua baris berindentasi di bawah header `for` akan dijalankan sekali untuk setiap elemen list.",
+      "code": [
+        "names = [\"Ada\", \"Bob\", \"Kai\"]",
+        "for n in names:",
+        "    print(n)"
+      ]
+    }
+  ],
+  "playground": [
+    "for kota in [\"Jakarta\", \"Bandung\", \"Surabaya\"]:",
+    "    print(\"Kota:\", kota)"
+  ]
+}

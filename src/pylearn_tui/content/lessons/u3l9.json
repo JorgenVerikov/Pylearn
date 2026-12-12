@@ -1,0 +1,40 @@
+{
+  "kind": "studio",
+  "id": "u3l9",
+  "title": "List Bersarang (Matriks 2D)",
+  "learn_paras": [
+    "List bisa berisi list lain di dalamnya untuk membentuk tabel atau grid 2D. Akses selnya lewat dua index: `grid[baris][kolom]`."
+  ],
+  "mission_text": "Baca angka 5 dari `grid` menggunakan dua index dan simpan ke `mid`, lalu cetak `mid`:",
+  "example_code": [
+    "board = [[\"a\", \"b\"], [\"c\", \"d\"]]",
+    "print(board[0][1])  # b"
+  ],
+  "mission_note": "Output yang diharapkan: 5",
+  "starter": [
+    "grid = [[1, 2, 3], [4, 5, 6]]",
+    "# Ambil angka 5 dari grid",
+    "mid = ",
+    "print(mid)"
+  ],
+  "hint_text": "Baris kedua adalah index 1 dan kolom tengah adalah index 1: `grid[1][1]`.",
+  "solution_code": [
+    "grid = [[1, 2, 3], [4, 5, 6]]",
+    "mid = grid[1][1]",
+    "print(mid)"
+  ],
+  "checks": [
+    {
+      "type": "global",
+      "name": "mid",
+      "equals": 5
+    },
+    {
+      "type": "stdout",
+      "equals": [
+        "5"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Nilai grid[1][1] terbaca tepat."
+}

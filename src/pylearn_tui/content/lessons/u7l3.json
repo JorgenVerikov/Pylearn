@@ -1,0 +1,107 @@
+{
+  "kind": "classic",
+  "id": "u7l3",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Menambah & Menimpa Key",
+      "body": "Menulis d[key] = value membuat key jika belum ada, atau mengganti nilainya jika sudah ada.",
+      "code": [
+        "bag = {\"gold\": 10}",
+        "bag[\"gold\"] += 15",
+        "bag[\"potion\"] = 1",
+        "print(bag)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Menghapus Key dengan .pop()",
+      "body": "Panggil d.pop(key) untuk menghapus key sekaligus mengambil nilai yang tersimpan.",
+      "code": [
+        "bag = {\"gold\": 10, \"key\": 1}",
+        "used = bag.pop(\"key\")",
+        "print(used, bag)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Atur 'role' di user menjadi 'admin'.",
+      "code": [
+        "user___ = \"admin\""
+      ],
+      "options": [
+        "[\"role\"]",
+        "(\"role\")",
+        ".role",
+        "{role}"
+      ],
+      "answer": "[\"role\"]",
+      "why": "Notasi kurung siku user['role'] = ... mengisi nilai key tersebut."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa yang tercetak di sini?",
+      "code": [
+        "bag = {\"gold\": 10}",
+        "bag[\"gold\"] += 15",
+        "print(bag[\"gold\"])"
+      ],
+      "options": [
+        "25",
+        "10",
+        "15",
+        "Error"
+      ],
+      "answer": "25",
+      "why": "10 + 15 = 25 disimpan kembali ke key 'gold'."
+    },
+    {
+      "kind": "study",
+      "title": "Nilai Cadangan Saat Pop",
+      "body": "Memberikan default pada .pop('key', None) mencegah KeyError bila key mungkin sudah tidak ada.",
+      "tip": "d['k'] += 1 gagal jika 'k' belum ada—buat dulu atau pakai .get().",
+      "code": [
+        "d = {\"a\": 1}",
+        "print(d.pop(\"z\", 0))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Atur score['p1'] = 50.",
+      "tokens": [
+        "=",
+        "'p1'",
+        ":",
+        "]",
+        "50",
+        "score",
+        "["
+      ],
+      "answer": [
+        "score",
+        "[",
+        "'p1'",
+        "]",
+        "=",
+        "50"
+      ],
+      "why": "score['p1'] = 50 memperbarui key 'p1'."
+    },
+    {
+      "kind": "code",
+      "prompt": "Tambahkan 20 ke gold[\"coins\"], lalu cetak gold[\"coins\"].",
+      "goal": "Output yang diharapkan: 30",
+      "starter": [
+        "gold = {\"coins\": 10}",
+        ""
+      ],
+      "expected_out": [
+        "30"
+      ],
+      "why": "Tulis gold[\"coins\"] += 20 lalu print(gold[\"coins\"])."
+    }
+  ]
+}

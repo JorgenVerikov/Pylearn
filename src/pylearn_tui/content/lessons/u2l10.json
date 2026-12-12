@@ -1,0 +1,127 @@
+{
+  "kind": "exam",
+  "id": "u2l10",
+  "unit_id": "u2",
+  "title": "Ujian Unit 2 · Percabangan",
+  "module_title": "Unit 2 (Perbandingan & if/else)",
+  "target_module": "Unit 3 · List & Koleksi",
+  "seconds": 210,
+  "quizzes": [
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil print dari kode ini?",
+      "code": [
+        "score = 75",
+        "if score >= 80:",
+        "    print('A')",
+        "elif score >= 70:",
+        "    print('B')",
+        "else:",
+        "    print('C')"
+      ],
+      "options": [
+        "B",
+        "A",
+        "C",
+        "Error"
+      ],
+      "answer": "B"
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Periksa apakah KEDUA kondisi bernilai benar.",
+      "code": [
+        "if age >= 18 ___ has_id:",
+        "    print('Enter')"
+      ],
+      "options": [
+        "and",
+        "or",
+        "&&",
+        "not"
+      ],
+      "answer": "and"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil evaluasi `not (4 == 4)`?",
+      "options": [
+        "False",
+        "True",
+        "4",
+        "Error"
+      ],
+      "answer": "False"
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Periksa apakah x tidak sama dengan 0.",
+      "tokens": [
+        "!=",
+        "0",
+        "if",
+        ":",
+        "x",
+        "=="
+      ],
+      "answer": [
+        "if",
+        "x",
+        "!=",
+        "0",
+        ":"
+      ]
+    }
+  ],
+  "case_title": "Validator Gerbang Tiket",
+  "case_scenario": "Lengkapi gate_status(age, vip): kembalikan 'VIP' jika vip bernilai True, 'Adult' jika age >= 18, selain itu kembalikan 'Youth'.",
+  "starter": [
+    "def gate_status(age, vip):",
+    "    # Kembalikan \"VIP\", \"Adult\", atau \"Youth\"",
+    "    return \"Youth\"",
+    "",
+    "print(gate_status(15, True))",
+    "print(gate_status(21, False))",
+    "print(gate_status(12, False))"
+  ],
+  "solution_code": [
+    "def gate_status(age, vip):",
+    "    if vip:",
+    "        return \"VIP\"",
+    "    if age >= 18:",
+    "        return \"Adult\"",
+    "    return \"Youth\""
+  ],
+  "objectives": [
+    {
+      "label": "gate_status(15, True) mengembalikan \"VIP\"",
+      "checks": [
+        {
+          "type": "call",
+          "expr": "gate_status(15, True)",
+          "last_line": "VIP"
+        }
+      ]
+    },
+    {
+      "label": "gate_status(21, False) mengembalikan \"Adult\"",
+      "checks": [
+        {
+          "type": "call",
+          "expr": "gate_status(21, False)",
+          "last_line": "Adult"
+        }
+      ]
+    },
+    {
+      "label": "gate_status(12, False) mengembalikan \"Youth\"",
+      "checks": [
+        {
+          "type": "call",
+          "expr": "gate_status(12, False)",
+          "last_line": "Youth"
+        }
+      ]
+    }
+  ]
+}

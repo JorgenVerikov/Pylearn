@@ -1,0 +1,27 @@
+{
+  "id": "u3l5",
+  "synopsis": "Ganti elemen list melalui indeksnya dan gabungkan dua list menggunakan operator +.",
+  "tags": [
+    "mutasi [i]",
+    "gabung +",
+    "ulang *"
+  ],
+  "sections": [
+    {
+      "title": "1. Mengubah & Menggabungkan List",
+      "body": "Menulis `items[1] = nilai` langsung menimpa elemen kedua. Operator `+` menyambungkan dua list menjadi list baru tanpa mengubah list asal.",
+      "code": [
+        "a = [1, 2]",
+        "b = [3, 4]",
+        "a[0] = 9",
+        "print(a + b)"
+      ]
+    }
+  ],
+  "playground": [
+    "base = [\"apel\", \"jeruk\"]",
+    "extra = [\"mangga\"]",
+    "base[1] = \"pir\"",
+    "print(base + extra)"
+  ]
+}

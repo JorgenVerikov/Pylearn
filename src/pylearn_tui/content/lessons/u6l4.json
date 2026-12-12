@@ -1,0 +1,94 @@
+{
+  "kind": "classic",
+  "id": "u6l4",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Mengganti Teks dengan .replace()",
+      "body": "s.replace(lama, baru) membuat string baru dengan mengganti semua kemunculan substring lama menjadi baru.",
+      "code": [
+        "msg = \"hi Ada\"",
+        "print(msg.replace(\"hi\", \"hello\"))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Mengecek Substring dengan in",
+      "body": "Gunakan `\"sub\" in teks` untuk memeriksa apakah suatu potongan teks terdapat di dalam string.",
+      "code": [
+        "email = \"ada@py.org\"",
+        "print(\"@\" in email)",
+        "print(\".\" in \"abc\")"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil dari \"cat\".replace(\"c\", \"b\")?",
+      "options": [
+        "\"bat\"",
+        "\"cat\"",
+        "\"b\"",
+        "Error"
+      ],
+      "answer": "\"bat\"",
+      "why": "Huruf 'c' diganti menjadi 'b' sehingga menjadi 'bat'."
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Periksa apakah '@' ada di dalam email.",
+      "code": [
+        "valid = \"@\" ___ email"
+      ],
+      "options": [
+        "in",
+        "has",
+        "at",
+        "=="
+      ],
+      "answer": "in",
+      "why": "Operator keanggotaan string di Python adalah `in`."
+    },
+    {
+      "kind": "study",
+      "title": "Menghapus Karakter dengan Replace",
+      "body": "Mengganti teks dengan string kosong ('') berguna untuk menghapus karakter atau tanda hubung yang tidak diinginkan.",
+      "tip": "Pengecekan `in` peka huruf besar/kecil: `'a' in 'Ada'` memeriksa huruf kecil.",
+      "code": [
+        "phone = \"081-234-567\"",
+        "print(phone.replace(\"-\", \"\"))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Periksa apakah 'py' ada di dalam filename.",
+      "tokens": [
+        "filename",
+        "'py'",
+        "has",
+        "in"
+      ],
+      "answer": [
+        "'py'",
+        "in",
+        "filename"
+      ],
+      "why": "'py' in filename mengembalikan True jika ditemukan."
+    },
+    {
+      "kind": "code",
+      "prompt": "Ganti semua spasi pada title menjadi \"_\" dan cetak hasilnya.",
+      "goal": "Output yang diharapkan: belajar_python",
+      "starter": [
+        "title = \"belajar python\"",
+        ""
+      ],
+      "expected_out": [
+        "belajar_python"
+      ],
+      "why": "Tulis print(title.replace(\" \", \"_\"))."
+    }
+  ]
+}

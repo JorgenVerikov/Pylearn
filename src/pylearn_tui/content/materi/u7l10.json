@@ -1,0 +1,26 @@
+{
+  "id": "u7l10",
+  "synopsis": "Persiapan Ujian Akhir Unit 7: dictionary, peta frekuensi, dan agregasi keranjang belanja.",
+  "tags": [
+    "Ujian Unit 7",
+    "Dict",
+    "Ujian Akhir"
+  ],
+  "sections": [
+    {
+      "title": "Persiapan Proyek Akhir",
+      "body": "Tinjau ulang penggunaan .get(), iterasi list berisi dict, serta deduplikasi item dengan not in.",
+      "code": [
+        "cart = [{\"name\": \"pen\", \"price\": 3, \"qty\": 4}]",
+        "print(cart[0][\"price\"] * cart[0][\"qty\"])"
+      ]
+    }
+  ],
+  "playground": [
+    "cart = [{\"name\": \"pen\", \"price\": 3, \"qty\": 4}, {\"name\": \"book\", \"price\": 10, \"qty\": 2}]",
+    "total = 0",
+    "for x in cart:",
+    "    total += x[\"price\"] * x[\"qty\"]",
+    "print(total)"
+  ]
+}

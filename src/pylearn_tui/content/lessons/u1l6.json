@@ -29,8 +29,7 @@
       "type": "stdout",
       "equals": [
         "3 2 16"
-      ],
-      "msg": "Harusnya \"3 2 16\"."
+      ]
     }
   ],
   "success_msg": "Lulus! Floor division, sisa bagi, dan pangkat sudah tepat."

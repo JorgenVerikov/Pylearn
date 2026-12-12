@@ -1,0 +1,26 @@
+{
+  "id": "u7l4",
+  "synopsis": "Telusuri key dictionary, .keys(), dan .values() menggunakan loop for.",
+  "tags": [
+    "for k in dict",
+    ".keys()",
+    ".values()"
+  ],
+  "sections": [
+    {
+      "title": "1. Melakukan Loop pada Dictionary",
+      "body": "Melakukan loop langsung pada dict akan mengunjungi setiap key. Gunakan d.values() untuk menelusuri nilainya.",
+      "code": [
+        "prices = {\"tea\": 4, \"cake\": 6}",
+        "for item in prices:",
+        "    print(item, prices[item])",
+        "print(\"Total:\", sum(prices.values()))"
+      ]
+    }
+  ],
+  "playground": [
+    "menu = {\"espresso\": 3, \"latte\": 5}",
+    "for k in menu:",
+    "    print(k, \"->\", menu[k])"
+  ]
+}

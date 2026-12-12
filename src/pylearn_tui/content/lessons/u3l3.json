@@ -1,0 +1,99 @@
+{
+  "kind": "classic",
+  "id": "u3l3",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Slicing Sub-List [start:stop]",
+      "body": "Slicing mengambil sebagian isi list mulai dari start dan berhenti SEBELUM stop.",
+      "code": [
+        "letters = [\"a\", \"b\", \"c\", \"d\"]",
+        "print(letters[1:3])"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Mengosongkan Start atau Stop",
+      "body": "Kosongkan start ([:2]) untuk memotong dari index 0, atau kosongkan stop ([2:]) untuk memotong sampai akhir.",
+      "code": [
+        "letters = [\"a\", \"b\", \"c\", \"d\"]",
+        "print(letters[:2])",
+        "print(letters[2:])"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil dari ['a','b','c','d'][1:3]?",
+      "options": [
+        "['b', 'c']",
+        "['b', 'c', 'd']",
+        "['a', 'b', 'c']",
+        "['c', 'd']"
+      ],
+      "answer": "['b', 'c']",
+      "why": "Mulai di index 1 ('b') dan berhenti sebelum index 3 ('d')."
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Potong dari awal hingga sebelum index 2.",
+      "code": [
+        "top2 = nums[___]"
+      ],
+      "options": [
+        ":2",
+        "1:2",
+        "0-2",
+        "..2"
+      ],
+      "answer": ":2",
+      "why": "[:2] mulai dari 0 dan berhenti sebelum index 2."
+    },
+    {
+      "kind": "study",
+      "title": "Slicing Tidak Mengubah List Asli",
+      "body": "Slice selalu mengembalikan list baru dan membiarkan list aslinya tetap utuh.",
+      "tip": "Pada xs[a:b], index b tidak pernah ikut masuk.",
+      "code": [
+        "nums = [10, 20, 30]",
+        "sub = nums[:2]",
+        "print(sub, nums)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Potong nums dari index 2 hingga akhir.",
+      "tokens": [
+        ":",
+        "nums",
+        "]",
+        "0",
+        "2",
+        "["
+      ],
+      "answer": [
+        "nums",
+        "[",
+        "2",
+        ":",
+        "]"
+      ],
+      "why": "nums[2:] memotong dari index 2 sampai habis."
+    },
+    {
+      "kind": "code",
+      "prompt": "Cetak 2 item pertama dari nums memakai slicing.",
+      "goal": "Output yang diharapkan: [5, 10]",
+      "starter": [
+        "nums = [5, 10, 15, 20]",
+        ""
+      ],
+      "expected_out": [
+        "[5, 10]"
+      ],
+      "why": "Tulis print(nums[:2])."
+    }
+  ]
+}

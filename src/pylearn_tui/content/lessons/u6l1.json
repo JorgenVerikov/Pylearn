@@ -1,0 +1,96 @@
+{
+  "kind": "classic",
+  "id": "u6l1",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Indexing Karakter String",
+      "body": "Seperti list, setiap karakter dalam string punya posisi mulai dari 0, dan -1 menunjuk karakter terakhir.",
+      "code": [
+        "word = \"Python\"",
+        "print(word[0], word[-1])"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Memotong Teks dengan Slicing [a:b]",
+      "body": "Ambil potongan teks menggunakan s[start:stop]. Karakter pada index stop tidak ikut masuk.",
+      "code": [
+        "word = \"Python\"",
+        "print(word[:2])",
+        "print(word[1:4])"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa hasil dari \"hello\"[1:4]?",
+      "options": [
+        "\"ell\"",
+        "\"hel\"",
+        "\"llo\"",
+        "\"ello\""
+      ],
+      "answer": "\"ell\"",
+      "why": "Mulai di index 1 ('e') hingga sebelum index 4 ('o')."
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Ambil 3 karakter pertama dari word.",
+      "code": [
+        "prefix = word[___]"
+      ],
+      "options": [
+        ":3",
+        "0-3",
+        "1:3",
+        "..3"
+      ],
+      "answer": ":3",
+      "why": "[:3] memotong dari index 0 sampai 2 (3 karakter)."
+    },
+    {
+      "kind": "study",
+      "title": "Panjang String dengan len()",
+      "body": "len(teks) menghitung seluruh karakter termasuk spasi dan tanda baca.",
+      "tip": "String tidak bisa diubah per index secara langsung (immutable).",
+      "code": [
+        "msg = \"Hi!\"",
+        "print(len(msg))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Ambil karakter terakhir dari teks s.",
+      "tokens": [
+        "]",
+        "s",
+        "0",
+        "-1",
+        "["
+      ],
+      "answer": [
+        "s",
+        "[",
+        "-1",
+        "]"
+      ],
+      "why": "Index -1 mengambil karakter paling akhir."
+    },
+    {
+      "kind": "code",
+      "prompt": "Cetak 2 huruf pertama dari code = \"PYTHON\" menggunakan slicing.",
+      "goal": "Output yang diharapkan: PY",
+      "starter": [
+        "code = \"PYTHON\"",
+        ""
+      ],
+      "expected_out": [
+        "PY"
+      ],
+      "why": "Tulis print(code[:2])."
+    }
+  ]
+}

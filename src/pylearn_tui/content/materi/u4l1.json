@@ -1,0 +1,27 @@
+{
+  "id": "u4l1",
+  "synopsis": "Telusuri setiap elemen dalam list atau karakter string satu per satu menggunakan loop for.",
+  "tags": [
+    "for ... in",
+    "iterasi",
+    "urutan"
+  ],
+  "sections": [
+    {
+      "title": "1. Loop for pada Urutan",
+      "body": "Loop for mengikat setiap elemen dari list atau string ke variabel loop satu per satu secara otomatis.",
+      "code": [
+        "colors = [\"merah\", \"biru\", \"emas\"]",
+        "for c in colors:",
+        "    print(c)",
+        "",
+        "for ch in \"PY\":",
+        "    print(ch)"
+      ]
+    }
+  ],
+  "playground": [
+    "for nama in [\"Ada\", \"Bob\", \"Kai\"]:",
+    "    print(\"Halo\", nama)"
+  ]
+}

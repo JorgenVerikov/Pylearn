@@ -1,0 +1,115 @@
+{
+  "kind": "exam",
+  "id": "u5l10",
+  "unit_id": "u5",
+  "title": "Ujian Unit 5 · Fungsi (def)",
+  "module_title": "Unit 5 (def, Parameter, Return, Scope & Komposisi)",
+  "target_module": "Unit 6 · Manipulasi String",
+  "seconds": 210,
+  "quizzes": [
+    {
+      "kind": "choice",
+      "prompt": "Apa yang dikembalikan fungsi jika tidak memiliki return?",
+      "options": [
+        "None",
+        "0",
+        "False",
+        "Error"
+      ],
+      "answer": "None"
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Definisikan parameter default tax = 0.1.",
+      "code": [
+        "def calc(p, tax___0.1):",
+        "    return p * (1 + tax)"
+      ],
+      "options": [
+        "=",
+        ":",
+        "==",
+        "->"
+      ],
+      "answer": "="
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa output dari kode ini?",
+      "code": [
+        "def add2(x):",
+        "    return x + 2",
+        "def dbl(x):",
+        "    return x * 2",
+        "print(dbl(add2(4)))"
+      ],
+      "options": [
+        "12",
+        "10",
+        "8",
+        "Error"
+      ],
+      "answer": "12"
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Buat header fungsi area dengan parameter w dan h.",
+      "tokens": [
+        "def",
+        "area",
+        "(",
+        "w",
+        ",",
+        "h",
+        ")",
+        ":"
+      ],
+      "answer": [
+        "def",
+        "area",
+        "(",
+        "w",
+        ",",
+        "h",
+        ")",
+        ":"
+      ]
+    }
+  ],
+  "case_title": "Kalkulator Tagihan",
+  "case_scenario": "Buat fungsi calc_bill(price, qty=1, discount=0) yang mengembalikan (price * qty) - discount.",
+  "starter": [
+    "def calc_bill(price, qty=1, discount=0):",
+    "    # Kembalikan (price * qty) - discount",
+    "    return 0",
+    "",
+    "print(calc_bill(20))",
+    "print(calc_bill(15, 3, 5))"
+  ],
+  "solution_code": [
+    "def calc_bill(price, qty=1, discount=0):",
+    "    return price * qty - discount"
+  ],
+  "objectives": [
+    {
+      "label": "calc_bill(20) mengembalikan 20 (pakai default qty=1, discount=0)",
+      "checks": [
+        {
+          "type": "call",
+          "expr": "calc_bill(20)",
+          "last_line": "20"
+        }
+      ]
+    },
+    {
+      "label": "calc_bill(15, 3, 5) mengembalikan 40",
+      "checks": [
+        {
+          "type": "call",
+          "expr": "calc_bill(15, 3, 5)",
+          "last_line": "40"
+        }
+      ]
+    }
+  ]
+}

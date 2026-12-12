@@ -1,0 +1,107 @@
+{
+  "kind": "classic",
+  "id": "u5l3",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Mengembalikan Nilai dengan return",
+      "body": "return mengirim hasil hitungan kembali ke pemanggil agar bisa disimpan ke variabel atau dipakai lagi dalam rumus.",
+      "code": [
+        "def triple(n):",
+        "    return n * 3",
+        "",
+        "ans = triple(4) + 1",
+        "print(ans)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "print() vs return",
+      "body": "Jika fungsi hanya memakai print() tanpa return, fungsi itu diam-diam mengembalikan None.",
+      "code": [
+        "def bad():",
+        "    x = 5",
+        "",
+        "print(bad())"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Kirim hasil hitungan kembali ke pemanggil.",
+      "code": [
+        "def triple(n):",
+        "    ___ n * 3"
+      ],
+      "options": [
+        "return",
+        "print",
+        "send",
+        "yield"
+      ],
+      "answer": "return",
+      "why": "return menyerahkan nilai keluar dari fungsi."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa yang dikembalikan fungsi jika tanpa return?",
+      "options": [
+        "None",
+        "0",
+        "False",
+        "Variabel terakhir"
+      ],
+      "answer": "None",
+      "why": "Fungsi tanpa return otomatis mengembalikan None."
+    },
+    {
+      "kind": "study",
+      "title": "return Langsung Keluar",
+      "body": "Begitu Python menemui return, fungsi langsung selesai saat itu juga—cocok untuk guard clause.",
+      "tip": "Baris apa pun setelah return di cabang yang sama tidak akan dijalankan.",
+      "code": [
+        "def check(n):",
+        "    if n < 0:",
+        "        return \"neg\"",
+        "    return \"ok\"",
+        "",
+        "print(check(-2), check(5))"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Kembalikan a + b dari sebuah fungsi.",
+      "tokens": [
+        "print",
+        "a",
+        "+",
+        "b",
+        "return"
+      ],
+      "answer": [
+        "return",
+        "a",
+        "+",
+        "b"
+      ],
+      "why": "return diikuti ekspresi a + b."
+    },
+    {
+      "kind": "code",
+      "prompt": "Buat square(n) yang mengembalikan n * n, lalu cetak square(6).",
+      "goal": "Output yang diharapkan: 36",
+      "starter": [
+        "def square(n):",
+        "    ",
+        "",
+        "print(square(6))"
+      ],
+      "expected_out": [
+        "36"
+      ],
+      "why": "Beri indentasi return n * n di dalam square."
+    }
+  ]
+}

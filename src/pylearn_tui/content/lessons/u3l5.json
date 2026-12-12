@@ -1,0 +1,40 @@
+{
+  "kind": "studio",
+  "id": "u3l5",
+  "title": "Ubah Elemen & Gabung List",
+  "learn_paras": [
+    "Elemen di dalam list dapat diubah langsung melalui index (`nums[1] = 99`), dan dua list bisa digabung memakai `+`."
+  ],
+  "mission_text": "Ganti `items[1]` menjadi \"pen\" lalu gabungkan dengan `extra` ke dalam `all_items` dan cetak:",
+  "example_code": [
+    "cart = [\"roti\", \"susu\"]",
+    "more = [\"kopi\"]",
+    "cart[0] = \"teh\"",
+    "print(cart + more)"
+  ],
+  "mission_note": "Output yang diharapkan: ['book', 'pen', 'eraser']",
+  "starter": [
+    "items = [\"book\", \"pencil\"]",
+    "extra = [\"eraser\"]",
+    "# Ubah items[1] ke \"pen\" lalu gabungkan dengan extra",
+    "all_items = ",
+    "print(all_items)"
+  ],
+  "hint_text": "Tulis `items[1] = \"pen\"` lalu `all_items = items + extra`.",
+  "solution_code": [
+    "items = [\"book\", \"pencil\"]",
+    "extra = [\"eraser\"]",
+    "items[1] = \"pen\"",
+    "all_items = items + extra",
+    "print(all_items)"
+  ],
+  "checks": [
+    {
+      "type": "stdout",
+      "equals": [
+        "['book', 'pen', 'eraser']"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Elemen diubah dan kedua list digabungkan."
+}

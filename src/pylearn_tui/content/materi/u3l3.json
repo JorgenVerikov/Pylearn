@@ -1,0 +1,24 @@
+{
+  "id": "u3l3",
+  "synopsis": "Ambil potongan sub-list menggunakan sintaks slice list[start:stop].",
+  "tags": [
+    "slicing",
+    "[a:b]",
+    "[:n]"
+  ],
+  "sections": [
+    {
+      "title": "1. Aturan Slicing",
+      "body": "list[a:b] menyertakan indeks a dan berhenti SEBELUM indeks b. Mengosongkan a dimulai dari 0; mengosongkan b berlanjut hingga akhir.",
+      "code": [
+        "letters = [\"a\", \"b\", \"c\", \"d\"]",
+        "print(letters[1:3])",
+        "print(letters[:2])"
+      ]
+    }
+  ],
+  "playground": [
+    "nums = [10, 20, 30, 40, 50]",
+    "print(nums[1:4], nums[2:])"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "u2l10",
+  "synopsis": "Tinjau operator perbandingan, rantai elif, dan operator boolean sebelum mengikuti Ujian Unit 2.",
+  "tags": [
+    "Ujian Unit 2",
+    "if/elif/else",
+    "and/or/not"
+  ],
+  "sections": [
+    {
+      "title": "Persiapan Ujian Unit 2",
+      "body": "Perhatikan urutan prioritas operator (not -> and -> or) dan urutan cabang pada struktur if/elif/else.",
+      "code": [
+        "def gate(age, vip):",
+        "    if vip:",
+        "        return \"VIP\"",
+        "    elif age >= 18:",
+        "        return \"Adult\"",
+        "    return \"Youth\"",
+        "print(gate(15, True))"
+      ]
+    }
+  ],
+  "playground": [
+    "score = 75",
+    "if score >= 80:",
+    "    print(\"A\")",
+    "elif score >= 70:",
+    "    print(\"B\")"
+  ]
+}

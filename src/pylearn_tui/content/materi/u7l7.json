@@ -1,0 +1,29 @@
+{
+  "id": "u7l7",
+  "synopsis": "Olah kumpulan dictionary (list of records) yang realistis seperti baris data API atau keranjang belanja.",
+  "tags": [
+    "list of dicts",
+    "records[0]['k']",
+    "agregasi"
+  ],
+  "sections": [
+    {
+      "title": "1. List Berisi Dictionary",
+      "body": "Lakukan loop pada setiap dict di dalam list lalu akses field-nya menggunakan ['key'].",
+      "code": [
+        "players = [{\"name\": \"Ada\", \"score\": 10}, {\"name\": \"Bob\", \"score\": 15}]",
+        "total = 0",
+        "for p in players:",
+        "    total += p[\"score\"]",
+        "print(total)"
+      ]
+    }
+  ],
+  "playground": [
+    "cart = [{\"price\": 4, \"qty\": 2}, {\"price\": 5, \"qty\": 1}]",
+    "total = 0",
+    "for row in cart:",
+    "    total += row[\"price\"] * row[\"qty\"]",
+    "print(total)"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "kind": "classic",
+  "id": "u2l3",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Membuka Blok if",
+      "body": "Pernyataan if menjalankan kode hanya saat kondisinya True. Selalu akhiri baris pembuka dengan titik dua (:).",
+      "code": [
+        "energy = 10",
+        "if energy > 0:",
+        "    print(\"Siap\")"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Dilewati Saat False",
+      "body": "Jika kondisinya bernilai False, Python melewati seluruh baris berindentasi di dalam blok if.",
+      "code": [
+        "ready = False",
+        "if ready:",
+        "    print(\"Go!\")",
+        "print(\"Done\")"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Lengkapi baris pembuka if.",
+      "code": [
+        "if age >= 18___",
+        "    print('adult')"
+      ],
+      "options": [
+        ":",
+        ";",
+        ")",
+        "{"
+      ],
+      "answer": ":",
+      "why": "Header blok Python selalu diakhiri titik dua (:)."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa yang menandai blok kode di Python?",
+      "options": [
+        "Indentasi",
+        "Kurung kurawal",
+        "begin/end",
+        "Titik koma"
+      ],
+      "answer": "Indentasi",
+      "why": "Python memakai indentasi 4 spasi alih-alih { }."
+    },
+    {
+      "kind": "study",
+      "title": "Blok Banyak Baris",
+      "body": "Setiap baris dengan indentasi 4 spasi yang sejajar termasuk ke blok if; keluar dari indentasi kembali ke alur normal.",
+      "tip": "Spasi yang tidak konsisten di dalam blok menyebabkan IndentationError.",
+      "code": [
+        "coins = 50",
+        "if coins >= 30:",
+        "    print(\"Bought potion!\")",
+        "    coins -= 30",
+        "print(\"Left:\", coins)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Mulai pengecekan if untuk hp > 0.",
+      "tokens": [
+        ":",
+        "hp",
+        "if",
+        ">",
+        "then",
+        "0"
+      ],
+      "answer": [
+        "if",
+        "hp",
+        ">",
+        "0",
+        ":"
+      ],
+      "why": "Struktur: if <kondisi>:"
+    },
+    {
+      "kind": "code",
+      "prompt": "Jika level == 5, cetak \"Max\".",
+      "goal": "Output yang diharapkan: Max",
+      "starter": [
+        "level = 5",
+        ""
+      ],
+      "expected_out": [
+        "Max"
+      ],
+      "why": "Tulis if level == 5: diikuti print(\"Max\") berindentasi."
+    }
+  ]
+}

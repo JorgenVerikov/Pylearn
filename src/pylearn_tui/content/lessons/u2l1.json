@@ -1,0 +1,98 @@
+{
+  "kind": "classic",
+  "id": "u2l1",
+  "slides": [
+    {
+      "kind": "study",
+      "title": "Perbandingan Kesetaraan (==)",
+      "body": "== memeriksa apakah dua nilai sama dan mengembalikan True atau False. Ingat: = menyimpan nilai, == membandingkan.",
+      "code": [
+        "print(2 + 2 == 4)",
+        "print(5 == 3)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "study",
+      "title": "Tidak Sama (!=)",
+      "body": "!= menanyakan apakah dua nilai berbeda. Bahkan 5 == '5' bernilai False karena int dan str berbeda tipe.",
+      "code": [
+        "print(5 != 3)",
+        "print(5 == \"5\")"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "cloze",
+      "prompt": "Periksa apakah 2 + 2 sama dengan 4.",
+      "code": [
+        "print(2 + 2 ___ 4)"
+      ],
+      "options": [
+        "==",
+        "=",
+        "!=",
+        "is="
+      ],
+      "answer": "==",
+      "why": "Gunakan sama dengan ganda == untuk menguji kesetaraan."
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apa output dari print(5 == '5')?",
+      "code": [
+        "print(5 == '5')"
+      ],
+      "options": [
+        "False",
+        "True",
+        "5",
+        "Error"
+      ],
+      "answer": "False",
+      "why": "Angka int 5 dan teks str '5' tidak dianggap sama di Python."
+    },
+    {
+      "kind": "study",
+      "title": "Membandingkan Variabel",
+      "body": "Simpan hasil perbandingan ke variabel boolean atau cetak langsung.",
+      "tip": "!= berarti 'tidak sama dengan'. Jangan pernah tulis <> atau =!.",
+      "code": [
+        "pin = 1234",
+        "is_valid = pin == 1234",
+        "print(is_valid)"
+      ],
+      "runnable": true
+    },
+    {
+      "kind": "arrange",
+      "prompt": "Periksa apakah pin tidak sama dengan 0.",
+      "tokens": [
+        "0",
+        "==",
+        "pin",
+        "!="
+      ],
+      "answer": [
+        "pin",
+        "!=",
+        "0"
+      ],
+      "why": "Gunakan != di antara pin dan 0."
+    },
+    {
+      "kind": "code",
+      "prompt": "Periksa apakah x sama dengan 9 memakai == dan cetak hasilnya.",
+      "goal": "Output yang diharapkan: True",
+      "starter": [
+        "x = 9",
+        "# Cetak apakah x sama dengan 9",
+        ""
+      ],
+      "expected_out": [
+        "True"
+      ],
+      "why": "Tulis print(x == 9)."
+    }
+  ]
+}

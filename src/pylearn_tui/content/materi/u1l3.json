@@ -1,0 +1,51 @@
+{
+  "id": "u1l3",
+  "synopsis": "Simpan data ke dalam variabel dengan = dan ikuti aturan penamaan snake_case di Python.",
+  "tags": [
+    "assignment =",
+    "snake_case",
+    "aturan penamaan"
+  ],
+  "sections": [
+    {
+      "title": "1. Mengisi Variabel",
+      "body": "Tulis nama = nilai. Label berada di sisi kiri dan nilai yang disimpan berada di sisi kanan.",
+      "code": [
+        "player = \"Ada\"",
+        "level = 1",
+        "print(player, level)"
+      ]
+    },
+    {
+      "title": "2. Nama yang Valid vs Tidak Valid",
+      "body": "Nama boleh berisi huruf, angka, dan garis bawah _, tetapi tidak boleh diawali angka atau memakai spasi/tanda hubung.",
+      "items": [
+        {
+          "label": "user_age",
+          "example": "Valid",
+          "desc": "Gaya penulisan snake_case standar di Python."
+        },
+        {
+          "label": "2age",
+          "example": "Tidak Valid",
+          "desc": "Tidak boleh diawali dengan angka."
+        },
+        {
+          "label": "user-age",
+          "example": "Tidak Valid",
+          "desc": "Tanda hubung dibaca sebagai pengurangan."
+        },
+        {
+          "label": "class / if",
+          "example": "Tidak Valid",
+          "desc": "Keyword bawaan Python tidak boleh dijadikan nama."
+        }
+      ]
+    }
+  ],
+  "playground": [
+    "hero_name = \"Guido\"",
+    "hp = 100",
+    "print(hero_name, hp)"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "u2l1",
+  "synopsis": "Bandingkan kesamaan (==) dan ketidaksamaan (!=) antar nilai, berbeda dari assignment (=).",
+  "tags": [
+    "==",
+    "!=",
+    "= vs =="
+  ],
+  "sections": [
+    {
+      "title": "1. == vs !=",
+      "body": "== memeriksa apakah dua nilai sama (termasuk tipenya); != memeriksa apakah keduanya berbeda. Keduanya menghasilkan True atau False.",
+      "code": [
+        "print(2 + 2 == 4)",
+        "print(5 != 3)",
+        "print(5 == \"5\")"
+      ],
+      "pitfall": "Satu = mengisi variabel; dua == membandingkan nilai."
+    }
+  ],
+  "playground": [
+    "pin = 1234",
+    "print(pin == 1234, pin != 0)"
+  ]
+}

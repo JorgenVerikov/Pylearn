@@ -1,0 +1,25 @@
+{
+  "id": "u3l9",
+  "synopsis": "Simpan data berbentuk tabel atau matriks menggunakan list bersarang (2D) dan akses dengan grid[baris][kolom].",
+  "tags": [
+    "nested list",
+    "matriks 2D",
+    "grid[r][c]"
+  ],
+  "sections": [
+    {
+      "title": "1. Mengakses List 2D",
+      "body": "Indeks pertama memilih list barisnya, dan indeks kedua memilih elemen di dalam baris tersebut.",
+      "code": [
+        "grid = [[1, 2, 3], [4, 5, 6]]",
+        "print(grid[0])",
+        "print(grid[1][1])"
+      ]
+    }
+  ],
+  "playground": [
+    "papan = [[\"X\", \"O\"], [\"O\", \"X\"]]",
+    "print(\"Kiri atas:\", papan[0][0])",
+    "print(\"Kanan bawah:\", papan[1][1])"
+  ]
+}

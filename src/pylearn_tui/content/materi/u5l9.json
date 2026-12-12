@@ -1,0 +1,31 @@
+{
+  "id": "u5l9",
+  "synopsis": "Gabungkan fungsi bantu kecil dengan meneruskan nilai return satu fungsi langsung ke fungsi lain.",
+  "tags": [
+    "komposisi",
+    "chaining",
+    "fungsi bantu"
+  ],
+  "sections": [
+    {
+      "title": "1. Menyusun Fungsi Bantu",
+      "body": "Fungsi kecil yang mengembalikan nilai bisa digabungkan langsung: `dbl(add2(5))` mengerjakan yang paling dalam (`add2`) lebih dulu.",
+      "code": [
+        "def add2(x):",
+        "    return x + 2",
+        "def dbl(x):",
+        "    return x * 2",
+        "print(dbl(add2(5)))"
+      ]
+    }
+  ],
+  "playground": [
+    "def bonus(xp):",
+    "    return xp + 10",
+    "",
+    "def double(xp):",
+    "    return xp * 2",
+    "",
+    "print(double(bonus(15)))"
+  ]
+}

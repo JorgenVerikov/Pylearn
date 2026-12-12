@@ -1,0 +1,28 @@
+{
+  "id": "u2l8",
+  "synopsis": "Sarangkan pernyataan if di dalam if lain dan pahami kapan harus meratakannya dengan and.",
+  "tags": [
+    "nested if",
+    "8 spasi",
+    "penyederhanaan"
+  ],
+  "sections": [
+    {
+      "title": "1. Nesting vs and",
+      "body": "Setiap blok bersarang menambah 4 spasi indentasi lagi (total 8 spasi). Jika kedua cek tidak punya logika else terpisah, gabungkan dengan and.",
+      "code": [
+        "key = True",
+        "power = True",
+        "if key:",
+        "    if power:",
+        "        print(\"Pintu terbuka\")"
+      ]
+    }
+  ],
+  "playground": [
+    "online = True",
+    "admin = True",
+    "if online and admin:",
+    "    print(\"Dasbor siap\")"
+  ]
+}

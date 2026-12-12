@@ -1,0 +1,46 @@
+{
+  "kind": "studio",
+  "id": "u3l8",
+  "title": "Statistik: sum, min & max",
+  "learn_paras": [
+    "Fungsi bawaan `sum()`, `min()`, dan `max()` meringkas daftar angka hanya dalam satu baris tanpa perlu menulis loop manual."
+  ],
+  "mission_text": "Isi `low` dengan nilai terkecil dan `high` dengan nilai terbesar dari `nums`, lalu cetak total, `low`, dan `high`:",
+  "example_code": [
+    "vals = [4, 9, 2]",
+    "print(sum(vals), min(vals), max(vals))  # 15 2 9"
+  ],
+  "mission_note": "Output yang diharapkan: 50 5 23",
+  "starter": [
+    "nums = [12, 5, 23, 10]",
+    "low = ",
+    "high = ",
+    "print(sum(nums), low, high)"
+  ],
+  "hint_text": "Isi `low = min(nums)` dan `high = max(nums)`.",
+  "solution_code": [
+    "nums = [12, 5, 23, 10]",
+    "low = min(nums)",
+    "high = max(nums)",
+    "print(sum(nums), low, high)"
+  ],
+  "checks": [
+    {
+      "type": "global",
+      "name": "low",
+      "equals": 5
+    },
+    {
+      "type": "global",
+      "name": "high",
+      "equals": 23
+    },
+    {
+      "type": "stdout",
+      "equals": [
+        "50 5 23"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Total 50, terkecil 5, dan terbesar 23."
+}

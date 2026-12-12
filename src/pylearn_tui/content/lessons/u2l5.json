@@ -1,0 +1,70 @@
+{
+  "kind": "studio",
+  "id": "u2l5",
+  "title": "Cabang Banyak elif",
+  "learn_paras": [
+    "Jika ada 3 kemungkinan atau lebih, sambungkan elif (else if) di antara if dan else.",
+    "Python memeriksa cabang dari atas ke bawah dan menjalankan HANYA cabang pertama yang bernilai True."
+  ],
+  "mission_text": "Cetak 'A' jika score >= 90, 'B' jika score >= 75, selain itu 'C' (diuji dengan beberapa skor):",
+  "example_code": [
+    "rank = 2",
+    "if rank == 1:",
+    "    print(\"Emas\")",
+    "elif rank == 2:",
+    "    print(\"Perak\")",
+    "else:",
+    "    print(\"Perunggu\")"
+  ],
+  "mission_note": "Pengiriman menguji score = 95, 80, dan 50.",
+  "starter": [
+    "score = 80",
+    "if score >= 90:",
+    "    print(\"A\")",
+    "elif score >= 75:",
+    "    ",
+    "else:",
+    "    ",
+    ""
+  ],
+  "hint_text": "Beri indentasi print(\"B\") di bawah elif dan print(\"C\") di bawah else.",
+  "solution_code": [
+    "score = 80",
+    "if score >= 90:",
+    "    print(\"A\")",
+    "elif score >= 75:",
+    "    print(\"B\")",
+    "else:",
+    "    print(\"C\")"
+  ],
+  "checks": [
+    {
+      "type": "run_with",
+      "vars": {
+        "score": 95
+      },
+      "stdout": [
+        "A"
+      ]
+    },
+    {
+      "type": "run_with",
+      "vars": {
+        "score": 80
+      },
+      "stdout": [
+        "B"
+      ]
+    },
+    {
+      "type": "run_with",
+      "vars": {
+        "score": 50
+      },
+      "stdout": [
+        "C"
+      ]
+    }
+  ],
+  "success_msg": "Lulus! Semua cabang nilai berjalan benar."
+}
