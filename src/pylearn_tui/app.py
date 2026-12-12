@@ -21,6 +21,10 @@ class PylearnApp(App):
         self.theme = NAMES.get(self.user.theme, "learn-dark")
         self.push_screen(MainScreen())
 
+    def complete(self, ids: list[str]):
+        self.user.completed += [i for i in ids if i not in self.user.completed]
+        store.save(self.user, self.state_path)
+
     def action_toggle_mode(self):
         self.user.theme = "light" if self.user.theme == "dark" else "dark"
         self.theme = NAMES[self.user.theme]

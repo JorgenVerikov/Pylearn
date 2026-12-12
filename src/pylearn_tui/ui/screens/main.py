@@ -4,7 +4,9 @@ from textual.containers import Container, Horizontal
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Label
 
-from pylearn_tui.content.loader import load_curriculum
+from pylearn_tui.content.loader import load_curriculum, load_lesson
+from pylearn_tui.ui.screens.exam import ExamScreen
+from pylearn_tui.ui.screens.lesson import LessonScreen
 from pylearn_tui.ui.icons import icon
 from pylearn_tui.ui.screens.learn import LearnView
 from pylearn_tui.ui.widgets import GRAY_LIGHT, WHITE, LessonCard
@@ -13,7 +15,7 @@ from pylearn_tui.ui.widgets import GRAY_LIGHT, WHITE, LessonCard
 class MainScreen(Screen):
     AUTO_FOCUS = ""
     BINDINGS = [("escape", "close_card", "Tutup")]
-    held = None
+    held = shown = None
 
     def compose(self):
         yield Label("Belajar", id="head")
@@ -39,8 +41,20 @@ class MainScreen(Screen):
 
     @on(Button.Pressed, "#card-go")
     def card_go(self):
+        tile = self.held
         self.action_close_card()
-        self.notify("Layar lesson belum tersedia (M5/M6).")
+        try:
+            lesson = load_lesson(tile.lesson_id)
+        except FileNotFoundError:
+            return self.notify("Konten lesson ini belum dikonversi.")
+        self.shown = list(self.app.user.completed)
+        screen = ExamScreen(lesson, tile.jump_to) if lesson.kind == "exam" else LessonScreen(lesson)
+        self.app.push_screen(screen)
+
+    async def on_screen_resume(self):
+        if self.shown is not None and self.shown != self.app.user.completed:
+            self.shown = None
+            await self.recompose()
 
     @on(Button.Pressed, "#tab-book, #tab-gear")
     def tab_pressed(self):

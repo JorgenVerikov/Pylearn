@@ -58,3 +58,14 @@ VerticalScroll { scrollbar-size-vertical: 1; scrollbar-background: $background; 
 .tab { width: 1fr; height: 100%; align: center middle; }
 .tab Button { width: 14; height: 6; min-width: 0; }
 
+
+/* layar lesson dan ujian */
+.status { height: 2; padding: 0 2; text-style: bold; border-bottom: heavy $panel; }
+.body { padding: 0 2; }
+.body Static { margin-bottom: 1; }
+.body .h { text-style: bold; }
+.body .code { background: $surface; padding: 0 1; }
+.body .feedback { color: $warning; }
+.body TextArea { height: 10; margin-bottom: 1; }
+.body Button { margin-bottom: 1; }
+.tokens { height: auto; layout: grid; grid-size: 4; grid-rows: 3; grid-gutter: 0 1; }
