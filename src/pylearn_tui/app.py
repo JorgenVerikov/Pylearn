@@ -3,16 +3,17 @@ from pathlib import Path
 from textual.app import App
 
 from pylearn_tui.content.loader import load_lesson
-from pylearn_tui.services import store
+from pylearn_tui.services import audio, store
 from pylearn_tui.ui.screens.exam import ExamScreen
 from pylearn_tui.ui.screens.main import MainScreen
+from pylearn_tui.ui.screens.narrow import MIN_WIDTH, NarrowScreen
 from pylearn_tui.ui.screens.onboarding import OnboardingScreen
 from pylearn_tui.ui.theme import NAMES, themes
 
 
 class PylearnApp(App):
     CSS_PATH = Path(__file__).parent / "ui" / "app.tcss"
-    BINDINGS = [("d", "toggle_mode", "Tema"), ("q", "quit", "Keluar")]
+    BINDINGS = [("d", "toggle_mode", "Tema"), ("m", "toggle_mute", "Suara"), ("q", "quit", "Keluar")]
 
     def __init__(self, state_path: Path | None = None):
         super().__init__()
@@ -22,6 +23,27 @@ class PylearnApp(App):
     def on_mount(self):
         self.apply_theme()
         self.push_screen(MainScreen() if self.user.onboarded else OnboardingScreen())
+        self.call_after_refresh(self.check_width)
+
+    def on_resize(self):
+        self.call_after_refresh(self.check_width)
+
+    def check_width(self):
+        narrow = self.size.width < MIN_WIDTH
+        covered = isinstance(self.screen, NarrowScreen)
+        if narrow and not covered:
+            self.push_screen(NarrowScreen())
+        elif covered and not narrow:
+            self.pop_screen()
+
+    def sound(self, name: str):
+        if not self.is_headless:
+            audio.play(name, self.user.muted, self.bell)
+
+    def action_toggle_mute(self):
+        self.user.muted = not self.user.muted
+        self.save()
+        self.notify("Suara dimatikan" if self.user.muted else "Suara dinyalakan")
 
     def apply_theme(self):
         for theme in themes(store.ACCENTS.get(self.user.accent, store.ACCENTS["blue"])):

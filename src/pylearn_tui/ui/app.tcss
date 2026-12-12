@@ -74,3 +74,7 @@ VerticalScroll { scrollbar-size-vertical: 1; scrollbar-background: $background; 
 #book, #gear { padding: 0 2; }
 #book Static, #gear Static { margin: 1 0; }
 .topic { width: 100%; }
+
+.body .review { border: round $panel; padding: 0 1; }
+NarrowScreen { align: center middle; background: $background; }
+#narrow { width: auto; max-width: 100%; text-style: bold; }

@@ -1,5 +1,5 @@
 """Keadaan satu kali main. Kode dijalankan di luar; sesi hanya menerima hasil benar/salah."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pylearn_tui.core.models import Arrange, ClassicLesson, Cloze, Choice, CodeSlide, ExamSpec, Study, Unit
 
@@ -9,12 +9,50 @@ def is_correct(question: Choice | Cloze | Arrange, answer: str | list[str]) -> b
 
 
 @dataclass
+class ReviewItem:
+    """Ringkasan satu soal untuk halaman review."""
+    kind: str
+    prompt: str
+    correct: str
+    why: str = ""
+    answer: str = ""
+    passed: bool = False
+    wrong: int = 0
+    errors: list[str] = field(default_factory=list)
+
+    @property
+    def has_issue(self) -> bool:
+        return not self.passed or self.wrong > 0
+
+    def record(self, answer: str, ok: bool, error: str = "") -> None:
+        self.answer, self.passed = answer, ok
+        self.wrong += not ok
+        if error:
+            self.errors.append(error)
+
+
+@dataclass
 class ClassicSession:
     lesson: ClassicLesson
     index: int = 0
     hearts: int = 5
     right: int = 0
     total: int = 0
+    log: dict[int, ReviewItem] = field(default_factory=dict)
+
+    @property
+    def review(self) -> list[ReviewItem]:
+        return list(self.log.values())
+
+    def note(self, answer: str, ok: bool, error: str = "") -> None:
+        """Catat ke review. Panggil sebelum answer()."""
+        slide = self.lesson.slides[self.index]
+        if isinstance(slide, CodeSlide):
+            correct = slide.expected_out
+        else:
+            correct = " ".join(slide.answer) if isinstance(slide, Arrange) else slide.answer
+        item = self.log.setdefault(self.index, ReviewItem(slide.kind, slide.prompt, correct, slide.why))
+        item.record(answer, ok, error)
 
     @property
     def done(self) -> bool:

@@ -4,8 +4,10 @@ from textual.containers import Horizontal, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, Footer, Static, TextArea
 
+from pylearn_tui.content.loader import load_curriculum
 from pylearn_tui.core.sessions import ClassicSession, StudioSession, is_correct
 from pylearn_tui.services import runner
+from pylearn_tui.ui.screens.review import cards
 
 
 def text(value: str, cls: str = "p") -> Static:
@@ -43,10 +45,13 @@ class Player(Screen):
         self.leaving = True
         self.notify("Tekan Esc sekali lagi untuk keluar. Progres lesson ini hilang.")
 
-    async def finish(self, title: str, detail: str, retry: bool = False):
+    async def finish(self, title: str, detail: str, retry: bool = False, review: list | None = None):
+        if not retry:
+            self.app.sound("done")
         self.over = True
         extra = [button("Coba lagi", "retry", variant="primary")] if retry else []
-        await self.put("", text(title, "h"), text(detail), *extra, button("Kembali ke jalur", "back"))
+        await self.put("", text(title, "h"), text(detail), *extra, button("Kembali ke jalur", "back"),
+                       *(review or []))
 
     # ---- soal pilihan / susun (dipakai juga oleh ujian) ---- #
     def question(self, q) -> list:
@@ -97,7 +102,7 @@ class LessonScreen(Player):
             return await self.finish("Nyawa habis", "Pelajari lagi materinya, lalu coba level ini kembali.", True)
         if s.done:
             self.app.complete([lesson.id])
-            return await self.finish("Level selesai!", f"Akurasi {s.accuracy}%")
+            return await self.summary()
         slide = lesson.slides[s.index]
         status = f"{s.index + 1}/{len(lesson.slides)}   ♥ {s.hearts}"
         match slide.kind:
@@ -111,8 +116,29 @@ class LessonScreen(Player):
             case _:
                 await self.put(status, *self.question(slide))
 
+    @property
+    def title_text(self) -> str:
+        return next((x.title for u in load_curriculum() for x in u.lessons if x.id == self.lesson.id), "Level")
+
+    async def summary(self, only_issues: bool = False):
+        s = self.session
+        items = s.review
+        issues = sum(i.has_issue for i in items)
+        detail = (f"Akurasi {s.accuracy}%   Langsung benar {len(items) - issues}/{len(items)}   "
+                  f"Percobaan salah {sum(i.wrong for i in items)}")
+        review = [text("Review Hasil Jawaban", "h")] if items else []
+        if issues:
+            review += [button(f"Semua ({len(items)})", "all"), button(f"Perlu Dicek ({issues})", "issues")]
+        if not self.over:
+            self.over = True
+            self.app.sound("done")
+        await self.put("", text(f"{self.title_text} selesai", "h"), text(detail),
+                       button("Kembali ke jalur", "back"), *review, *cards(items, only_issues))
+
     async def act(self, b):
         s, lesson = self.session, self.lesson
+        if b.has_class("all") or b.has_class("issues"):
+            return await self.summary(b.has_class("issues"))
         if b.has_class("retry"):
             self.session, self.over = ClassicSession(lesson), False
             return await self.show()
@@ -129,7 +155,9 @@ class LessonScreen(Player):
             result = runner.run(code)
             ok = result.ok and result.output == slide.expected_out.strip()
             message = "Output sesuai!" if ok else (result.explanation or result.error or f'Hasil: "{result.output or "(kosong)"}" — {slide.why}')
+            s.note(code, ok, "" if ok else message)
             s.answer(ok)
+            self.app.sound("correct" if ok else "incorrect")
             if ok or s.failed:
                 await self.reveal(message)
             else:
@@ -139,7 +167,9 @@ class LessonScreen(Player):
         answer = self.picked if slide.kind == "arrange" else b.value
         ok = is_correct(slide, answer)
         right = " ".join(slide.answer) if slide.kind == "arrange" else slide.answer
+        s.note(" ".join(answer) if slide.kind == "arrange" else answer, ok)
         s.answer(ok)
+        self.app.sound("correct" if ok else "incorrect")
         await self.reveal("Bagus!" if ok else f"{right} — {slide.why}")
 
     async def reveal(self, message: str):
@@ -155,6 +185,7 @@ class LessonScreen(Player):
         if failed is None:
             self.app.complete([lesson.id])
             return await self.finish(lesson.success_msg, result.output)
+        self.app.sound("incorrect")
         message = result.error or failed.msg or f'Belum sesuai. Hasil: "{result.output or "(kosong)"}"'
         if result.explanation:
             message += f"\n{result.explanation}"

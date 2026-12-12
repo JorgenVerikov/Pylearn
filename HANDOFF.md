@@ -9,13 +9,15 @@
 - [x] M5 lesson (halaman review jawaban belum)
 - [x] M6 exam
 - [x] M7 materi, settings, onboarding materi, settings, onboarding
-- [x] M8 konversi 70 lesson + 70 materi (tools/port_content.py)  - [ ] M9 polish
+- [x] M8 konversi 70 lesson + 70 materi (tools/port_content.py)
+- [x] M9 audio, pesan terminal sempit, halaman review, README
 
 ## Cara lanjut
     git clone https://github.com/LilYoopug/pylearn-prototype.git /tmp/pylearn-source
     pip install -e ".[dev]" && pytest
 Acuan UI: docs/reference/learn_path_v2.py. Aturan dan bentuk cek: docs/REPO_AUDIT.md. Keputusan: docs/DECISIONS.md.
 
-## Berikutnya: M9
-- M9: audio, pesan terminal < 80 kolom, halaman review, README.
-- Belum dicek: isi CodeEditor.tsx, Code.tsx, MateriKodeLessonPage.tsx secara penuh; layar M5/M6 belum dibandingkan visual dengan aslinya.
+## Sisa (opsional)
+- Belum dicek di terminal asli: bunyi suara dan tampilan halaman review.
+- Belum ada: tombol "Lanjut ke lesson berikutnya" di halaman review.
+- Belum dibandingkan visual dengan aslinya: layar M5/M6; CodeEditor.tsx, Code.tsx, MateriKodeLessonPage.tsx belum dibaca penuh.

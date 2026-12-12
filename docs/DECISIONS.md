@@ -8,3 +8,5 @@
 ## Menunggu persetujuan
 - (kosong)
 - 2026-12-12: repo asli hanya memfokuskan jalur setelah pilih tingkat; sesuai AGENTS.md bagian 2, Menengah/Mahir langsung membuka ujian.
+- 2026-12-12: audio tanpa library tambahan (nada WAV buatan sendiri + pemutar sistem, cadangan bel terminal). Menjawab pertanyaan terbuka no. 3; bisa diubah.
+- 2026-12-12: halaman review ada untuk lesson classic dan ujian; tombol "Lanjut ke lesson berikutnya" dari aslinya belum dibuat.
