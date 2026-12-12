@@ -1,6 +1,6 @@
 # pylearn-tui
 
-Status: M1 (model dan konten contoh). Aplikasi belum bisa dijalankan.
+Status: M2. Aplikasi belum bisa dijalankan. Lihat HANDOFF.md. Runner bukan sandbox keamanan penuh.
 
 ```bash
 pip install -e ".[dev]" && pytest

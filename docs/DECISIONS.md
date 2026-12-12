@@ -3,5 +3,7 @@
 - 2026-12-12: REPO_AUDIT.md disusun ulang dari kode repo karena tidak ikut diserahkan.
 - 2026-12-12: ujian tidak punya solution_code di repo asli; ditulis sendiri agar bisa dites.
 
+- 2026-12-12: u1l5 memakai output 38.0 (Python asli), bukan 38. User minta lanjut sampai beres tanpa menolak usul ini.
+
 ## Menunggu persetujuan
-- u1l5: Python asli mencetak 38.0, repo asli mengharapkan 38. Usul: ubah harapan menjadi 38.0.
+- (kosong)
