@@ -17,8 +17,6 @@ class SettingsView(VerticalScroll):
         yield Input(user.name, placeholder="Nama panggilanmu", max_length=24)
         yield text("Tema", "h")
         yield button("Gelap / Terang", "mode")
-        yield text("Suara", "h")
-        yield button("Nyalakan / Matikan suara", "mute")
         yield text("Aksen", "h")
         yield Horizontal(*(button(label, "accent", key) for key, label in LABELS.items()), classes="tokens")
         yield text("Progres", "h")
@@ -33,8 +31,6 @@ class SettingsView(VerticalScroll):
         b = event.button
         if b.has_class("mode"):
             self.app.action_toggle_mode()
-        elif b.has_class("mute"):
-            self.app.action_toggle_mute()
         elif b.has_class("accent"):
             self.app.set_accent(b.value)
         elif self.confirming:

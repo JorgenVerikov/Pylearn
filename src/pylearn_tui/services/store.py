@@ -18,7 +18,6 @@ class UserState:
     onboarded: bool = False
     theme: str = "dark"
     accent: str = "blue"
-    muted: bool = False
 
 
 def default_path() -> Path:

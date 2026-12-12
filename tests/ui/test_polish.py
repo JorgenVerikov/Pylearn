@@ -3,7 +3,7 @@ import asyncio
 from pylearn_tui.app import PylearnApp
 from pylearn_tui.content.loader import load_lesson
 from pylearn_tui.core.sessions import ClassicSession
-from pylearn_tui.services import audio, store
+from pylearn_tui.services import store
 from pylearn_tui.ui.screens.lesson import LessonScreen
 from pylearn_tui.ui.screens.main import MainScreen
 from pylearn_tui.ui.screens.narrow import NarrowScreen
@@ -31,16 +31,6 @@ def test_review_mencatat_jawaban_salah() -> None:
     session.answer(False)
     item = session.review[0]
     assert item.has_issue and item.wrong == 1 and item.answer == "x"
-
-
-def test_suara_mute_dan_bel(monkeypatch) -> None:
-    rang: list[int] = []
-    monkeypatch.setattr(audio.sys, "platform", "linux")
-    monkeypatch.setattr(audio.shutil, "which", lambda _: None)
-    audio.play("correct", True, lambda: rang.append(1))
-    assert not rang
-    audio.play("correct", False, lambda: rang.append(1))
-    assert rang == [1]
 
 
 def test_filter_review(tmp_path) -> None:

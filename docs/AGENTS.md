@@ -46,9 +46,9 @@ git clone https://github.com/LilYoopug/pylearn-prototype.git /tmp/pylearn-source
 | Eksekusi kode pelajar | Python asli di subprocess dengan timeout dan whitelist builtin. JANGAN porting interpreter TS. |
 | Navigasi | Tab bawah (Belajar, Materi, Pengaturan) seperti referensi. Tidak ada sidebar kiri. |
 | Onboarding | Nama panggilan lalu pilih tingkat. Pemula: mulai dari awal. Menengah: ujian Unit 1 dengan lompat ke Unit 2. Mahir: ujian Unit 2 dengan lompat ke Unit 3. Tidak ada file data onboarding (konstanta `TIERS` di `ui/screens/onboarding.py`). |
-| State yang disimpan | `completed`, `name`, `onboarded`, `theme`, `accent`, `muted`. Tidak ada yang lain. |
+| State yang disimpan | `completed`, `name`, `onboarded`, `theme`, `accent`. Tidak ada yang lain. |
 | Hearts | Classic: 5 nyawa. Ujian: 3 nyawa. Studio: tanpa nyawa (petunjuk terbuka setelah 3 kali salah). |
-| Aset Duolingo | Jangan dipakai (ikon, mp3, Lottie, font DIN). README repo asli menyebut aset itu milik Duolingo. Pakai ikon kuadran buatan sendiri dan suara sendiri/bel terminal. |
+| Aset Duolingo | Jangan dipakai (ikon, mp3, Lottie, font DIN). README repo asli menyebut aset itu milik Duolingo. Pakai ikon kuadran buatan sendiri. Tanpa audio sama sekali. |
 
 ## 3. File tree target
 
@@ -70,8 +70,7 @@ pylearn-tui/
 │   │
 │   ├── services/                  # menyentuh dunia luar (juga tanpa Textual)
 │   │   ├── runner.py              # jalankan kode pelajar di subprocess + penjelasan error
-│   │   ├── store.py               # UserState, simpan/muat JSON (platformdirs), 10 aksen
-│   │   └── audio.py               # suara benar/salah/selesai, mute, cadangan bel terminal
+│   │   └── store.py               # UserState, simpan/muat JSON (platformdirs), 10 aksen
 │   │
 │   ├── content/
 │   │   ├── curriculum.json        # 7 unit: id, title, hue, shade, lessons[{id,title,is_exam}]
@@ -124,7 +123,7 @@ Hasil audit impor/rute/pembacaan field. Jangan dibuat, jangan di-port, jangan di
 - Field `Unit.blurb` dan `StudioLesson.badge` (tidak pernah dibaca).
 - Runner: `PyTestCase`, `PyTraceStep`, trace baris/locals/changed. UI hanya membaca
   `ok, output, error, errorLine, explanation, globals`. Jangan buat trace stepper.
-- Efek/suara: Lottie `STREAK_INCREMENT` dan `yellow_ring` (hanya `sparkle` yang dipakai), suara `completeLessonExtra`.
+- Efek/suara: Lottie `STREAK_INCREMENT` dan `yellow_ring` (hanya `sparkle` yang dipakai). Semua audio, termasuk bel terminal.
 - Ikon `Bolt`, `Flame`, `Gem`, `CodeTag`, aset `bolt.svg`, `flame.svg`.
 - Fitur dari README yang tidak ada di kode: Leaderboard, Profile, Avatar, Courses, sidebar kanan.
 - Berkas non-aplikasi: `src/vite.config.ts` (duplikat), `tsconfig.tsbuildinfo`, `.agents/skills/impeccable`,
@@ -132,7 +131,7 @@ Hasil audit impor/rute/pembacaan field. Jangan dibuat, jangan di-port, jangan di
 - Sidebar kiri (diganti tab bawah), animasi framer-motion/spring, `prefers-reduced-motion`.
 - Semua aset Duolingo (lihat bagian 2).
 
-**Aturan emas:** sebelum menambah fitur, field, ikon, suara, atau file apa pun yang tidak ada di tree
+**Aturan emas:** sebelum menambah fitur, field, ikon, atau file apa pun yang tidak ada di tree
 atau dokumen ini, `grep` repo sumber untuk membuktikan bahwa itu benar-benar dipakai. Jika ragu: jangan
 masukkan, tanyakan ke user.
 
@@ -158,14 +157,14 @@ masukkan, tanyakan ke user.
 |---|---|---|
 | M0 | Clone repo, baca semua, jalankan referensi | Ringkasan temuan ditulis ke user; versi Textual dicatat |
 | M1 | `core/models.py`, `content/loader.py`, 3 JSON contoh (classic, studio, ujian) + 1 materi | `test_schema.py` hijau |
-| M2 | `services/` (runner, store, audio), `core/progress.py` | Tes runner/progress/store hijau |
+| M2 | `services/` (runner, store), `core/progress.py` | Tes runner/progress/store hijau |
 | M3 | `core/sessions.py` | Tes sessions hijau (hearts, hint 3x salah, timer ujian, lompat ujian) |
 | M4 | `ui/icons.py`, `ui/theme.py`, `ui/widgets.py`, `ui/app.tcss`, `screens/main.py`, `screens/learn.py` | Jalur belajar tampil sama dengan referensi, data dari `curriculum.json` |
 | M5 | `screens/lesson.py` (classic + studio), hasil/review, nyawa habis, konfirmasi keluar | Satu lesson classic dan satu studio bisa diselesaikan sampai tersimpan di `completed` |
 | M6 | `screens/exam.py` | Ujian jalan, lompat membuka semua lesson sebelumnya |
 | M7 | `screens/materi.py`, `settings.py`, `onboarding.py` | Semua rute di REPO_AUDIT bagian 2 terpenuhi |
 | M8 | `tools/port_content.py`, konversi 70 lesson + 70 materi | `test_links.py` dan `test_solutions.py` hijau untuk seluruh konten |
-| M9 | Polish: audio, pesan terminal sempit, README, `pylearn` console script | Dijalankan dari awal sampai akhir tanpa error |
+| M9 | Polish: pesan terminal sempit, README, `pylearn` console script | Dijalankan dari awal sampai akhir tanpa error |
 
 Berhenti dan lapor ke user di akhir tiap milestone (ringkas: apa yang jadi, apa yang diputuskan, apa yang butuh jawaban).
 
@@ -180,5 +179,5 @@ Berhenti dan lapor ke user di akhir tiap milestone (ringkas: apa yang jadi, apa 
 
 1. Ikon banner per unit: v1 memakai ikon `term` untuk semua unit (seperti referensi). Mau ikon berbeda per unit?
 2. Warna per unit (`hue`/`shade` di curriculum): v1 memakai warna tema (success/primary). Terapkan warna unit di banner dan ubin?
-3. Library audio opsional (mis. `pygame-ce` sebagai extra `audio`), atau cukup bel terminal?
+3. (Ditutup: tanpa audio.)
 4. Penjelasan error memakai tabel `explainError` asli: cukup, atau mau diperluas?

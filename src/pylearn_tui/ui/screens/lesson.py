@@ -46,8 +46,6 @@ class Player(Screen):
         self.notify("Tekan Esc sekali lagi untuk keluar. Progres lesson ini hilang.")
 
     async def finish(self, title: str, detail: str, retry: bool = False, review: list | None = None):
-        if not retry:
-            self.app.sound("done")
         self.over = True
         extra = [button("Coba lagi", "retry", variant="primary")] if retry else []
         await self.put("", text(title, "h"), text(detail), *extra, button("Kembali ke jalur", "back"),
@@ -129,9 +127,7 @@ class LessonScreen(Player):
         review = [text("Review Hasil Jawaban", "h")] if items else []
         if issues:
             review += [button(f"Semua ({len(items)})", "all"), button(f"Perlu Dicek ({issues})", "issues")]
-        if not self.over:
-            self.over = True
-            self.app.sound("done")
+        self.over = True
         await self.put("", text(f"{self.title_text} selesai", "h"), text(detail),
                        button("Kembali ke jalur", "back"), *review, *cards(items, only_issues))
 
@@ -157,7 +153,6 @@ class LessonScreen(Player):
             message = "Output sesuai!" if ok else (result.explanation or result.error or f'Hasil: "{result.output or "(kosong)"}" — {slide.why}')
             s.note(code, ok, "" if ok else message)
             s.answer(ok)
-            self.app.sound("correct" if ok else "incorrect")
             if ok or s.failed:
                 await self.reveal(message)
             else:
@@ -169,7 +164,6 @@ class LessonScreen(Player):
         right = " ".join(slide.answer) if slide.kind == "arrange" else slide.answer
         s.note(" ".join(answer) if slide.kind == "arrange" else answer, ok)
         s.answer(ok)
-        self.app.sound("correct" if ok else "incorrect")
         await self.reveal("Bagus!" if ok else f"{right} — {slide.why}")
 
     async def reveal(self, message: str):
@@ -185,7 +179,6 @@ class LessonScreen(Player):
         if failed is None:
             self.app.complete([lesson.id])
             return await self.finish(lesson.success_msg, result.output)
-        self.app.sound("incorrect")
         message = result.error or failed.msg or f'Belum sesuai. Hasil: "{result.output or "(kosong)"}"'
         if result.explanation:
             message += f"\n{result.explanation}"

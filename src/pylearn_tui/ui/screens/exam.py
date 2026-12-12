@@ -68,7 +68,6 @@ class ExamScreen(Player):
             item.record(join(answer) if q.kind == "arrange" else answer, ok)
             self.quiz_log.append(item)
             s.answer(ok)
-            self.app.sound("correct" if ok else "incorrect")
             return await self.show()
         code = self.query_one(TextArea).text
         result = runner.run(code)
@@ -78,8 +77,6 @@ class ExamScreen(Player):
             ok = result.ok and not missed
             self.case_log.record(code, ok, "" if ok else result.error or "Objektif belum terpenuhi: " + ", ".join(missed))
             s.submit_case(ok)
-            if not ok:
-                self.app.sound("incorrect")
             if s.passed or s.failed:
                 return await self.show()
             report.append("Objektif belum terpenuhi: " + ", ".join(missed))

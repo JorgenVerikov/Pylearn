@@ -16,16 +16,10 @@ pylearn            # atau: python -m pylearn_tui
 | Tombol | Fungsi |
 |---|---|
 | `d` | tema gelap/terang |
-| `m` | suara nyala/mati |
 | `q` | keluar |
 | `Esc` | tutup kartu; di lesson/ujian tekan dua kali untuk keluar |
 
 Saat kursor ada di editor kode, huruf diketik ke editor, bukan dijalankan sebagai tombol.
-
-## Suara
-
-Nada dibuat sendiri. Diputar lewat `winsound` (Windows), `afplay` (macOS), `paplay`/`aplay` (Linux).
-Jika tidak ada pemutar, dipakai bel terminal.
 
 ## Data
 
