@@ -78,3 +78,5 @@ VerticalScroll { scrollbar-size-vertical: 1; scrollbar-background: $background; 
 .body .review { border: round $panel; padding: 0 1; }
 NarrowScreen { align: center middle; background: $background; }
 #narrow { width: auto; max-width: 100%; text-style: bold; }
+.tokens Button { margin: 0; }
+MainScreen ContentSwitcher { height: 1fr; }

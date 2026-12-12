@@ -50,3 +50,22 @@ def test_filter_review(tmp_path) -> None:
             assert len(screen.query(".review")) == 1
 
     asyncio.run(scenario())
+
+
+def test_tab_bawah_dan_token_terlihat(tmp_path) -> None:
+    async def scenario() -> None:
+        store.save(store.UserState(onboarded=True), tmp_path / "s.json")
+        app = PylearnApp(tmp_path / "s.json")
+        async with app.run_test(size=(80, 44)) as pilot:
+            await pilot.pause()
+            nav = app.screen.query_one("#nav")
+            assert nav.region.bottom <= app.screen.size.height
+            screen = LessonScreen(load_lesson("u1l1"))
+            await app.push_screen(screen)
+            slides = screen.session.lesson.slides
+            screen.session.index = next(i for i, s in enumerate(slides) if s.kind == "arrange")
+            await screen.show()
+            await pilot.pause()
+            assert all(token.content_region.height >= 1 for token in screen.query(".token"))
+
+    asyncio.run(scenario())
