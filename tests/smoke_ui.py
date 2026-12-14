@@ -5,6 +5,7 @@ from pathlib import Path
 from textual.widgets import Button, Input, TextArea
 
 from pylearn_tui.app import PyLearn
+from pylearn_tui.services import store
 from pylearn_tui.content.loader import muat_kurikulum, muat_pelajaran
 from pylearn_tui.ui.screens.main import LayarUtama
 from pylearn_tui.ui.screens.onboarding import LayarAwal, LayarTingkat
@@ -39,22 +40,22 @@ async def press(pilot, screen, selector):
 async def solve_step(pilot, screen):
     """Menjawab satu langkah LayarPelajaran/LayarUjian sesuai datanya."""
     step = screen.langkah_ini
-    jenis = step["type"]
+    jenis = step.jenis
     if jenis == "study":
         await press(pilot, screen, "#lgo")
     elif jenis == "choice":
         for opt in list(screen.query(Opsi)):
-            if opt.indeks == step["answer"]:
+            if opt.indeks == step.answer:
                 opt.press(); await pilot.pause(0.05)
         await press(pilot, screen, "#lgo"); await press(pilot, screen, "#lgo")
     elif jenis == "cloze":
         for chip in list(screen.query(Keping)):
-            if chip.value == step["answer"]:
+            if chip.value == step.answer:
                 chip.press(); await pilot.pause(0.05)
                 break
         await press(pilot, screen, "#lgo"); await press(pilot, screen, "#lgo")
     elif jenis == "arrange":
-        for token in step["answer"]:
+        for token in step.answer:
             for chip in list(screen.query(Keping)):
                 if chip.value == token and chip.parent.id == "pool":
                     chip.press(); await pilot.pause(0.05)
@@ -91,11 +92,11 @@ async def play_fail_classic(pilot, app, lesson_id):
             st = s.langkah_ini
             if s.fase == "feedback":
                 s.query_one("#lgo", Button).press(); await pilot.pause(0.05)
-            elif st["type"] == "choice":
-                wrong = [o for o in s.query(Opsi) if o.indeks != st["answer"]][0]
+            elif st.jenis == "choice":
+                wrong = [o for o in s.query(Opsi) if o.indeks != st.answer][0]
                 wrong.press(); await pilot.pause(0.05)
                 s.query_one("#lgo", Button).press(); await pilot.pause(0.05)
-            elif st["type"] == "code":
+            elif st.jenis == "code":
                 s.query_one("#editor", TextArea).load_text("print('salah')")
                 s.query_one("#lgo", Button).press(); await pilot.pause(0.05)
             else:
@@ -114,13 +115,13 @@ async def play_studio(pilot, app, lesson_id):
     s = app.screen
     check(isinstance(s, LayarStudio), f"{lesson_id}: layar studio terbuka")
     # salah dulu -> petunjuk/solusi harus ikut berubah
-    s.query_one("#sed", TextArea).load_text("print('salah')")
-    await press(pilot, s, "#s-send"); await press(pilot, s, "#s-send")
-    await press(pilot, s, "#s-send")
+    s.query_one("#area", TextArea).load_text("print('salah')")
+    await press(pilot, s, "#btn-send"); await press(pilot, s, "#btn-send")
+    await press(pilot, s, "#btn-send")
     await pilot.pause(0.1)
     s = app.screen
-    s.query_one("#sed").muat(s.pelajaran.data, s.pelajaran.kode_solusi)
-    await press(pilot, s, "#s-send")
+    s.query_one("#area").muat(s.pelajaran.data, s.pelajaran.kode_solusi)
+    await press(pilot, s, "#btn-send")
     await pilot.pause(0.2)
     check(isinstance(app.screen, LayarHasilStudio), f"{lesson_id}: kirim kode benar -> layar hasil studio")
     if isinstance(app.screen, LayarHasilStudio):
@@ -140,8 +141,8 @@ async def play_exam(pilot, app, lesson_id):
         await solve_step(pilot, app.screen); n += 1
     check(isinstance(app.screen, LayarStudiKasus), f"{lesson_id}: kuis selesai -> studi kasus")
     if isinstance(app.screen, LayarStudiKasus):
-        app.screen.query_one("#ced").muat(app.screen.spek.data, app.screen.spek.kode_solusi)
-        await press(pilot, app.screen, "#c-send")
+        app.screen.query_one("#area").muat(app.screen.spek.data, app.screen.spek.kode_solusi)
+        await press(pilot, app.screen, "#btn-send")
         await pilot.pause(0.2)
     check(isinstance(app.screen, LayarHasilUjian), f"{lesson_id}: studi kasus lulus -> hasil ujian")
     if isinstance(app.screen, LayarHasilUjian):
@@ -215,7 +216,9 @@ async def run_all():
 
         print("[8] reset progres -> onboarding")
         await press(pilot, app.screen, "#reset"); await pilot.pause(0.2)
+        await press(pilot, app.screen, "#kf-yes"); await pilot.pause(0.2)
         check(isinstance(app.screen, LayarAwal), "reset kembali ke onboarding")
+        check(app.pengguna.accent == store.DataPengguna().accent, "reset mengembalikan aksen ke bawaan")
 
     # onboarding baru
     tmp2 = Path(tempfile.mkdtemp()) / "state.json"

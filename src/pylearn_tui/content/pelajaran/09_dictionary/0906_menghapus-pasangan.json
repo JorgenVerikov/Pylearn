@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Keluarkan",
   "paragraf_belajar": [
-    "pop menghapus kunci dan mengembalikan nilainya."
+    "pop(kunci) menghapus pasangan itu dari dictionary dan mengembalikan nilainya."
   ],
   "poin": [
-    "loker.pop(kunci)"
+    "Bentuk: loker.pop(kunci)",
+    "Pasangan yang di-pop hilang dari dictionary."
   ],
-  "teks_misi": "Sebuah loker menyimpan barang pada tiap kunci. Keluarkan loker dengan kunci tertentu: tampilkan isinya, lalu tampilkan sisa loker pada baris berikutnya.",
+  "teks_misi": "Variabel loker adalah dictionary isi loker, dan kunci berisi nomor loker yang dibuka. Keluarkan isi loker itu dengan pop(), tampilkan isinya dengan print(), lalu tampilkan sisa loker pada baris berikutnya.",
   "kode_contoh": [
     "d = {\"a\": 1}",
     "print(d.pop(\"a\"))"
@@ -20,7 +21,7 @@
   "awal": [
     "# pop"
   ],
-  "teks_petunjuk": "loker.pop(kunci)",
+  "teks_petunjuk": "print(loker.pop(kunci)) menampilkan sekaligus menghapus; lalu print(loker).",
   "kode_solusi": [
     "print(loker.pop(kunci))",
     "print(loker)"
@@ -50,6 +51,16 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0906_menghapus-pasangan"
+  "pesan_sukses": "Lokernya sudah dikeluarkan!",
+  "id": "0906_menghapus-pasangan",
+  "contoh": {
+    "data": [
+      "loker = {\"B1\": \"jaket\", \"B2\": \"sepatu\", \"B3\": \"topi\"}",
+      "kunci = \"B2\""
+    ],
+    "keluaran": [
+      "sepatu",
+      "{'B1': 'jaket', 'B3': 'topi'}"
+    ]
+  }
 }

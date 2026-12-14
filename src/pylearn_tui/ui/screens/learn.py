@@ -6,9 +6,9 @@ from textual.widgets import Button, Label, Rule, Static
 
 from pylearn_tui.content.loader import muat_kurikulum
 from pylearn_tui.core.progress import hitung_status
-from pylearn_tui.ui.icons import IKON, ikon
+from pylearn_tui.ui.icons import ikon
 from pylearn_tui.ui.theme import GRAY, MODUL_WARNA, WHITE
-from pylearn_tui.ui.widgets import Spanduk, TERKUNCI, KARTU_TERKUNCI, Ubin, paksa_label, garis_vertikal
+from pylearn_tui.ui.widgets import SpandukLebar, TERKUNCI, KARTU_TERKUNCI, Ubin, paksa_label, garis_vertikal
 
 
 def garis_horizontal(selesai):
@@ -82,10 +82,7 @@ def buat_ubin(daftar_unit, no_unit, no_pelajaran, status):
 
 def unit_punya_sekarang(unit, status):
     """True kalau unit ini berisi pelajaran yang sedang aktif ("current")."""
-    for pelajaran in unit.daftar_pelajaran:
-        if status[pelajaran.id] == "current":
-            return True
-    return False
+    return any(status[pelajaran.id] == "current" for pelajaran in unit.daftar_pelajaran)
 
 
 def cari_unit_sekarang(daftar_unit, status):
@@ -253,7 +250,7 @@ class TampilanBelajar(Vertical):
         if getattr(tombol, "arah", None) != arah:
             tombol.arah = arah
             paksa_label(tombol, ikon(arah, WHITE))
-        tombol.styles.offset = (self.region.right - 8, self.region.bottom - 4)
+        tombol.styles.offset = (self.region.right - 9, self.region.bottom - 4)
         tombol.add_class("-show")
 
     def lompat_ke_sekarang(self):
@@ -315,40 +312,3 @@ class KartuPopup(Vertical):
 
         self.styles.offset = (x, y)
         self.add_class("-open")
-
-
-def label_spanduk(judul, width, divider_color):
-    """Membuat label banner: judul di kiri, garis pemisah dan ikon terminal di kanan."""
-    label = Text()
-    label.append(f" {judul}".ljust(width), style=f"bold {WHITE}")
-    label.append("│ ", style=divider_color)
-    label.append(f"{IKON['term']} ", style=f"bold {WHITE}")
-    return label
-
-
-class SpandukLebar(Spanduk):
-    """Banner unit yang melebar mengikuti wadahnya; warnanya mengikuti modul unit."""
-
-    def __init__(self, judul, nomor=None):
-        super().__init__(judul)
-        self.judul = judul
-        self.nomor = None
-        self.pemisah = self.PEMISAH
-        self.add_class("wide-banner")
-        if nomor is not None:
-            self.warnai(judul, nomor, self.LEBAR_TEKS)
-
-    def warnai(self, judul, nomor, width=None):
-        """Mengganti judul dan warna banner sesuai modul unit ke-`nomor` (mulai 0)."""
-        warna = MODUL_WARNA[nomor]
-        self.judul = judul
-        self.nomor = nomor
-        self.pemisah = warna["bawah"]
-        self.styles.background = warna["base"]
-        self.styles.border_top = ("tall", warna["atas"])
-        self.styles.border_bottom = ("tall", warna["bawah"])
-        self.label = label_spanduk(judul, width or max(self.size.width - 7, 10), self.pemisah)
-
-    def on_resize(self, event):
-        width = max(event.size.width - 7, 10)
-        self.label = label_spanduk(self.judul, width, self.pemisah)

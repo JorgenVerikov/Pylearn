@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Kurawal",
-      "isi": "Pasangan dipisah koma.",
+      "isi": "Tulis pasangan kunci: nilai di dalam kurung kurawal, dipisah koma.",
       "kode": [
         "d = {\"a\": 1, \"b\": 2}",
         "print(d)"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "dict()",
-      "isi": "Membuat dari argumen.",
+      "isi": "dict(x=1) juga membuat dictionary dari argumen bernama.",
       "kode": [
         "print(dict(x=1))"
       ],
@@ -49,7 +49,7 @@
     {
       "jenis": "study",
       "judul": "zip",
-      "isi": "Memasangkan dua list.",
+      "isi": "zip(a, b) memasangkan item list a dengan item list b.",
       "kode": [
         "print(dict(zip([\"a\"], [1])))"
       ],
@@ -75,7 +75,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel kunci dan isi masing-masing berupa list. Buat dictionary dengan memasangkan keduanya, lalu tampilkan.",
+      "soal": "Variabel kunci dan isi masing-masing berupa list. Pasangkan keduanya dengan zip(), ubah menjadi dictionary dengan dict(), lalu tampilkan hasilnya dengan print().",
       "tujuan": "Contoh: jika kunci = [\"a\", \"b\"] dan isi = [1, 2], output yang diharapkan adalah {'a': 1, 'b': 2}.",
       "data": [
         "kunci = [\"a\", \"b\"]",
@@ -115,7 +115,16 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "zip(kunci, isi) memasangkan item satu per satu, lalu dict() mengubahnya menjadi dictionary.",
+      "contoh": {
+        "data": [
+          "kunci = [\"x\", \"y\", \"z\"]",
+          "isi = [10, 20, 30]"
+        ],
+        "keluaran": [
+          "{'x': 10, 'y': 20, 'z': 30}"
+        ]
+      }
     }
   ],
   "id": "0902_membuat-dictionary"

@@ -24,7 +24,7 @@ import sys
 import traceback
 
 # Hanya fungsi bawaan ini yang boleh dipakai pelajar
-ALLOWED = "print len range int float str bool abs round sum min max enumerate list any all type input isinstance dict set tuple sorted zip reversed frozenset Exception TypeError ValueError KeyError IndexError ZeroDivisionError NameError map filter repr pow divmod chr ord iter next format".split()
+ALLOWED = "print len range int float str bool abs round sum min max enumerate list any all type input isinstance dict set tuple sorted zip reversed frozenset Exception TypeError ValueError KeyError IndexError ZeroDivisionError NameError map filter repr pow divmod chr ord iter next format id hasattr getattr hash bin hex oct object bytes callable slice AttributeError RuntimeError AssertionError StopIteration OverflowError".split()
 
 
 def main() -> None:
@@ -163,6 +163,14 @@ def jelaskan(jenis: str, pesan: str) -> str:
     if jenis == "ZeroDivisionError":
         return "Pembagian atau modulo dengan 0 tidak terdefinisi—periksa pembaginya dulu dengan if."
 
+    if jenis == "ValueError":
+        return "Nilainya tidak cocok untuk fungsi itu, misalnya int('abc'). Periksa isi data yang diubah."
+    if jenis == "KeyError":
+        return "Kunci itu tidak ada di dictionary. Cek ejaan kunci, atau pakai .get()."
+    if jenis == "AttributeError":
+        return "Tipe data itu tidak punya method tersebut. Cek ejaan nama method dan tipe datanya."
+    if jenis == "EOFError":
+        return "Program meminta input() lebih banyak daripada masukan yang tersedia."
     return ("Periksa baris yang ditandai untuk salah ketik, titik dua yang hilang, "
             "atau tanda kutip/kurung yang tidak berpasangan.")
 
@@ -344,30 +352,42 @@ def laporan(daftar_hasil: list[HasilTes]) -> str:
     return "\n".join(baris)
 
 
-def _galat(hasil: HasilJalan) -> dict | None:
-    """Error dalam bentuk dict {line, kind, msg, why}, atau None."""
+def _galat(hasil: HasilJalan, offset_baris: int = 0) -> dict | None:
+    """Error dalam bentuk dict {line, kind, msg, why}, atau None.
+
+    `offset_baris` = jumlah baris terkunci di atas kode pelajar, supaya nomor baris sesuai editor.
+    """
     if not hasil.error:
         return None
     jenis, _, pesan = hasil.error.partition(": ")
-    return {"line": hasil.baris_error or 1, "kind": jenis, "msg": pesan, "why": hasil.penjelasan or ""}
+    if hasil.habis_waktu:
+        return {"line": 0, "kind": "Waktu habis", "msg": "mungkin ada loop tanpa akhir.", "why": ""}
+    return {"line": (hasil.baris_error or 1) + offset_baris, "kind": jenis, "msg": pesan, "why": hasil.penjelasan or ""}
 
 
-def jalankan_detail(kode: str, data: str = "", masukan: list[str] | None = None):
+def teks_galat(galat: dict) -> str:
+    """Satu baris pesan error: 'Baris N: Jenis: pesan'."""
+    if not galat["line"]:
+        return f"{galat['kind']}: {galat['msg']}"
+    return f"Baris {galat['line']}: {galat['kind']}: {galat['msg']}"
+
+
+def jalankan_detail(kode: str, data: str = "", masukan: list[str] | None = None, offset_baris: int = 0):
     """Menjalankan kode untuk ditampilkan di terminal.
 
     Mengembalikan tuple (output, error, globals).
     """
     hasil = jalankan(kode, data=data, masukan=masukan)
-    return hasil.keluaran, _galat(hasil), hasil.variabel
+    return hasil.keluaran, _galat(hasil, offset_baris), hasil.variabel
 
 
-def jalankan_interaktif(kode: str, data: str = "", masukan: list[str] | None = None):
+def jalankan_interaktif(kode: str, data: str = "", masukan: list[str] | None = None, offset_baris: int = 0):
     """Seperti di terminal: berhenti saat input() butuh ketikan baru.
 
     Mengembalikan (output, error, butuh_masukan).
     """
     hasil = jalankan(kode, data=data, masukan=masukan, interaktif=True)
-    return hasil.keluaran, _galat(hasil), hasil.butuh_masukan
+    return hasil.keluaran, _galat(hasil, offset_baris), hasil.butuh_masukan
 
 
 def gabung_teks(keluaran: str, error: dict | None) -> str:
@@ -376,11 +396,5 @@ def gabung_teks(keluaran: str, error: dict | None) -> str:
     if keluaran:
         bagian.append(keluaran)
     if error:
-        bagian.append(f"Baris {error['line']}: {error['kind']}: {error['msg']}")
+        bagian.append(teks_galat(error))
     return "\n".join(bagian)
-
-
-def jalankan_teks(kode: str, data: str = "", masukan: list[str] | None = None) -> str:
-    """Menjalankan kode dan mengembalikan output (plus pesan error kalau ada) sebagai teks."""
-    keluaran, error, _ = jalankan_detail(kode, data, masukan)
-    return gabung_teks(keluaran, error)

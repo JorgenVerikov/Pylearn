@@ -53,7 +53,7 @@
     }
   ],
   "judul_kasus": "Hadir",
-  "skenario_kasus": "Sebuah absen mencatat nama siswa, dan ada nama yang tercatat dua kali. Simpan nama-nama unik dari absen ke variabel unik (berupa set), lalu tampilkan banyaknya siswa yang hadir.",
+  "skenario_kasus": "Variabel absen berisi list nama siswa, dan ada nama yang tercatat dua kali. (1) Ubah absen menjadi set untuk membuang nama ganda, simpan di variabel unik. (2) Tampilkan banyaknya nama di unik dengan len() dan print().",
   "awal": [
     "# Tulis programmu",
     ""
@@ -64,7 +64,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Unik benar",
+      "label": "Variabel unik berupa set",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -90,7 +90,7 @@
       ]
     },
     {
-      "label": "Output benar",
+      "label": "Output: jumlah siswa unik",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -115,5 +115,13 @@
   "data": [
     "absen = [\"A\", \"B\", \"A\"]"
   ],
-  "id": "0810_ujian"
+  "id": "0810_ujian",
+  "contoh": {
+    "data": [
+      "absen = [\"X\", \"Y\", \"Z\", \"X\", \"Y\"]"
+    ],
+    "keluaran": [
+      "3"
+    ]
+  }
 }

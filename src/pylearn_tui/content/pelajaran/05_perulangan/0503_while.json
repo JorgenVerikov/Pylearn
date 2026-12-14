@@ -90,7 +90,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Nilai awal sudah ditulis dan ditampilkan. Gandakan nilai (nilai = nilai * 2) berulang kali selama nilai masih kurang dari batas, lalu tampilkan nilai akhir.",
+      "soal": "Variabel batas sudah tersedia. Mulai dari nilai = 1, gandakan nilai (nilai = nilai * 2) berulang kali dengan while selama nilai masih kurang dari batas. Setelah loop selesai, tampilkan nilai akhir dengan print().",
       "tujuan": "Contoh: jika batas = 10, nilai berubah 1, 2, 4, 8, 16 dan output yang diharapkan adalah 16.",
       "data": [
         "batas = 10"
@@ -128,7 +128,15 @@
           ]
         }
       ],
-      "penjelasan": "Loop berhenti saat nilai >= batas."
+      "penjelasan": "Loop berhenti saat nilai >= batas.",
+      "contoh": {
+        "data": [
+          "batas = 20"
+        ],
+        "keluaran": [
+          "32"
+        ]
+      }
     }
   ],
   "id": "0503_while"

@@ -9,7 +9,7 @@
     "x is not None kebalikannya.",
     "is berbeda dengan ==."
   ],
-  "teks_misi": "Variabel x belum diisi nilai apa pun (None). Tampilkan hasil pemeriksaan apakah x bernilai None dengan operator is.",
+  "teks_misi": "Variabel x belum berisi nilai apa pun (None). Periksa apakah x bernilai None dengan operator is, lalu tampilkan hasilnya (True atau False) dengan print().",
   "kode_contoh": [
     "print(None is None)"
   ],
@@ -21,7 +21,7 @@
     "# Cetak x is None",
     ""
   ],
-  "teks_petunjuk": "print(x is None).",
+  "teks_petunjuk": "Gunakan is, bukan ==, untuk memeriksa None: print(x is None)",
   "kode_solusi": [
     "print(x is None)"
   ],
@@ -48,6 +48,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0308_identitas"
+  "pesan_sukses": "Pemeriksaan None-nya benar!",
+  "id": "0308_identitas",
+  "contoh": {
+    "data": [
+      "x = 5"
+    ],
+    "keluaran": [
+      "False"
+    ]
+  }
 }

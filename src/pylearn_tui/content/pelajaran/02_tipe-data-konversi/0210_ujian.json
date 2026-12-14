@@ -17,7 +17,7 @@
     },
     {
       "jenis": "cloze",
-      "soal": "Lengkapi kode berikut agar ketikan pengguna diubah menjadi bilangan bulat.",
+      "soal": "Lengkapi kode berikut agar ketikan pengguna dari input() diubah menjadi bilangan bulat.",
       "kode": [
         "n = ___(input())"
       ],
@@ -59,7 +59,7 @@
     }
   ],
   "judul_kasus": "Patungan",
-  "skenario_kasus": "Beberapa orang menanggung satu tagihan secara patungan. Baca total tagihan, lalu baca jumlah orang. Hitung bagian tiap orang, yaitu total dibagi jumlah orang, simpan di bagian, lalu tampilkan bagian.",
+  "skenario_kasus": "Beberapa orang patungan membayar satu tagihan. (1) Minta pengguna mengetik total tagihan dengan input(), ubah menjadi bilangan bulat dengan int(), simpan di variabel total. (2) Lakukan hal yang sama untuk jumlah orang, simpan di variabel orang. (3) Hitung bagian = total dibagi orang, simpan di variabel bagian, lalu tampilkan bagian dengan print().",
   "masukan": [
     "90000",
     "3"
@@ -76,7 +76,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Hitungan benar",
+      "label": "Variabel bagian = total / orang",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -99,7 +99,7 @@
       ]
     },
     {
-      "label": "Output benar",
+      "label": "Output bagian (pakai input() dan int())",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -130,5 +130,14 @@
       ]
     }
   ],
-  "id": "0210_ujian"
+  "id": "0210_ujian",
+  "contoh": {
+    "masukan": [
+      "60000",
+      "4"
+    ],
+    "keluaran": [
+      "15000.0"
+    ]
+  }
 }

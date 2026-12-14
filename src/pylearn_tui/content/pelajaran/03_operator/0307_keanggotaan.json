@@ -9,7 +9,7 @@
     "\"x\" in \"xyz\" adalah True.",
     "not in untuk mengecek tidak ada."
   ],
-  "teks_misi": "Variabel daftar berisi nama buah, dan variabel cari berisi buah yang dicari. Tampilkan hasil pemeriksaan apakah cari ada di dalam daftar dengan operator in.",
+  "teks_misi": "Variabel daftar berisi nama-nama buah, dan variabel cari berisi buah yang dicari. Periksa apakah cari ada di dalam daftar dengan operator in, lalu tampilkan hasilnya (True atau False) dengan print().",
   "kode_contoh": [
     "print(2 in [1, 2, 3])"
   ],
@@ -22,7 +22,7 @@
     "# Cetak cari in daftar",
     ""
   ],
-  "teks_petunjuk": "print(cari in daftar).",
+  "teks_petunjuk": "Tulis nilai yang dicari di kiri in dan wadahnya di kanan: print(cari in daftar)",
   "kode_solusi": [
     "print(cari in daftar)"
   ],
@@ -60,6 +60,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0307_keanggotaan"
+  "pesan_sukses": "Pencariannya benar!",
+  "id": "0307_keanggotaan",
+  "contoh": {
+    "data": [
+      "cari = \"pir\"",
+      "daftar = [\"apel\", \"mangga\"]"
+    ],
+    "keluaran": [
+      "False"
+    ]
+  }
 }

@@ -7,7 +7,7 @@
   "poin": [
     "Baca input di dalam loop."
   ],
-  "teks_misi": "Sebuah program meminta pengguna mengetik bilangan yang lebih dari 0. Baca bilangan (sebagai bilangan bulat) dan ulangi pembacaan selama bilangan itu 0 atau kurang. Setelah bilangan valid, tampilkan bilangan tersebut.",
+  "teks_misi": "Minta pengguna mengetik bilangan lebih dari 0 dengan input() dan int(). Selama bilangan yang diketik 0 atau kurang, minta lagi dengan input(). Setelah bilangan valid (lebih dari 0), tampilkan bilangan itu dengan print().",
   "kode_contoh": [
     "p = \"\"",
     "while p != \"ya\":",
@@ -24,7 +24,7 @@
     "# Minta ulang",
     ""
   ],
-  "teks_petunjuk": "while angka <= 0: baca lagi",
+  "teks_petunjuk": "Ketik angka = int(input()) lebih dulu, lalu while angka <= 0: minta lagi dengan input().",
   "kode_solusi": [
     "angka = int(input())",
     "while angka <= 0:",
@@ -69,6 +69,16 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0509_validasi-input"
+  "pesan_sukses": "Validasinya berjalan!",
+  "id": "0509_validasi-input",
+  "contoh": {
+    "masukan": [
+      "0",
+      "-3",
+      "5"
+    ],
+    "keluaran": [
+      "5"
+    ]
+  }
 }

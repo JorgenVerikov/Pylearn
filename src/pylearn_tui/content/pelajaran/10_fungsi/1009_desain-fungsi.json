@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Rata-rata Aman",
   "paragraf_belajar": [
-    "Satu fungsi satu tugas. Tangani kasus list kosong."
+    "Satu fungsi sebaiknya mengerjakan satu tugas. Tangani juga kasus khusus, misalnya list kosong."
   ],
   "poin": [
-    "cek len(data) == 0 dulu"
+    "Periksa dulu: if len(data) == 0",
+    "Rata-rata = sum(data) / len(data)"
   ],
-  "teks_misi": "Buat fungsi rata(data) yang mengembalikan nilai rata-rata dari list data. Jika list kosong, kembalikan 0 agar program tidak error.",
+  "teks_misi": "Buat fungsi rata(data) yang mengembalikan nilai rata-rata dari list data (jumlah dibagi banyaknya). Jika list kosong, kembalikan 0 agar program tidak error.",
   "kode_contoh": [
     "def f(d):",
     "    if not d:",
@@ -20,7 +21,7 @@
     "def rata(data):",
     "    pass"
   ],
-  "teks_petunjuk": "cek len(data) == 0 dulu",
+  "teks_petunjuk": "Cek dulu if len(data) == 0: return 0. Setelah itu return sum(data) / len(data).",
   "kode_solusi": [
     "def rata(data):",
     "    if len(data) == 0:",
@@ -39,6 +40,17 @@
       "harapan": 0
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "1009_desain-fungsi"
+  "pesan_sukses": "Fungsi rata-ratanya aman!",
+  "id": "1009_desain-fungsi",
+  "contoh": {
+    "data": [
+      "print(rata([10, 20, 60]))",
+      "print(rata([]))"
+    ],
+    "keluaran": [
+      "30.0",
+      "0"
+    ],
+    "panggil": true
+  }
 }

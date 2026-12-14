@@ -23,7 +23,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(6 * 2)"
       ],
@@ -86,7 +86,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel a dan b sudah berisi angka. Tampilkan hasil perkalian a dan b.",
+      "soal": "Variabel a dan b sudah berisi angka. Kalikan a dan b dengan operator *, lalu tampilkan hasilnya dengan print().",
       "tujuan": "Output yang diharapkan: 42",
       "data": [
         "a = 6",
@@ -122,7 +122,16 @@
           ]
         }
       ],
-      "penjelasan": "Kalikan a dan b."
+      "penjelasan": "Kalikan a dan b.",
+      "contoh": {
+        "data": [
+          "a = 9",
+          "b = 5"
+        ],
+        "keluaran": [
+          "45"
+        ]
+      }
     }
   ],
   "id": "0301_pengantar-operator"

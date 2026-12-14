@@ -25,7 +25,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(\"Python\"[:3])"
       ],
@@ -49,7 +49,7 @@
         "3",
         "2",
         "4",
-        "-3"
+        "5"
       ],
       "jawaban": "3",
       "penjelasan": "[:3] mengambil tiga huruf pertama."
@@ -93,7 +93,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel kata berisi sebuah teks. Tampilkan tiga huruf pertama dari teks tersebut dengan slicing.",
+      "soal": "Variabel kata sudah berisi sebuah teks. Ambil tiga huruf pertamanya dengan slicing (kata[:3]), lalu tampilkan dengan print().",
       "tujuan": "Output yang diharapkan: Pyt",
       "data": [
         "kata = \"Python\""
@@ -136,7 +136,15 @@
           ]
         }
       ],
-      "penjelasan": "kata[:3]."
+      "penjelasan": "kata[:3].",
+      "contoh": {
+        "data": [
+          "kata = \"Belajar\""
+        ],
+        "keluaran": [
+          "Bel"
+        ]
+      }
     }
   ],
   "id": "0603_slicing"

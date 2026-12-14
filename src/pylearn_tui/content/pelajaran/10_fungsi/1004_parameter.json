@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Parameter",
-      "isi": "Wadah di definisi.",
+      "isi": "Parameter adalah nama variabel di dalam kurung saat membuat fungsi: def f(x):",
       "kode": [
         "def f(x):",
         "    print(x)",
@@ -15,7 +15,7 @@
     {
       "jenis": "study",
       "judul": "Argumen",
-      "isi": "Nilai yang dikirim.",
+      "isi": "Argumen adalah nilai yang dikirim saat memanggil fungsi: f(5).",
       "kode": [
         "def f(n):",
         "    print(\"Hai\", n)",
@@ -54,7 +54,7 @@
     {
       "jenis": "study",
       "judul": "Lebih dari satu",
-      "isi": "Pisahkan dengan koma.",
+      "isi": "Fungsi boleh punya banyak parameter, dipisah koma: def f(a, b):",
       "kode": [
         "def t(a, b):",
         "    print(a + b)",
@@ -90,7 +90,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Buat fungsi luas(p, l) yang mengembalikan luas persegi panjang, yaitu p dikali l.",
+      "soal": "Buat fungsi luas(p, l) yang mengembalikan luas persegi panjang, yaitu p dikali l (pakai return).",
       "tujuan": "Contoh: luas(3, 4) menghasilkan 12.",
       "awal": [
         "def luas(p, l):",
@@ -112,7 +112,16 @@
           "harapan": 25
         }
       ],
-      "penjelasan": "Gunakan return."
+      "penjelasan": "return p * l mengirim hasil perkalian dua parameter.",
+      "contoh": {
+        "data": [
+          "print(luas(5, 6))"
+        ],
+        "keluaran": [
+          "30"
+        ],
+        "panggil": true
+      }
     }
   ],
   "id": "1004_parameter"

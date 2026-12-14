@@ -136,6 +136,20 @@ Cek = Annotated[Testcase | Sintaks | Gabungan, Field(discriminator="jenis")]
 Gabungan.model_rebuild()
 
 
+class Contoh(ModelDasar):
+    """Contoh input dan output dengan nilai BERBEDA dari soal, supaya pelajar tahu bentuk hasil yang diminta.
+
+    - `data`    : nilai variabel pada contoh (atau, kalau `panggil`, baris yang memanggil fungsi)
+    - `masukan` : yang diketik pengguna saat program memanggil input()
+    - `keluaran`: output yang muncul di terminal untuk contoh itu
+    - `panggil` : True kalau `data` berisi pemanggilan fungsi buatan pelajar
+    """
+    data: Kode = ""
+    masukan: list[str] = []
+    keluaran: Kode
+    panggil: bool = False
+
+
 class SlideKode(ModelDasar):
     """Soal menulis kode sendiri."""
     jenis: Literal["code"]
@@ -147,6 +161,7 @@ class SlideKode(ModelDasar):
     kode_solusi: Kode
     daftar_cek: list[Cek] = Field(min_length=1)
     penjelasan: str
+    contoh: Contoh | None = None
 
 
 # Jenis slide yang boleh muncul di pelajaran klasik (dibedakan lewat field "kind")
@@ -182,6 +197,7 @@ class PelajaranStudio(ModelDasar):
     kode_solusi: Kode
     daftar_cek: list[Cek] = Field(min_length=1)
     pesan_sukses: str
+    contoh: Contoh | None = None
 
 
 class Objektif(ModelDasar):
@@ -207,6 +223,7 @@ class SpekUjian(ModelDasar):
     awal: Kode
     kode_solusi: Kode
     daftar_objektif: list[Objektif] = Field(min_length=1)
+    contoh: Contoh | None = None
 
 
 # Semua jenis pelajaran

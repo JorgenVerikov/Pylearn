@@ -8,12 +8,12 @@
     "float untuk harga.",
     "int untuk jumlah."
   ],
-  "teks_misi": "Sebuah kasir menghitung total belanja. Baca harga (bisa berupa bilangan desimal), lalu baca jumlah barang (bilangan bulat). Tampilkan total, yaitu harga dikali jumlah.",
+  "teks_misi": "Buat program kasir. Pertama, minta pengguna mengetik harga dengan input() dan ubah menjadi bilangan desimal dengan float(). Kedua, minta pengguna mengetik jumlah barang dengan input() dan ubah menjadi bilangan bulat dengan int(). Lalu tampilkan total (harga dikali jumlah) dengan print().",
   "kode_contoh": [
     "p = float(input())",
     "print(p + 1)"
   ],
-  "catatan_misi": "Contoh: jika harga 2500.5 dan jumlah 2, output yang diharapkan adalah 5001.0.",
+  "catatan_misi": "Contoh: jika pengguna mengetik 2500.5 lalu 2, output yang diharapkan adalah 5001.0.",
   "masukan": [
     "2500.5",
     "2"
@@ -22,7 +22,7 @@
     "# Baca dua nilai",
     ""
   ],
-  "teks_petunjuk": "float lalu int.",
+  "teks_petunjuk": "Harga: float(input()), jumlah: int(input()), lalu print(harga * jumlah).",
   "kode_solusi": [
     "harga = float(input())",
     "jumlah = int(input())",
@@ -56,6 +56,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0206_kalkulator-belanja"
+  "pesan_sukses": "Totalnya tepat!",
+  "id": "0206_kalkulator-belanja",
+  "contoh": {
+    "masukan": [
+      "1200.75",
+      "4"
+    ],
+    "keluaran": [
+      "4803.0"
+    ]
+  }
 }

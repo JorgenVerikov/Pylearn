@@ -7,12 +7,12 @@
   "poin": [
     "int(input()) membaca bilangan bulat."
   ],
-  "teks_misi": "Sebuah program menghitung umur pengguna. Baca tahun lahir, lalu tampilkan umur pengguna pada tahun 2026.",
+  "teks_misi": "Buat program penghitung umur. Minta pengguna mengetik tahun lahirnya dengan input(), ubah menjadi bilangan bulat dengan int(), lalu tampilkan umurnya pada tahun 2026 (2026 dikurangi tahun lahir) dengan print().",
   "kode_contoh": [
     "n = int(input())",
     "print(n * 2)"
   ],
-  "catatan_misi": "Contoh: jika tahun lahir yang diketik 2008, output yang diharapkan adalah 18.",
+  "catatan_misi": "Contoh: jika pengguna mengetik 2008, output yang diharapkan adalah 18.",
   "masukan": [
     "2008"
   ],
@@ -20,7 +20,7 @@
     "# Hitung umur",
     ""
   ],
-  "teks_petunjuk": "umur = 2026 - tahun",
+  "teks_petunjuk": "input() menghasilkan teks, jadi bungkus dengan int(): tahun = int(input()). Lalu hitung 2026 - tahun.",
   "kode_solusi": [
     "tahun = int(input())",
     "print(2026 - tahun)"
@@ -51,6 +51,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0205_hitung-umur"
+  "pesan_sukses": "Umurnya terhitung dengan benar!",
+  "id": "0205_hitung-umur",
+  "contoh": {
+    "masukan": [
+      "1999"
+    ],
+    "keluaran": [
+      "27"
+    ]
+  }
 }

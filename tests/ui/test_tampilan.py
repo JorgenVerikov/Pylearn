@@ -11,7 +11,8 @@ from pylearn_tui.services import store
 from pylearn_tui.ui.screens.materi import TampilanMateri
 from pylearn_tui.ui.screens.lesson import LayarHasil
 from pylearn_tui.ui.theme import MODUL_WARNA
-from pylearn_tui.ui.widgets import AreaKode, Keping
+from pylearn_tui.ui.theme import KELUARAN, RED
+from pylearn_tui.ui.widgets import Keping, KotakKeluaran
 
 UKURAN = [(60, 40), (60, 70), (130, 50)]
 
@@ -212,3 +213,29 @@ def test_editor_tetap_berwarna_tanpa_tree_sitter(tmp_path, monkeypatch):
         assert editor._highlights[0]
 
     jalankan(tmp_path, (60, 40), uji)
+
+
+def test_warna_keluaran_ditentukan_flag_error_bukan_isi_teks():
+    """print("Error: x") milik pelajar tidak boleh membuat output merah; error asli tetap merah."""
+    from textual.app import App
+    from textual.widgets import Static
+
+    class Kecil(App):
+        def compose(self):
+            yield KotakKeluaran()
+
+    async def utama():
+        app = Kecil()
+        async with app.run_test(size=(60, 20)) as pilot:
+            kotak = app.query_one(KotakKeluaran)
+            isi = kotak.query_one(".outbody", Static)
+
+            kotak.update("Error: cuma teks")
+            await pilot.pause()
+            assert KELUARAN in str(isi.render().spans[0].style)
+
+            kotak.update("Baris 1: Exception: x", is_error=True)
+            await pilot.pause()
+            assert RED in str(isi.render().spans[0].style)
+
+    asyncio.run(utama())

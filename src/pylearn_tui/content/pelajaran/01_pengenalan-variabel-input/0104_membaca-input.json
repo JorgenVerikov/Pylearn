@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "Teks pertanyaan",
-      "isi": "Tulisan di dalam kurung input tampil sebagai pertanyaan.",
+      "isi": "Tulisan di dalam kurung input() tampil sebagai pertanyaan untuk pengguna.",
       "kode": [
         "hobi = input(\"Hobi? \")",
         "print(hobi)"
@@ -35,7 +35,7 @@
     },
     {
       "jenis": "cloze",
-      "soal": "Program menanyakan warna favorit pengguna. Lengkapi kode berikut agar ketikan pengguna tersimpan di variabel warna.",
+      "soal": "Program menanyakan warna favorit pengguna. Lengkapi kode berikut dengan fungsi yang meminta pengguna mengetik, lalu simpan ketikannya di variabel warna.",
       "kode": [
         "warna = ___()",
         "print(warna)"
@@ -47,12 +47,12 @@
         "ketik"
       ],
       "jawaban": "input",
-      "penjelasan": "input membaca ketikan."
+      "penjelasan": "input() meminta pengguna mengetik, dan hasilnya disimpan di variabel."
     },
     {
       "jenis": "study",
       "judul": "Dua pertanyaan",
-      "isi": "Tiap input membaca satu ketikan secara berurutan.",
+      "isi": "Setiap input() meminta satu ketikan, sesuai urutan pemanggilannya.",
       "kode": [
         "depan = input()",
         "belakang = input()",
@@ -62,7 +62,7 @@
     },
     {
       "jenis": "arrange",
-      "soal": "Susun potongan berikut menjadi satu baris yang membaca ketikan pengguna dan menyimpannya di variabel kota.",
+      "soal": "Susun potongan berikut menjadi satu baris yang meminta pengguna mengetik dengan input() dan menyimpan ketikannya di variabel kota.",
       "potongan": [
         "kota",
         "=",
@@ -78,11 +78,11 @@
         "(",
         ")"
       ],
-      "penjelasan": "print tidak membaca ketikan."
+      "penjelasan": "print() hanya menampilkan; yang meminta ketikan adalah input()."
     },
     {
       "jenis": "code",
-      "soal": "Program menyapa pengguna. Baca satu nama dari pengguna, lalu tampilkan kata Halo diikuti nama tersebut.",
+      "soal": "Minta pengguna mengetik namanya dengan input() dan simpan di variabel nama. Lalu tampilkan dengan print() kata Halo diikuti nama itu.",
       "tujuan": "Output yang diharapkan: Halo Rani",
       "masukan": [
         "Rani"
@@ -121,7 +121,15 @@
           ]
         }
       ],
-      "penjelasan": "Simpan hasil input ke variabel."
+      "penjelasan": "input() menghasilkan teks; simpan ke variabel supaya bisa dipakai lagi.",
+      "contoh": {
+        "masukan": [
+          "Dewi"
+        ],
+        "keluaran": [
+          "Halo Dewi"
+        ]
+      }
     }
   ],
   "id": "0104_membaca-input"

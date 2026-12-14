@@ -27,7 +27,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "suhu = 10",
         "if suhu > 30:",
@@ -92,7 +92,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel suhu sudah berisi angka. Jika suhu lebih dari 30, tampilkan teks Panas.",
+      "soal": "Variabel suhu sudah berisi angka. Gunakan if untuk memeriksa suhu > 30. Jika benar, tampilkan teks Panas dengan print().",
       "tujuan": "Output yang diharapkan: Panas",
       "data": [
         "suhu = 35"
@@ -134,7 +134,15 @@
           ]
         }
       ],
-      "penjelasan": "Gunakan if suhu > 30:"
+      "penjelasan": "Gunakan if suhu > 30:",
+      "contoh": {
+        "data": [
+          "suhu = 41"
+        ],
+        "keluaran": [
+          "Panas"
+        ]
+      }
     }
   ],
   "id": "0401_pengantar-percabangan"

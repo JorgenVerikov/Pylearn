@@ -9,7 +9,7 @@
     "not False = True.",
     "Berguna menyatakan kebalikan kondisi."
   ],
-  "teks_misi": "Variabel hujan menyatakan apakah sedang hujan. Tampilkan kebalikan nilai hujan dengan operator not.",
+  "teks_misi": "Variabel hujan berisi True atau False (apakah sedang hujan). Dengan print(), tampilkan kebalikan nilai hujan memakai operator not.",
   "kode_contoh": [
     "print(not True)"
   ],
@@ -21,7 +21,7 @@
     "# Cetak kebalikan hujan",
     ""
   ],
-  "teks_petunjuk": "print(not hujan).",
+  "teks_petunjuk": "not membalik True menjadi False: print(not hujan)",
   "kode_solusi": [
     "print(not hujan)"
   ],
@@ -54,6 +54,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0306_logika-not"
+  "pesan_sukses": "Kebalikannya tepat!",
+  "id": "0306_logika-not",
+  "contoh": {
+    "data": [
+      "hujan = True"
+    ],
+    "keluaran": [
+      "False"
+    ]
+  }
 }

@@ -78,7 +78,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Nama variabel pada kode berikut tidak sah. Ganti namanya menjadi nilai_ujian, lalu tampilkan isinya.",
+      "soal": "Nama variabel pada kode berikut tidak sah. Ubah namanya menjadi nilai_ujian, lalu tampilkan isinya dengan print().",
       "tujuan": "Output yang diharapkan: 88",
       "awal": [
         "2nilai = 88",
@@ -101,7 +101,7 @@
           ]
         }
       ],
-      "penjelasan": "Nama tidak boleh diawali angka."
+      "penjelasan": "Nama variabel tidak boleh diawali angka; ganti dengan huruf atau garis bawah."
     }
   ],
   "id": "0103_aturan-penamaan"

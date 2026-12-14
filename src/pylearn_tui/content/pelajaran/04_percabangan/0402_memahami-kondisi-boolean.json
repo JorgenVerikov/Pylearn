@@ -23,7 +23,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(9 % 3 == 0)"
       ],
@@ -84,7 +84,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel n sudah berisi angka. Tampilkan hasil pemeriksaan apakah n genap dengan ekspresi n % 2 == 0.",
+      "soal": "Variabel n sudah berisi angka. Tampilkan dengan print() hasil pemeriksaan apakah n genap, yaitu ekspresi n % 2 == 0 (hasilnya True atau False).",
       "tujuan": "Output yang diharapkan: True",
       "data": [
         "n = 8"
@@ -127,7 +127,15 @@
           ]
         }
       ],
-      "penjelasan": "Cetak hasil perbandingannya."
+      "penjelasan": "Cetak hasil perbandingannya.",
+      "contoh": {
+        "data": [
+          "n = 7"
+        ],
+        "keluaran": [
+          "False"
+        ]
+      }
     }
   ],
   "id": "0402_memahami-kondisi-boolean"

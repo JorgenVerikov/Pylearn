@@ -8,7 +8,7 @@
   "poin": [
     "Baris ke-i berisi i bintang."
   ],
-  "teks_misi": "Tampilkan segitiga bintang setinggi t baris. Baris pertama berisi satu bintang, baris kedua dua bintang, dan seterusnya. Gunakan perulangan bersarang.",
+  "teks_misi": "Variabel t sudah berisi tinggi segitiga. Gunakan perulangan bersarang untuk menampilkan segitiga bintang setinggi t baris dengan print(): baris pertama satu bintang, baris kedua dua bintang, dan seterusnya.",
   "kode_contoh": [
     "for i in range(2):",
     "    for j in range(2):",
@@ -22,7 +22,7 @@
     "# Bangun segitiga",
     ""
   ],
-  "teks_petunjuk": "Kumpulkan bintang dengan loop dalam.",
+  "teks_petunjuk": "Loop luar untuk baris ke-i; loop dalam menambah satu * ke teks baris sebanyak i kali, lalu print(baris).",
   "kode_solusi": [
     "for i in range(1, t + 1):",
     "    baris = \"\"",
@@ -56,6 +56,17 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0508_loop-bersarang"
+  "pesan_sukses": "Segitiganya jadi!",
+  "id": "0508_loop-bersarang",
+  "contoh": {
+    "data": [
+      "t = 4"
+    ],
+    "keluaran": [
+      "*",
+      "**",
+      "***",
+      "****"
+    ]
+  }
 }

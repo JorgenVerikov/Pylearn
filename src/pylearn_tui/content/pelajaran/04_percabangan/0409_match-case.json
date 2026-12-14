@@ -9,7 +9,7 @@
     "case _ untuk sisanya.",
     "Hanya cabang pertama yang cocok yang jalan."
   ],
-  "teks_misi": "Sebuah program memberi komentar berdasarkan kode nilai. Dengan match-case, tampilkan Sangat baik untuk kode A, Baik untuk kode B, dan Perlu belajar untuk kode lainnya.",
+  "teks_misi": "Variabel kode berisi huruf nilai. Gunakan match dan case, lalu tampilkan dengan print(): Sangat baik untuk kode \"A\", Baik untuk kode \"B\", dan Perlu belajar untuk kode lainnya (case _).",
   "kode_contoh": [
     "match x:",
     "    case 1:",
@@ -25,7 +25,7 @@
     "# Tulis match-case",
     ""
   ],
-  "teks_petunjuk": "Tiga case, yang terakhir case _.",
+  "teks_petunjuk": "Tulis match kode:, lalu tiga case: \"A\", \"B\", dan case _ di paling akhir.",
   "kode_solusi": [
     "match kode:",
     "    case \"A\":",
@@ -61,6 +61,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0409_match-case"
+  "pesan_sukses": "Komentar nilainya tepat!",
+  "id": "0409_match-case",
+  "contoh": {
+    "data": [
+      "kode = \"A\""
+    ],
+    "keluaran": [
+      "Sangat baik"
+    ]
+  }
 }

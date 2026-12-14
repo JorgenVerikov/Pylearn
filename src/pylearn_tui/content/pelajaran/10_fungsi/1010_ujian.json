@@ -56,7 +56,7 @@
     }
   ],
   "judul_kasus": "Kasir",
-  "skenario_kasus": "Sebuah kasir menghitung total pembayaran. Buat fungsi total(harga, jumlah=1) yang mengembalikan harga dikali jumlah. Jika jumlah tidak diisi, anggap pembelian sebanyak 1 barang.",
+  "skenario_kasus": "Sebuah kasir menghitung total pembayaran. Buat fungsi total(harga, jumlah=1) yang mengembalikan harga dikali jumlah (pakai return). Jika jumlah tidak diisi saat dipanggil, anggap pembelian 1 barang.",
   "awal": [
     "def total(harga, jumlah=1):\n    pass",
     ""
@@ -67,7 +67,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Hitung benar",
+      "label": "total(harga, jumlah) = harga x jumlah",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -82,7 +82,7 @@
       ]
     },
     {
-      "label": "Default benar",
+      "label": "Tanpa jumlah, dianggap 1 barang",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -92,5 +92,16 @@
       ]
     }
   ],
-  "id": "1010_ujian"
+  "id": "1010_ujian",
+  "contoh": {
+    "data": [
+      "print(total(5000, 3))",
+      "print(total(5000))"
+    ],
+    "keluaran": [
+      "15000",
+      "5000"
+    ],
+    "panggil": true
+  }
 }

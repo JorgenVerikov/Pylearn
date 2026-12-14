@@ -82,7 +82,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel n sudah berisi jumlah pengulangan. Tampilkan teks Semangat sebanyak n kali, satu per baris.",
+      "soal": "Variabel n sudah berisi jumlah pengulangan. Gunakan for dengan range(n) untuk menampilkan teks Semangat sebanyak n kali, satu per baris (dengan print()).",
       "tujuan": "Contoh: jika n = 3, teks Semangat tampil tiga baris.",
       "data": [
         "n = 3"
@@ -121,7 +121,16 @@
           ]
         }
       ],
-      "penjelasan": "range(n) mengulang n kali."
+      "penjelasan": "range(n) mengulang n kali.",
+      "contoh": {
+        "data": [
+          "n = 2"
+        ],
+        "keluaran": [
+          "Semangat",
+          "Semangat"
+        ]
+      }
     }
   ],
   "id": "0501_perulangan-for"

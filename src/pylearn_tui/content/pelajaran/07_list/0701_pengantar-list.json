@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Apa itu list?",
-      "isi": "List menyimpan banyak nilai berurutan.",
+      "isi": "List menyimpan banyak nilai berurutan dalam satu variabel, ditulis di dalam kurung siku, misalnya [1, 2, 3].",
       "kode": [
         "buah = [\"apel\", \"jeruk\"]",
         "print(buah)"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "len()",
-      "isi": "len menghitung jumlah item.",
+      "isi": "len() menghitung jumlah item di dalam list.",
       "kode": [
         "a = [4, 5, 6]",
         "print(len(a))"
@@ -51,7 +51,7 @@
     {
       "jenis": "study",
       "judul": "Loop list",
-      "isi": "for mengambil item satu per satu.",
+      "isi": "for mengambil item list satu per satu: for b in barang:",
       "kode": [
         "for x in [1, 2]:",
         "    print(x)"
@@ -80,7 +80,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel barang berisi list nama barang. Tampilkan setiap item di dalamnya, satu item per baris.",
+      "soal": "Variabel barang sudah berisi list nama barang. Gunakan for untuk menampilkan setiap item di dalamnya dengan print(), satu item per baris.",
       "tujuan": "Contoh: jika barang = [\"buku\", \"pena\"], output yang diharapkan adalah buku lalu pena.",
       "data": [
         "barang = [\"buku\", \"pena\"]"
@@ -118,7 +118,17 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "for b in barang: mengambil tiap item ke variabel b, lalu print(b) menampilkannya.",
+      "contoh": {
+        "data": [
+          "barang = [\"sapu\", \"kain\", \"ember\"]"
+        ],
+        "keluaran": [
+          "sapu",
+          "kain",
+          "ember"
+        ]
+      }
     }
   ],
   "id": "0701_pengantar-list"

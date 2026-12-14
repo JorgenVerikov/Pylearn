@@ -8,7 +8,7 @@
     "Baris biasa tidak boleh menjorok.",
     "Nama harus sama persis."
   ],
-  "teks_misi": "Kode berikut mengandung tiga kesalahan penulisan. Perbaiki agar program menampilkan nama pemain dan poinnya dalam satu baris.",
+  "teks_misi": "Kode berikut mengandung tiga kesalahan penulisan. Temukan dan perbaiki supaya print() menampilkan nama pemain dan poinnya dalam satu baris.",
   "kode_contoh": [
     "kue = \"Donat\"",
     "print(kue)"
@@ -19,7 +19,7 @@
     "  poin = 50",
     "print(Pemain, poin"
   ],
-  "teks_petunjuk": "Cek spasi awal, huruf kapital, dan kurung tutup.",
+  "teks_petunjuk": "Periksa spasi di awal baris, huruf besar/kecil pada nama variabel, dan kurung tutup.",
   "kode_solusi": [
     "pemain = \"Tia\"",
     "poin = 50",
@@ -43,6 +43,6 @@
       "harapan": 50
     }
   ],
-  "pesan_sukses": "Lulus!",
+  "pesan_sukses": "Semua error sudah beres!",
   "id": "0109_perbaiki-error"
 }

@@ -29,7 +29,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "x = 5",
         "if x > 10:",
@@ -94,7 +94,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel nilai sudah berisi angka. Jika nilai minimal 60, tampilkan Lulus. Jika tidak, tampilkan Remedial.",
+      "soal": "Variabel nilai sudah berisi angka. Gunakan if dan else: jika nilai minimal 60, tampilkan Lulus; jika tidak, tampilkan Remedial (keduanya dengan print()).",
       "tujuan": "Output yang diharapkan: Lulus",
       "data": [
         "nilai = 75"
@@ -140,7 +140,15 @@
           ]
         }
       ],
-      "penjelasan": "Dua cabang: if dan else."
+      "penjelasan": "Dua cabang: if dan else.",
+      "contoh": {
+        "data": [
+          "nilai = 45"
+        ],
+        "keluaran": [
+          "Remedial"
+        ]
+      }
     }
   ],
   "id": "0404_else"

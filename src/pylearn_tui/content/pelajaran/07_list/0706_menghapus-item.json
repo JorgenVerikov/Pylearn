@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Antrean",
   "paragraf_belajar": [
-    "pop(0) mengeluarkan item pertama dan mengembalikannya."
+    "pop(i) menghapus item di indeks i dan mengembalikan nilainya. pop(0) mengambil item pertama."
   ],
   "poin": [
-    "pertama = antre.pop(0)"
+    "Bentuk: pertama = antre.pop(0)",
+    "Item yang di-pop hilang dari list."
   ],
-  "teks_misi": "Sebuah antrean dilayani dari orang pertama. Ambil dan hapus orang pertama dari list antre, tampilkan namanya, lalu tampilkan sisa antrean pada baris berikutnya.",
+  "teks_misi": "Variabel antre berisi list nama orang yang mengantre. Ambil dan hapus orang pertama dengan pop(0), tampilkan namanya dengan print(), lalu tampilkan sisa antre pada baris berikutnya.",
   "kode_contoh": [
     "a = [1, 2]",
     "print(a.pop(0))"
@@ -19,7 +20,7 @@
   "awal": [
     "# pop lalu cetak"
   ],
-  "teks_petunjuk": "pertama = antre.pop(0)",
+  "teks_petunjuk": "print(antre.pop(0)) menampilkan sekaligus menghapus item pertama; lalu print(antre).",
   "kode_solusi": [
     "print(antre.pop(0))",
     "print(antre)"
@@ -53,6 +54,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0706_menghapus-item"
+  "pesan_sukses": "Antreannya terlayani!",
+  "id": "0706_menghapus-item",
+  "contoh": {
+    "data": [
+      "antre = [\"Rina\", \"Joko\", \"Tia\"]"
+    ],
+    "keluaran": [
+      "Rina",
+      "['Joko', 'Tia']"
+    ]
+  }
 }

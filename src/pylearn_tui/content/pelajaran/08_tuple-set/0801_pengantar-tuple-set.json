@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Tuple",
-      "isi": "Berurutan dan tidak bisa diubah.",
+      "isi": "Tuple menyimpan item berurutan dan tidak bisa diubah, ditulis dengan kurung biasa: (1, 2).",
       "kode": [
         "t = (1, 2)",
         "print(t)"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "Set",
-      "isi": "Berisi nilai unik tanpa urutan.",
+      "isi": "Set menyimpan nilai unik tanpa urutan (duplikat dibuang), ditulis dengan kurung kurawal: {1, 2}.",
       "kode": [
         "s = {1, 1, 2}",
         "print(len(s))"
@@ -79,7 +79,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel data berisi list yang memiliki angka berulang. Tampilkan banyaknya nilai yang berbeda (unik) di dalamnya dengan set.",
+      "soal": "Variabel data sudah berisi list yang punya angka berulang. Ubah menjadi set untuk membuang duplikat, lalu tampilkan banyaknya nilai unik dengan len() dan print().",
       "tujuan": "Contoh: jika data = [1, 2, 2, 3], output yang diharapkan adalah 3.",
       "data": [
         "data = [1, 2, 2, 3]"
@@ -116,7 +116,15 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "set(data) membuang duplikat, lalu len() menghitung sisanya.",
+      "contoh": {
+        "data": [
+          "data = [5, 5, 5, 7, 7]"
+        ],
+        "keluaran": [
+          "2"
+        ]
+      }
     }
   ],
   "id": "0801_pengantar-tuple-set"

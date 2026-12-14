@@ -17,7 +17,7 @@
     },
     {
       "jenis": "cloze",
-      "soal": "Lengkapi kode berikut agar program membaca ketikan pengguna dan menyimpannya di variabel nama.",
+      "soal": "Lengkapi kode berikut agar program meminta pengguna mengetik namanya dan menyimpannya di variabel nama.",
       "kode": [
         "nama = ___()"
       ],
@@ -29,7 +29,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "x = 2",
         "x = x + 3",
@@ -66,7 +66,7 @@
     }
   ],
   "judul_kasus": "Kasir Mini",
-  "skenario_kasus": "Sebuah kasir mini mencatat pembelian. Baca nama pembeli. Hitung total, yaitu harga dikali jumlah. Lalu tampilkan nama pembeli dan total dalam satu baris.",
+  "skenario_kasus": "Sebuah kasir mini mencatat pembelian. Variabel harga dan jumlah sudah tersedia. (1) Minta pengguna mengetik nama pembeli dengan input() dan simpan di variabel nama. (2) Hitung total = harga dikali jumlah. (3) Tampilkan nama dan total dalam satu baris dengan print().",
   "data": [
     "harga = 8000",
     "jumlah = 3"
@@ -85,7 +85,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Total benar",
+      "label": "Variabel total = harga x jumlah",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -110,7 +110,7 @@
       ]
     },
     {
-      "label": "Struk benar",
+      "label": "Output nama dan total (pakai input())",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -139,5 +139,17 @@
       ]
     }
   ],
-  "id": "0110_ujian"
+  "id": "0110_ujian",
+  "contoh": {
+    "data": [
+      "harga = 5000",
+      "jumlah = 4"
+    ],
+    "masukan": [
+      "Dito"
+    ],
+    "keluaran": [
+      "Dito 20000"
+    ]
+  }
 }

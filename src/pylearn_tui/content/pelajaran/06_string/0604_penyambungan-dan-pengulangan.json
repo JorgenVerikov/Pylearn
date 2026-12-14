@@ -23,7 +23,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(\"ab\" * 3)"
       ],
@@ -84,7 +84,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel kata berisi sebuah teks. Tampilkan kata tersebut diikuti tiga tanda seru dengan operator + dan *.",
+      "soal": "Variabel kata sudah berisi sebuah teks. Dengan print(), tampilkan kata itu diikuti tiga tanda seru, memakai operator + untuk menyambung dan * untuk mengulang.",
       "tujuan": "Output yang diharapkan: Hai!!!",
       "data": [
         "kata = \"Hai\""
@@ -118,7 +118,15 @@
           ]
         }
       ],
-      "penjelasan": "Perkalian dikerjakan dulu."
+      "penjelasan": "Perkalian dikerjakan dulu.",
+      "contoh": {
+        "data": [
+          "kata = \"Halo\""
+        ],
+        "keluaran": [
+          "Halo!!!"
+        ]
+      }
     }
   ],
   "id": "0604_penyambungan-dan-pengulangan"

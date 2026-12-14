@@ -7,7 +7,7 @@
   "poin": [
     "Mengisi a langsung akan menghapus nilai lamanya."
   ],
-  "teks_misi": "Isi dua gelas tertukar tempat: variabel kiri berisi kopi dan kanan berisi teh. Tukar isi kiri dan kanan, lalu tampilkan keduanya dalam satu baris, kiri dahulu.",
+  "teks_misi": "Variabel kiri berisi \"kopi\" dan variabel kanan berisi \"teh\". Tukar isinya supaya kiri berisi teh dan kanan berisi kopi. Lalu tampilkan kiri dan kanan dalam satu baris dengan print().",
   "kode_contoh": [
     "depan = \"A\"",
     "belakang = \"Z\"",
@@ -23,7 +23,7 @@
     "# Tukar di sini",
     "print(kiri, kanan)"
   ],
-  "teks_petunjuk": "kiri, kanan = kanan, kiri",
+  "teks_petunjuk": "Tukar dalam satu baris: kiri, kanan = kanan, kiri",
   "kode_solusi": [
     "kiri, kanan = kanan, kiri",
     "print(kiri, kanan)"
@@ -46,6 +46,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0108_tukar-isi"
+  "pesan_sukses": "Isinya sudah tertukar!",
+  "id": "0108_tukar-isi",
+  "contoh": {
+    "data": [
+      "kiri = \"nasi\"",
+      "kanan = \"roti\""
+    ],
+    "keluaran": [
+      "roti nasi"
+    ]
+  }
 }

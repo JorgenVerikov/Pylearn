@@ -23,7 +23,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(3 + 4)"
       ],
@@ -81,7 +81,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Tulis program yang menampilkan teks Halo Python di layar. Latihan ini memakai teks langsung; pada latihan berikutnya teks akan disimpan di dalam variabel.",
+      "soal": "Tulis program yang menampilkan teks Halo Python di layar dengan print(). Kali ini teks ditulis langsung; pada latihan berikutnya teks akan disimpan di dalam variabel.",
       "tujuan": "Output yang diharapkan: Halo Python",
       "awal": [
         "# Tulis di sini"
@@ -103,7 +103,7 @@
           ]
         }
       ],
-      "penjelasan": "Teks ditulis dalam kutip."
+      "penjelasan": "Teks harus berada di dalam tanda kutip: print(\"Halo Python\")."
     }
   ],
   "id": "0101_program-pertama"

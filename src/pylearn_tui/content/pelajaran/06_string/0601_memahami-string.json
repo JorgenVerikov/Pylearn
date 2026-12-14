@@ -86,7 +86,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel kata berisi sebuah teks. Tampilkan jumlah karakter pada teks tersebut dengan fungsi len().",
+      "soal": "Variabel kata sudah berisi sebuah teks. Hitung jumlah karakternya dengan len(), lalu tampilkan hasilnya dengan print().",
       "tujuan": "Output yang diharapkan: 7",
       "data": [
         "kata = \"Belajar\""
@@ -129,7 +129,15 @@
           ]
         }
       ],
-      "penjelasan": "Pakai len(kata)."
+      "penjelasan": "Pakai len(kata).",
+      "contoh": {
+        "data": [
+          "kata = \"Indonesia\""
+        ],
+        "keluaran": [
+          "9"
+        ]
+      }
     }
   ],
   "id": "0601_memahami-string"

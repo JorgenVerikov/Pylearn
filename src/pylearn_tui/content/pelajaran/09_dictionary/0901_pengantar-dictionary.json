@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Kunci dan nilai",
-      "isi": "Cari data lewat kunci.",
+      "isi": "Dictionary menyimpan pasangan kunci dan nilai: {\"nama\": \"Ani\"}. Data dicari lewat kuncinya.",
       "kode": [
         "d = {\"a\": 1}",
         "print(d[\"a\"])"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "len",
-      "isi": "Menghitung pasangan.",
+      "isi": "len() menghitung jumlah pasangan di dalam dictionary.",
       "kode": [
         "print(len({\"a\": 1, \"b\": 2}))"
       ],
@@ -50,7 +50,7 @@
     {
       "jenis": "study",
       "judul": "Isi beragam",
-      "isi": "Nilai boleh teks atau angka.",
+      "isi": "Nilai di dalam dictionary boleh berupa teks, angka, atau tipe lain.",
       "kode": [
         "d = {\"nama\": \"Ani\"}",
         "print(d)"
@@ -79,7 +79,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel siswa berisi sebuah dictionary. Tampilkan nilai dari kunci \"nama\".",
+      "soal": "Variabel siswa sudah berisi sebuah dictionary. Ambil nilai dari kunci \"nama\" dengan siswa[\"nama\"], lalu tampilkan dengan print().",
       "tujuan": "Contoh: jika siswa = {\"nama\": \"Ani\"}, output yang diharapkan adalah Ani.",
       "data": [
         "siswa = {\"nama\": \"Ani\"}"
@@ -109,7 +109,15 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "siswa[\"nama\"] mengambil nilai yang dipasangkan dengan kunci \"nama\".",
+      "contoh": {
+        "data": [
+          "siswa = {\"nama\": \"Budi\"}"
+        ],
+        "keluaran": [
+          "Budi"
+        ]
+      }
     }
   ],
   "id": "0901_pengantar-dictionary"

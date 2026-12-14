@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Bentuk",
-      "isi": "def nama(): lalu badan menjorok.",
+      "isi": "Bentuknya: def nama(): lalu isi fungsi (badan) yang menjorok 4 spasi di bawahnya.",
       "kode": [
         "def a():",
         "    print(1)",
@@ -15,7 +15,7 @@
     {
       "jenis": "study",
       "judul": "Badan",
-      "isi": "Semua baris menjorok termasuk badan.",
+      "isi": "Semua baris yang menjorok di bawah def termasuk badan fungsi.",
       "kode": [
         "def b():",
         "    print(1)",
@@ -54,7 +54,7 @@
     {
       "jenis": "study",
       "judul": "Nama",
-      "isi": "Pakai kata kerja yang jelas.",
+      "isi": "Beri nama yang menjelaskan tugasnya, sebaiknya diawali kata kerja (hitung, tampil, buat).",
       "kode": [
         "def cetak_judul():",
         "    print(\"Judul\")",
@@ -84,7 +84,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Buat fungsi dua(x) yang mengembalikan x dikali 2.",
+      "soal": "Buat fungsi dua(x) yang mengembalikan x dikali 2 (pakai return).",
       "tujuan": "Contoh: dua(4) menghasilkan 8.",
       "awal": [
         "def dua(x):",
@@ -106,7 +106,16 @@
           "harapan": 14
         }
       ],
-      "penjelasan": "Gunakan return."
+      "penjelasan": "return x * 2 mengirim hasil perkalian ke pemanggil.",
+      "contoh": {
+        "data": [
+          "print(dua(7))"
+        ],
+        "keluaran": [
+          "14"
+        ],
+        "panggil": true
+      }
     }
   ],
   "id": "1002_mendefinisikan"

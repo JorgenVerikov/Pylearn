@@ -55,7 +55,7 @@
     }
   ],
   "judul_kasus": "Nilai Lulus",
-  "skenario_kasus": "Seorang guru mencatat nilai siswa dalam list nilai. Kumpulkan nilai yang minimal 75 ke list baru bernama lulus, lalu tampilkan lulus. Pada baris berikutnya, tampilkan banyaknya nilai yang lulus.",
+  "skenario_kasus": "Variabel nilai berisi list nilai siswa. (1) Kumpulkan nilai yang minimal 75 ke list baru bernama lulus. (2) Tampilkan lulus dengan print(). (3) Pada baris berikutnya, tampilkan banyaknya nilai di lulus dengan len().",
   "awal": [
     "# Tulis programmu",
     ""
@@ -67,7 +67,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Daftar benar",
+      "label": "List lulus berisi nilai >= 75",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "label": "Output benar",
+      "label": "Output: list lulus, lalu jumlahnya",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -120,5 +120,14 @@
   "data": [
     "nilai = [80, 60, 90]"
   ],
-  "id": "0710_ujian"
+  "id": "0710_ujian",
+  "contoh": {
+    "data": [
+      "nilai = [70, 85, 95, 60]"
+    ],
+    "keluaran": [
+      "[85, 95]",
+      "2"
+    ]
+  }
 }

@@ -23,7 +23,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "x = 5",
         "print(x)"
@@ -82,7 +82,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel nama sudah berisi teks. Tampilkan kata Halo diikuti isi variabel nama.",
+      "soal": "Variabel nama sudah berisi teks \"Sari\". Tampilkan dengan print() kata Halo diikuti isi variabel nama (pisahkan dengan koma).",
       "tujuan": "Output yang diharapkan: Halo Sari",
       "data": [
         "nama = \"Sari\""
@@ -111,7 +111,15 @@
           ]
         }
       ],
-      "penjelasan": "Koma memberi satu spasi."
+      "penjelasan": "Koma di dalam print() memberi satu spasi di antara dua nilai.",
+      "contoh": {
+        "data": [
+          "nama = \"Budi\""
+        ],
+        "keluaran": [
+          "Halo Budi"
+        ]
+      }
     }
   ],
   "id": "0102_membuat-variabel"

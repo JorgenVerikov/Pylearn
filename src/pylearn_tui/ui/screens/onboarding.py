@@ -8,9 +8,13 @@ from textual.containers import Horizontal, Vertical
 from textual.screen import Screen
 from textual.widgets import Button, Input, Label, Static
 
+from pylearn_tui.content.loader import muat_kurikulum
 from pylearn_tui.ui.screens.main import LayarUtama
 from pylearn_tui.ui.theme import KOLOM
 from pylearn_tui.ui.widgets import Bilah, bilah_bawah, bilah_atas
+
+# Jumlah unit yang dilewati lewat ujian lompat, per tingkat kemampuan.
+LOMPAT_TINGKAT = {"Menengah": 2, "Mahir": 4}
 
 
 class LayarAwal(Screen):
@@ -18,14 +22,16 @@ class LayarAwal(Screen):
 
     def compose(self) -> ComposeResult:
         with Vertical(classes="col"):
-            bilah = Bilah()
-            bilah.value = 0.33
+            bilah = Bilah(0.33)
             yield Horizontal(bilah, classes="topbar")
             yield Label("Siapa nama panggilanmu?", classes="h1")
             yield Label("Pilih nama panggilan untuk perjalanan belajar Python-mu.", classes="sub")
             yield Input(placeholder="Masukkan nama panggilan...", id="nick")
             yield Static(classes="grow")
         yield bilah_bawah(Button("LANJUT", id="ob-go", variant="primary", disabled=True))
+
+    def on_mount(self) -> None:
+        self.query_one("#nick", Input).focus()
 
     @on(Input.Changed, "#nick")
     def berubah(self, event):
@@ -55,8 +61,7 @@ class LayarTingkat(Screen):
 
     def compose(self) -> ComposeResult:
         with Vertical(classes="col"):
-            bilah = Bilah()
-            bilah.value = 0.66
+            bilah = Bilah(0.66)
             yield Horizontal(bilah_atas("back", "tier-back"), bilah, classes="topbar")
             yield Label("Sejauh mana level Python-mu?", classes="h1")
             yield Label("Pilih tingkat pemahamanmu saat ini untuk langsung menuju level tersebut.", classes="sub")
@@ -97,8 +102,10 @@ class LayarTingkat(Screen):
         self.app.simpan()
         self.app.switch_screen(LayarUtama())
 
-        # Menengah dan Mahir langsung diarahkan ke ujian untuk melompati unit
-        if self.pilihan_tingkat == "Menengah":
-            self.app.mulai_pelajaran("0310_ujian-topik", "u4")
-        elif self.pilihan_tingkat == "Mahir":
-            self.app.mulai_pelajaran("0710_ujian-topik", "u8")
+        # Menengah dan Mahir langsung diarahkan ke ujian untuk melompati unit.
+        # Id diambil dari kurikulum supaya penggantian nama berkas tidak merusaknya.
+        jumlah_dilewati = LOMPAT_TINGKAT.get(self.pilihan_tingkat)
+        if jumlah_dilewati:
+            kurikulum = muat_kurikulum()
+            ujian = kurikulum[jumlah_dilewati - 1].daftar_pelajaran[-1]
+            self.app.mulai_pelajaran(ujian.id, kurikulum[jumlah_dilewati].id)

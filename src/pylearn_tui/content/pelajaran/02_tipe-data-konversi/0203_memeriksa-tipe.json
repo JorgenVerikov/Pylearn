@@ -61,7 +61,7 @@
     },
     {
       "jenis": "arrange",
-      "soal": "Susun potongan berikut menjadi satu pemanggilan fungsi yang memeriksa tipe data variabel data.",
+      "soal": "Susun potongan berikut menjadi satu pemanggilan fungsi type() yang memeriksa tipe data variabel data.",
       "potongan": [
         "type",
         "(",
@@ -79,7 +79,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Tampilkan tipe data dari isi variabel data dengan fungsi type().",
+      "soal": "Variabel data berisi angka 10. Tampilkan tipe data isinya dengan print() dan type().",
       "tujuan": "Output yang diharapkan: <class 'int'>",
       "data": [
         "data = 10"
@@ -117,7 +117,15 @@
           ]
         }
       ],
-      "penjelasan": "type(data) membaca jenis nilai."
+      "penjelasan": "type(data) membaca jenis nilai.",
+      "contoh": {
+        "data": [
+          "data = \"halo\""
+        ],
+        "keluaran": [
+          "<class 'str'>"
+        ]
+      }
     }
   ],
   "id": "0203_memeriksa-tipe"

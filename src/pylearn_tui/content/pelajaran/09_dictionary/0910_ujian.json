@@ -55,7 +55,7 @@
     }
   ],
   "judul_kasus": "Hitung Suara",
-  "skenario_kasus": "Dalam pemilihan ketua kelas, setiap siswa menuliskan satu nama pada kertas suara (list suara). Hitung jumlah suara untuk tiap nama, simpan di dictionary hasil, lalu tampilkan hasil.",
+  "skenario_kasus": "Variabel suara berisi list nama pilihan tiap siswa dalam pemilihan ketua kelas. (1) Buat dictionary kosong bernama hasil. (2) Hitung jumlah suara tiap nama dengan for, simpan di hasil (nama sebagai kunci, jumlah suara sebagai nilai). (3) Tampilkan hasil dengan print().",
   "awal": [
     "# Tulis programmu",
     ""
@@ -68,7 +68,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Hitungan benar",
+      "label": "Dictionary hasil berisi jumlah suara",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "label": "Output benar",
+      "label": "Output: dictionary hasil",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -116,5 +116,13 @@
   "data": [
     "suara = [\"a\", \"b\", \"a\"]"
   ],
-  "id": "0910_ujian"
+  "id": "0910_ujian",
+  "contoh": {
+    "data": [
+      "suara = [\"x\", \"y\", \"y\", \"z\", \"y\"]"
+    ],
+    "keluaran": [
+      "{'x': 1, 'y': 3, 'z': 1}"
+    ]
+  }
 }

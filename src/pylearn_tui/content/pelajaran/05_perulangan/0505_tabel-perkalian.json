@@ -7,7 +7,7 @@
   "poin": [
     "range(1, 6) untuk 1 sampai 5."
   ],
-  "teks_misi": "Sebuah program menampilkan tabel perkalian. Tampilkan hasil angka dikali 1 sampai 5, satu hasil per baris.",
+  "teks_misi": "Variabel angka sudah tersedia. Gunakan for dengan range(1, 6) untuk menampilkan hasil angka dikali 1, 2, 3, 4, lalu 5 dengan print(), satu hasil per baris.",
   "kode_contoh": [
     "for i in range(1, 3):",
     "    print(i * 10)"
@@ -20,7 +20,7 @@
     "# Tabel",
     ""
   ],
-  "teks_petunjuk": "print(angka * i)",
+  "teks_petunjuk": "Di dalam loop: print(angka * i)",
   "kode_solusi": [
     "for i in range(1, 6):",
     "    print(angka * i)"
@@ -56,6 +56,18 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0505_tabel-perkalian"
+  "pesan_sukses": "Tabel perkaliannya jadi!",
+  "id": "0505_tabel-perkalian",
+  "contoh": {
+    "data": [
+      "angka = 7"
+    ],
+    "keluaran": [
+      "7",
+      "14",
+      "21",
+      "28",
+      "35"
+    ]
+  }
 }

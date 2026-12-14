@@ -24,7 +24,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(5 == 7)"
       ],
@@ -87,7 +87,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Tampilkan hasil pemeriksaan apakah a sama dengan b dengan operator ==.",
+      "soal": "Variabel a dan b sudah berisi angka. Periksa apakah a sama dengan b dengan operator ==, lalu tampilkan hasilnya (True atau False) dengan print().",
       "tujuan": "Output yang diharapkan: False",
       "data": [
         "a = 5",
@@ -129,7 +129,16 @@
           ]
         }
       ],
-      "penjelasan": "Gunakan dua tanda sama dengan."
+      "penjelasan": "Gunakan dua tanda sama dengan.",
+      "contoh": {
+        "data": [
+          "a = 4",
+          "b = 4"
+        ],
+        "keluaran": [
+          "True"
+        ]
+      }
     }
   ],
   "id": "0304_perbandingan"

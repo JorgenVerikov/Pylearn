@@ -26,7 +26,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "x = 3",
         "if x > 0:",
@@ -91,7 +91,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel nilai sudah berisi angka. Jika nilai minimal 60, tampilkan teks Lulus.",
+      "soal": "Variabel nilai sudah berisi angka. Gunakan if: jika nilai minimal 60 (nilai >= 60), tampilkan teks Lulus dengan print(). Jika tidak, jangan tampilkan apa pun.",
       "tujuan": "Output yang diharapkan: Lulus",
       "data": [
         "nilai = 75"
@@ -133,7 +133,15 @@
           ]
         }
       ],
-      "penjelasan": "Perhatikan batas 60."
+      "penjelasan": "Perhatikan batas 60.",
+      "contoh": {
+        "data": [
+          "nilai = 90"
+        ],
+        "keluaran": [
+          "Lulus"
+        ]
+      }
     }
   ],
   "id": "0403_if"

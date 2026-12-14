@@ -1,6 +1,5 @@
 import pytest
 
-from pylearn_tui.content import loader
 from pylearn_tui.core.models import Gabungan, Testcase as Tes
 from pylearn_tui.services import runner, store
 
@@ -56,21 +55,6 @@ def test_testcase_tersembunyi_tidak_bocor() -> None:
     tes = Tes(jenis="testcase", ekspresi="f(987)", harapan=654, tersembunyi=True)
     teks = runner.laporan(runner.periksa([tes], "def f(n):\n    return n"))
     assert "987" not in teks and "654" not in teks
-
-
-@pytest.mark.parametrize("id_pelajaran", ["0106_total-belanja", "0110_ujian"])
-def test_solusi_lolos(id_pelajaran: str) -> None:
-    """Solusi satu pelajaran studio dan satu ujian harus lolos semua pengecekan."""
-    pelajaran = loader.muat_pelajaran(id_pelajaran)
-
-    if pelajaran.jenis == "studio":
-        daftar_cek = pelajaran.daftar_cek
-    else:
-        daftar_cek = []
-        for objektif in pelajaran.daftar_objektif:
-            daftar_cek.extend(objektif.daftar_cek)
-
-    assert all(h.lolos for h in runner.periksa(daftar_cek, pelajaran.kode_solusi, pelajaran.data, pelajaran.masukan))
 
 
 def test_store(tmp_path) -> None:

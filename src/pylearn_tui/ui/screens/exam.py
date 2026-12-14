@@ -4,17 +4,20 @@ from textual import on
 from textual.app import ComposeResult
 from textual.containers import Container, Grid, Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
-from textual.widgets import Button, Label, Static, TextArea
+from textual.widgets import Button, Label, Static
 
 from pylearn_tui.content.loader import muat_kurikulum
 from pylearn_tui.core.sessions import SesiUjian, selesai_setelah_ujian
-from pylearn_tui.services.runner import jalankan_detail, jalankan_interaktif, periksa
+from pylearn_tui.services.runner import periksa
 from pylearn_tui.ui.icons import IKON, ikon
-from pylearn_tui.ui.screens.lesson import (
-    MixinSalin, LayarPelajaran, tanya_keluar, kartu_kode, kartu_galat, teks_nyawa, kartu_ulasan, kotak_statistik, ke_langkah,
+from pylearn_tui.core.steps import ke_langkah
+from pylearn_tui.ui.components import (
+    LayarEditor, LayarGagalUjian, MixinSalin, kartu_editor, kartu_galat, kartu_kode, kartu_ulasan,
+    kotak_statistik, panel_terminal, teks_nyawa,
 )
-from pylearn_tui.ui.theme import GRAY, GREEN, NAVY, YELLOW
-from pylearn_tui.ui.widgets import Bilah, AreaKode, IsiTerminal, bilah_atas
+from pylearn_tui.ui.screens.lesson import LayarPelajaran
+from pylearn_tui.ui.theme import BLUE, YELLOW
+from pylearn_tui.ui.widgets import Bilah, AreaKode, bilah_atas, panel_contoh
 
 
 def format_waktu(detik):
@@ -175,11 +178,11 @@ class LayarUjian(LayarPelajaran):
             await self.tampilkan()
 
 
-class LayarStudiKasus(MixinSalin, Screen):
+class LayarStudiKasus(LayarEditor):
     """Bagian 2 ujian: studi kasus dengan beberapa objektif dan editor kode."""
 
     def __init__(self, kuis):
-        super().__init__()
+        super().__init__(kuis.spek.data, kuis.spek.masukan, kuis.spek.awal)
         self.ujian_induk = kuis
         self.sesi = kuis.sesi
         self.spek = kuis.spek
@@ -191,8 +194,12 @@ class LayarStudiKasus(MixinSalin, Screen):
             if not jawaban["ok"]:
                 self.salah += 1
 
-        self.daftar_galat = []
         self.terpenuhi = [False] * len(self.spek.daftar_objektif)  # status tiap objektif
+
+    @property
+    def kode(self):
+        """Kode terakhir yang dijalankan (dibaca layar hasil ujian)."""
+        return self.last_code
 
     def compose(self) -> ComposeResult:
         with Vertical(classes="col"):
@@ -201,29 +208,19 @@ class LayarStudiKasus(MixinSalin, Screen):
                 with Vertical(classes="mission exam"):
                     yield Label("UJIAN AKHIR BAGIAN 2 · STUDI KASUS", classes="kick-sm")
                     yield Label(self.spek.judul_kasus, classes="h1")
-                    yield Static(self.spek.skenario_kasus, classes="sub")
+                    yield Static(self.spek.skenario_kasus, classes="sub", markup=False)
+                    if self.spek.contoh:
+                        yield panel_contoh(self.spek.contoh)
                     yield Label("OBJEKTIF", classes="kick-sm")
                     for nomor, objektif in enumerate(self.spek.daftar_objektif):
-                        yield Static(f"  {IKON['cross']}  {objektif.label}", id=f"obj{nomor}", classes="obj")
+                        yield Static(Text(f"  {IKON['cross']}  {objektif.label}"), id=f"obj{nomor}", classes="obj")
 
-                with Vertical(classes="card edcard"):
-                    yield Horizontal(
-                        Static("ujian_case.py", classes="fname"),
-                        Static(classes="grow"),
-                        Button("Reset", id="c-reset", classes="mini txt"),
-                        classes="cardhead",
-                    )
-                    yield AreaKode(self.spek.awal, data=self.spek.data, id="ced", show_line_numbers=True)
-                    yield Static("Baris 1, Kol 1", id="cpos", classes="sub")
-                    yield Horizontal(
-                        Button(ikon("play", NAVY) + Text("  UJI COBA"), id="c-run", variant="primary"),
-                        Button(ikon("check", NAVY) + Text("  KIRIM UJIAN"), id="c-send", variant="primary"),
-                        classes="two",
-                    )
-
-                with Vertical(id="sterm", classes="term"):
-                    yield Static(">_ Terminal", classes="outhead")
-                    yield IsiTerminal("Tekan Uji Coba untuk melihat output programmu.", id="tout")
+                yield kartu_editor(
+                    "ujian_case.py",
+                    AreaKode(self.spek.awal, data=self.spek.data, id="area", show_line_numbers=True),
+                    "UJI COBA", "KIRIM UJIAN",
+                )
+                yield panel_terminal("Tekan Uji Coba untuk melihat output programmu.")
 
     def on_mount(self):
         self.set_interval(1, lambda: tik_ujian(self))
@@ -234,73 +231,36 @@ class LayarStudiKasus(MixinSalin, Screen):
         """Memperbarui tampilan jumlah nyawa."""
         self.query_one("#lheart", Static).update(teks_nyawa(self.sesi.nyawa))
 
-    @on(Button.Pressed, "#lx")
-    def tekan_tutup(self):
-        tanya_keluar(self)
-
-    @on(TextArea.SelectionChanged, "#ced")
-    def posisi(self, event):
-        baris, kol = event.selection.end
-        self.query_one("#cpos", Static).update(f"Baris {baris + 1}, Kol {kol + 1}")
-
-    @on(Button.Pressed, "#c-reset")
-    def atur_ulang(self):
-        self.query_one("#ced", AreaKode).muat(self.spek.data, self.spek.awal)
-
-    def jalankan_kode(self, kapan):
-        """Menjalankan kode, memperbarui status objektif, dan menampilkan hasilnya.
-
-        Mengembalikan error (dict) atau None.
-        """
-        kode = self.query_one("#ced", AreaKode).kode_pelajar
-        self.query_one("#tout", IsiTerminal).berhenti()
-        keluaran, error, _ = jalankan_detail(kode, self.spek.data, self.spek.masukan)
-        self.kode = kode
-        if error:
-            error["line"] += self.query_one("#ced", AreaKode).terkunci
+    def perbarui_objektif(self, kode):
+        """Menilai tiap objektif dan memperbarui tanda centang / silangnya."""
         # Sebuah objektif terpenuhi kalau SEMUA pengecekannya lolos
         self.terpenuhi = []
         for objektif in self.spek.daftar_objektif:
-            daftar_hasil = periksa(objektif.daftar_cek, kode, self.spek.data, self.spek.masukan)
+            daftar_hasil = periksa(objektif.daftar_cek, kode, self.data_kode, self.masukan_kode)
             self.terpenuhi.append(all(h.lolos for h in daftar_hasil))
 
-        # Perbarui tanda centang / silang tiap objektif
         for nomor, is_met in enumerate(self.terpenuhi):
             label = self.spek.daftar_objektif[nomor].label
             widget = self.query_one(f"#obj{nomor}", Static)
             widget.set_class(is_met, "met")
             sign = IKON["check"] if is_met else IKON["cross"]
-            widget.update(f"  {sign}  {label}")
+            widget.update(Text(f"  {sign}  {label}"))
 
-        self.query_one("#sterm").set_class(bool(error), "err")
-        self.query_one("#tout", IsiTerminal).tampilkan(keluaran, error)
+    def jalankan_kode(self, kapan):
+        """Menjalankan kode seperti biasa, lalu memperbarui status objektif."""
+        keluaran, error = super().jalankan_kode(kapan)
+        self.perbarui_objektif(self.last_code)
+        return keluaran, error
 
-        if error:
-            self.daftar_galat.append((kapan, error))
-        return error
-
-    @on(Button.Pressed, "#c-run")
-    def tekan_jalankan(self):
+    def uji_coba(self):
         # Penilaian objektif memakai data tes; terminalnya lalu dijalankan interaktif
         self.jalankan_kode("Saat Jalankan")
-        kode, baris_terkunci = self.kode, self.query_one("#ced", AreaKode).terkunci
-        panel = self.query_one("#tout", IsiTerminal)
+        if "input(" in self.last_code:
+            self.mulai_terminal(self.last_code, self.area_kode.terkunci, catat_galat=False)
 
-        def jalan(masukan):
-            keluaran, error, butuh = jalankan_interaktif(kode, self.spek.data, masukan)
-            if error:
-                error["line"] += baris_terkunci
-            self.query_one("#sterm").set_class(bool(error), "err")
-            panel.tampilkan(keluaran or ("Menunggu ketikan..." if butuh else ""), error)
-            return butuh
-
-        if "input(" in kode:
-            panel.mulai(jalan)
-
-    @on(Button.Pressed, "#c-send")
     def kirim(self):
         """Mengirim studi kasus: lulus kalau tidak error dan semua objektif terpenuhi."""
-        error = self.jalankan_kode("Saat Kirim")
+        _, error = self.jalankan_kode("Saat Kirim")
         ok = not error and all(self.terpenuhi)
         self.sesi.kirim_kasus(ok)
 
@@ -353,7 +313,7 @@ class LayarHasilUjian(MixinSalin, Screen):
                 with Horizontal(classes="stats"):
                     yield kotak_statistik(f"{skor}%", "Skor kuis", "g", IKON["target"])
                     yield kotak_statistik(f"{self.salah}x", "Percobaan\nsalah", "n", IKON["cross"])
-                    yield kotak_statistik("Lulus", "Studi Kasus", "b", IKON["check"])
+                    yield kotak_statistik("Lulus", "Studi Kasus", "p", IKON["check"])
 
                 yield Label("Review Jawaban Kuis", classes="card-title pad")
                 for nomor, jawaban in enumerate(self.kuis, 1):
@@ -377,7 +337,7 @@ class LayarHasilUjian(MixinSalin, Screen):
                     yield from kartu_galat(self.daftar_galat)
                 else:
                     pesan = Text(f"{IKON['check']}  Tidak ada error sebelumnya pada studi kasus.",
-                                   style=f"bold {GREEN}")
+                                   style=f"bold {BLUE}")
                     yield Static(pesan, classes="card")
 
                 yield Horizontal(
@@ -397,35 +357,3 @@ class LayarHasilUjian(MixinSalin, Screen):
     @on(Button.Pressed, "#er-next")
     def berikutnya(self):
         self.app.lanjut_berikutnya(self.spek.id)
-
-
-class LayarGagalUjian(Screen):
-    """Layar gagal (ujian atau pelajaran): nyawa habis atau waktu habis."""
-
-    def __init__(self, judul, sub, ulangi, label):
-        super().__init__()
-        self.judul = judul
-        self.subjudul = sub
-        self.ulang = ulangi   # fungsi yang dipanggil saat tombol ulang ditekan
-        self.label = label   # teks tombol ulang
-
-    def compose(self) -> ComposeResult:
-        with Vertical(classes="col"):
-            yield Horizontal(bilah_atas(), classes="topbar")
-            with Vertical(classes="center-box"):
-                yield Static(ikon("heart", GRAY), classes="bigicon")
-                yield Label(self.judul, classes="h1 c")
-                yield Label(self.subjudul, classes="sub c")
-                yield Horizontal(
-                    Button("KEMBALI", id="ef-back"),
-                    Button(self.label, id="ef-again", variant="primary"),
-                    classes="two",
-                )
-
-    @on(Button.Pressed, "#lx, #ef-back")
-    def kembali(self):
-        self.app.pop_screen()
-
-    @on(Button.Pressed, "#ef-again")
-    def ulangi(self):
-        self.ulang()

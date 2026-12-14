@@ -7,7 +7,7 @@
   "poin": [
     "Letakkan di dalam if."
   ],
-  "teks_misi": "Cari bilangan pertama, mulai dari 1, yang habis dibagi d dan juga habis dibagi e. Tampilkan bilangan itu, lalu hentikan pencarian dengan break.",
+  "teks_misi": "Variabel d dan e sudah tersedia. Gunakan for untuk mencari bilangan pertama (mulai dari 1) yang habis dibagi d DAN habis dibagi e. Tampilkan bilangan itu dengan print(), lalu hentikan loop dengan break.",
   "kode_contoh": [
     "for i in range(10, 100):",
     "    if i % 9 == 0:",
@@ -23,7 +23,7 @@
     "# Cari lalu break",
     ""
   ],
-  "teks_petunjuk": "i % d == 0 and i % e == 0",
+  "teks_petunjuk": "Syaratnya: if i % d == 0 and i % e == 0, lalu print(i) dan break.",
   "kode_solusi": [
     "for i in range(1, 1000):",
     "    if i % d == 0 and i % e == 0:",
@@ -54,6 +54,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0506_break"
+  "pesan_sukses": "Berhenti tepat waktu!",
+  "id": "0506_break",
+  "contoh": {
+    "data": [
+      "d = 6",
+      "e = 8"
+    ],
+    "keluaran": [
+      "24"
+    ]
+  }
 }

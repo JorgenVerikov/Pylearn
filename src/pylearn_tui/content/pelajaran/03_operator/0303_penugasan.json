@@ -88,7 +88,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel k bernilai 2. Tambahkan 8 ke k dengan operator +=, lalu tampilkan k.",
+      "soal": "Variabel k bernilai 2. Tambahkan 8 ke k dengan operator +=, lalu tampilkan k dengan print().",
       "tujuan": "Output yang diharapkan: 10",
       "data": [
         "k = 2"
@@ -123,7 +123,15 @@
           ]
         }
       ],
-      "penjelasan": "Pakai k += 8."
+      "penjelasan": "Pakai k += 8.",
+      "contoh": {
+        "data": [
+          "k = 5"
+        ],
+        "keluaran": [
+          "13"
+        ]
+      }
     }
   ],
   "id": "0303_penugasan"

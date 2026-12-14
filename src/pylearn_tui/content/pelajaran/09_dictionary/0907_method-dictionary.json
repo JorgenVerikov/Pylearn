@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Ringkasan",
   "paragraf_belajar": [
-    "keys() dan values() mengambil kunci atau nilai."
+    "keys() mengambil semua kunci, values() mengambil semua nilai. Bungkus dengan list() atau sum() untuk memakainya."
   ],
   "poin": [
-    "list(jual.keys()), sum(jual.values())"
+    "Kunci: list(jual.keys())",
+    "Jumlah nilai: sum(jual.values())"
   ],
-  "teks_misi": "Dictionary jual berisi jumlah penjualan tiap produk. Pada baris pertama, tampilkan daftar nama produk (kunci) dalam bentuk list. Pada baris kedua, tampilkan total seluruh penjualan.",
+  "teks_misi": "Dictionary jual berisi jumlah penjualan tiap produk. Dengan print(), tampilkan di baris pertama daftar nama produk (kunci) dalam bentuk list, lalu di baris kedua total seluruh penjualan (jumlah semua nilai).",
   "kode_contoh": [
     "print(list({\"a\": 1}.keys()))"
   ],
@@ -18,7 +19,7 @@
   "awal": [
     "# keys dan values"
   ],
-  "teks_petunjuk": "list(jual.keys()), sum(jual.values())",
+  "teks_petunjuk": "Baris 1: list(jual.keys()). Baris 2: sum(jual.values()).",
   "kode_solusi": [
     "print(list(jual.keys()))",
     "print(sum(jual.values()))"
@@ -50,6 +51,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0907_method-dictionary"
+  "pesan_sukses": "Ringkasan penjualannya tepat!",
+  "id": "0907_method-dictionary",
+  "contoh": {
+    "data": [
+      "jual = {\"roti\": 3, \"susu\": 5, \"telur\": 2}"
+    ],
+    "keluaran": [
+      "['roti', 'susu', 'telur']",
+      "10"
+    ]
+  }
 }

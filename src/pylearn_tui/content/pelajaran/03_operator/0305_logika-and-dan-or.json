@@ -9,7 +9,7 @@
     "True or False = True.",
     "Gabungkan dengan perbandingan."
   ],
-  "teks_misi": "Seseorang dapat mendaftar jika umurnya minimal 17 tahun dan memiliki KTP. Tampilkan hasil pemeriksaan apakah umur >= 17 dan punya_ktp bernilai True sekaligus.",
+  "teks_misi": "Seseorang dapat mendaftar jika umurnya minimal 17 tahun dan punya KTP. Variabel umur dan punya_ktp sudah tersedia. Dengan print(), tampilkan hasil pemeriksaan umur >= 17 digabung dengan punya_ktp memakai operator and.",
   "kode_contoh": [
     "print(True and False)",
     "print(True or False)"
@@ -23,7 +23,7 @@
     "# Cetak hasilnya",
     ""
   ],
-  "teks_petunjuk": "print(umur >= 17 and punya_ktp).",
+  "teks_petunjuk": "Gabungkan dua kondisi dengan and: print(umur >= 17 and punya_ktp)",
   "kode_solusi": [
     "print(umur >= 17 and punya_ktp)"
   ],
@@ -65,6 +65,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0305_logika-and-dan-or"
+  "pesan_sukses": "Syarat pendaftarannya terperiksa!",
+  "id": "0305_logika-and-dan-or",
+  "contoh": {
+    "data": [
+      "umur = 15",
+      "punya_ktp = True"
+    ],
+    "keluaran": [
+      "False"
+    ]
+  }
 }

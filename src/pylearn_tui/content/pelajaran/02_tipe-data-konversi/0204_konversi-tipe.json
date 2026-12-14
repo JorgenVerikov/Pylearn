@@ -77,7 +77,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel teks berisi angka dalam bentuk teks. Ubah menjadi bilangan bulat, tambahkan 10, lalu tampilkan hasilnya.",
+      "soal": "Variabel teks berisi \"25\" (berupa teks, bukan angka). Ubah menjadi bilangan bulat dengan int(), tambahkan 10, lalu tampilkan hasilnya dengan print().",
       "tujuan": "Output yang diharapkan: 35",
       "data": [
         "teks = \"25\""
@@ -112,7 +112,15 @@
           ]
         }
       ],
-      "penjelasan": "int(teks) menjadikannya angka."
+      "penjelasan": "int(teks) menjadikannya angka.",
+      "contoh": {
+        "data": [
+          "teks = \"40\""
+        ],
+        "keluaran": [
+          "50"
+        ]
+      }
     }
   ],
   "id": "0204_konversi-tipe"

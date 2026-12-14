@@ -5,19 +5,10 @@ from pathlib import Path
 
 from platformdirs import user_data_dir
 
-# Warna aksen yang bisa dipilih di Pengaturan
-AKSEN = {
-    "red": "#ff4b4b",
-    "orange": "#ff9600",
-    "amber": "#e0a000",
-    "green": "#1b8fcd",
-    "teal": "#14b8a6",
-    "blue": "#fece37",
-    "indigo": "#6366f1",
-    "purple": "#a855f7",
-    "pink": "#f472b6",
-    "rose": "#f43f5e",
-}
+# Versi 1 (tanpa field `versi`) memakai nama aksen yang tertukar: "blue" sebenarnya kuning
+# dan "green" sebenarnya biru. Nama lama diterjemahkan sekali saat file dimuat.
+VERSI = 2
+AKSEN_LAMA = {"blue": "yellow", "green": "blue"}
 
 
 @dataclass
@@ -27,7 +18,8 @@ class DataPengguna:
     name: str = ""
     onboarded: bool = False
     theme: str = "dark"
-    accent: str = "blue"
+    accent: str = "yellow"
+    versi: int = VERSI
 
 
 def lokasi_bawaan() -> Path:
@@ -41,7 +33,7 @@ def muat(path: Path | None = None) -> DataPengguna:
         path = lokasi_bawaan()
 
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = json.loads(path.read_text(encoding="utf-8-sig"))
         awal = asdict(DataPengguna())
 
         # Ambil nilai dari file hanya kalau tipenya sama dengan nilai bawaan
@@ -52,12 +44,15 @@ def muat(path: Path | None = None) -> DataPengguna:
                 nilai[kunci] = value
             else:
                 nilai[kunci] = nilai_awal
+        if "versi" not in raw:  # file lama: terjemahkan nama aksen
+            nilai["accent"] = AKSEN_LAMA.get(nilai["accent"], nilai["accent"])
+        nilai["versi"] = VERSI
         return DataPengguna(**nilai)
-    except (OSError, ValueError, AttributeError):
+    except (OSError, ValueError, AttributeError, RecursionError):
         return DataPengguna()
 
 
-def simpan(state: DataPengguna, path: Path | None = None) -> None:
+def simpan(state: DataPengguna, path: Path | None = None) -> bool:
     """Menyimpan data ke file.
 
     Ditulis dulu ke file sementara supaya file asli tidak rusak kalau
@@ -66,8 +61,17 @@ def simpan(state: DataPengguna, path: Path | None = None) -> None:
     if path is None:
         path = lokasi_bawaan()
 
-    path.parent.mkdir(parents=True, exist_ok=True)
     sementara = path.with_suffix(".tmp")
-    teks = json.dumps(asdict(state), ensure_ascii=False, indent=2)
-    sementara.write_text(teks, encoding="utf-8")
-    sementara.replace(path)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        teks = json.dumps(asdict(state), ensure_ascii=False, indent=2)
+        sementara.write_text(teks, encoding="utf-8")
+        sementara.replace(path)
+    except OSError:
+        # disk penuh / folder tidak bisa ditulis: jangan crashkan aplikasi
+        try:
+            sementara.unlink(missing_ok=True)
+        except OSError:
+            pass
+        return False
+    return True

@@ -9,7 +9,7 @@
     "(2 + 3) * 4 = 20.",
     "Pakai kurung agar maksudmu jelas."
   ],
-  "teks_misi": "Jumlahkan a dan b terlebih dahulu, lalu kalikan hasilnya dengan c. Gunakan tanda kurung agar penjumlahan dikerjakan lebih dulu, lalu tampilkan hasilnya.",
+  "teks_misi": "Variabel a, b, dan c sudah tersedia. Hitung (a ditambah b) dikali c. Tambahkan tanda kurung supaya penjumlahan dikerjakan lebih dulu, lalu tampilkan hasilnya dengan print().",
   "kode_contoh": [
     "print(2 + 3 * 4)",
     "print((2 + 3) * 4)"
@@ -24,7 +24,7 @@
     "# Cetak (a + b) * c",
     ""
   ],
-  "teks_petunjuk": "print((a + b) * c).",
+  "teks_petunjuk": "Kurung mengubah urutan: print((a + b) * c)",
   "kode_solusi": [
     "print((a + b) * c)"
   ],
@@ -53,6 +53,16 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0309_urutan-operator"
+  "pesan_sukses": "Urutan hitungnya tepat!",
+  "id": "0309_urutan-operator",
+  "contoh": {
+    "data": [
+      "a = 1",
+      "b = 2",
+      "c = 5"
+    ],
+    "keluaran": [
+      "15"
+    ]
+  }
 }

@@ -90,7 +90,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel kata berisi sebuah teks. Tampilkan huruf terakhir dari teks tersebut dengan indeks negatif.",
+      "soal": "Variabel kata sudah berisi sebuah teks. Ambil huruf terakhirnya dengan indeks negatif (-1), lalu tampilkan dengan print().",
       "tujuan": "Output yang diharapkan: n",
       "data": [
         "kata = \"Python\""
@@ -133,7 +133,15 @@
           ]
         }
       ],
-      "penjelasan": "kata[-1]."
+      "penjelasan": "kata[-1].",
+      "contoh": {
+        "data": [
+          "kata = \"Jakarta\""
+        ],
+        "keluaran": [
+          "a"
+        ]
+      }
     }
   ],
   "id": "0602_indexing"

@@ -7,7 +7,7 @@
   "poin": [
     "Baris setelahnya dilewati."
   ],
-  "teks_misi": "Tampilkan bilangan dari 1 sampai n, satu per baris, tetapi lewati bilangan yang merupakan kelipatan 3. Gunakan continue.",
+  "teks_misi": "Variabel n sudah tersedia. Gunakan for untuk menampilkan bilangan 1 sampai n dengan print(), satu per baris, tetapi lewati kelipatan 3 dengan continue.",
   "kode_contoh": [
     "for i in range(5):",
     "    if i == 2:",
@@ -22,7 +22,7 @@
     "# Lewati kelipatan 3",
     ""
   ],
-  "teks_petunjuk": "if i % 3 == 0: continue",
+  "teks_petunjuk": "Di dalam loop: if i % 3 == 0: continue, lalu print(i) di bawahnya.",
   "kode_solusi": [
     "for i in range(1, n + 1):",
     "    if i % 3 == 0:",
@@ -59,6 +59,18 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0507_continue"
+  "pesan_sukses": "Kelipatan 3 berhasil dilewati!",
+  "id": "0507_continue",
+  "contoh": {
+    "data": [
+      "n = 7"
+    ],
+    "keluaran": [
+      "1",
+      "2",
+      "4",
+      "5",
+      "7"
+    ]
+  }
 }

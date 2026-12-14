@@ -6,21 +6,30 @@ GRAY = "#33506b"
 GRAY_LIGHT = "#8fa8bf"
 WHITE = "#ffffff"
 NAVY = "#122333"
+KELUARAN = "#bcd9f2"  # warna teks keluaran program
 
-# Satu warna untuk tiap modul (warna sedang, supaya ikon putih dan teks popup tetap terbaca)
-MODUL = ["#1b8fcd", "#14a38b"]
-
-# Warna popup modul 1 dan modul 2 (disebut "green" dan "blue" pada kartu tile)
-LV_HIJAU = MODUL[0]
-LV_BIRU = MODUL[1]
-
-GREEN = "#1b8fcd"   # biru tema (namanya GREEN karena dulu hijau)
+BLUE = "#1b8fcd"
 RED = "#ff4b4b"
-BLUE = "#fece37"
 YELLOW = "#fece37"
 
 # Hijau asli untuk status benar (Akurasi, Benar, Jawaban yang benar)
 OK = "#58cc02"
+
+# Warna aksen yang bisa dipilih di Pengaturan (nama -> kode warna).
+# Nama yang disimpan di file pengguna adalah kunci di sini.
+AKSEN = {
+    "red": "#ff4b4b",
+    "orange": "#ff9600",
+    "amber": "#e0a000",
+    "blue": "#1b8fcd",
+    "teal": "#14b8a6",
+    "yellow": "#fece37",
+    "indigo": "#6366f1",
+    "purple": "#a855f7",
+    "pink": "#f472b6",
+    "rose": "#f43f5e",
+}
+AKSEN_BAWAAN = "yellow"
 
 # Lebar kolom isi untuk layar selain jalur belajar
 KOLOM = 44
@@ -35,10 +44,10 @@ def buat_tema(dark: bool, accent: str) -> Theme:
         return Theme(
             name=f"pl-d-{accent[1:]}",
             primary=accent,
-            success=GREEN,
+            success=BLUE,
             error=RED,
             warning=YELLOW,
-            background="#122333",
+            background=NAVY,
             surface="#1a3148",
             panel="#2a4560",
             dark=True,
@@ -47,7 +56,7 @@ def buat_tema(dark: bool, accent: str) -> Theme:
     return Theme(
         name=f"pl-l-{accent[1:]}",
         primary=accent,
-        success=GREEN,
+        success=BLUE,
         error=RED,
         warning=YELLOW,
         background="#ffffff",

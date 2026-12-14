@@ -6,12 +6,12 @@
 
     /* banner unit: menempel di bawah header, di luar area gulir */
     #banner-top { height: auto; width: 100%; align-horizontal: center; margin: 1 0 0 0; padding-right: 1; }
-    .banner { width: 26; height: 3; min-width: 0; padding: 0; text-align: left; content-align: left middle; }
+    .banner { width: 29; height: 3; min-width: 0; padding: 0; text-align: left; content-align: left middle; }
 
     /* jalur belajar: 5 kolom = tile, garis, tile, garis, tile */
     .path-wrap { height: auto; align-horizontal: center; }
-    .path-col { width: 26; height: auto; }
-    .path { grid-size: 5; grid-columns: 6 4 6 4 6; grid-gutter: 0; width: 26; height: auto; }
+    .path-col { width: 29; height: auto; }
+    .path { grid-size: 5; grid-columns: 7 4 7 4 7; grid-gutter: 0; width: 29; height: auto; }
     #unit-one { grid-rows: 3 2 3 2 3 2 3; }
     #unit-two { grid-rows: 3; }
 
@@ -25,8 +25,7 @@
     /* lencana dan pemisah unit */
     .badge-line { width: 100%; height: 1; }
     .badge { width: auto; height: 1; padding: 0 1; text-style: bold; background: $success 20%; color: $success; }
-    .badge-blue { background: $primary 20%; color: $primary; }
-    .divider { width: 26; height: 1; margin: 1 0; }
+    .divider { width: 29; height: 1; margin: 1 0; }
     .divider Rule { width: 1fr; margin: 0; color: $panel; }
     .divider Label { width: auto; height: 1; padding: 0 1; text-style: bold; }
 
@@ -36,8 +35,7 @@
     #card.gray { background: #33506b; }
     #card.gray #card-go { color: #33506b; }
     #card-title { width: 100%; text-style: bold; color: white; }
-    #card-sub { width: 100%; color: white; margin-bottom: 1; }
-    #card.blue #card-title, #card.blue #card-sub { color: #122333; }
+    #card.blue #card-title { color: #122333; }
     #card-go { width: 100%; height: 1; min-width: 0; padding: 0; border: none; color: $success; background: white; text-style: bold; }
     #card.blue #card-go { color: $primary; }
     #card-go:hover { background: #f1f1f1; }
@@ -53,15 +51,13 @@ Screen { align-horizontal: center; }
 Button:focus { text-style: bold; background-tint: transparent; }
 .col { width: 100%; max-width: 44; height: 1fr; padding: 0 1; }
 .topbar { height: 3; margin-top: 1; }
-.lbtn { width: 6; min-width: 0; height: 3; padding: 0; margin-right: 1; content-align: center middle; }
+.lbtn { width: 7; min-width: 0; height: 3; padding: 0; margin-right: 1; content-align: center middle; }
 #lheart { width: 7; height: 3; content-align: center middle; }
 .h1 { text-style: bold; width: 100%; margin: 1 0 0 0; }
 .c { text-align: center; }
 .sub { color: $text-muted; width: 100%; margin-bottom: 1; }
 .pad { margin-top: 1; }
 .grow { height: 1fr; }
-.foot { height: auto; border-top: heavy $panel; padding: 1 0 0 0; }
-.foot Button { width: 100%; }
 Input { width: 100%; height: 3; border: tall $panel; background: $surface; }
 Input:focus { border: tall $primary; }
 #name-save { height: 3; width: 14; min-width: 0; margin-right: 0; }
@@ -71,11 +67,11 @@ Input:focus { border: tall $primary; }
 .tier.-picked { background: $primary 15%; border-top: tall $primary; border-bottom: tall $primary; color: $primary; }
 
 /* jalur: tile 6x3 yang tampak hampir persegi, dengan garis penghubung panjang (seperti desain awal) */
-.path { grid-columns: 6 4 6 4 6; width: 26; }
-.path-col { width: 26; }
+.path { grid-columns: 7 4 7 4 7; width: 29; }
+.path-col { width: 29; }
 .hlink { text-wrap: nowrap; text-overflow: clip; overflow: hidden; }
-PyLearn.-desk .path { grid-columns: 6 8 6 8 6; width: 34; }
-PyLearn.-desk .path-col { width: 34; }
+PyLearn.-desk .path { grid-columns: 7 8 7 8 7; width: 37; }
+PyLearn.-desk .path-col { width: 37; }
 PyLearn.-desk .divider { width: 54; }
 .divider { width: 40; }
 #nav-wrap { padding: 0; }
@@ -87,7 +83,7 @@ PyLearn.-desk #banner-top SpandukLebar { width: 72; }
 /* tambahan untuk tab utama */
 ContentSwitcher { height: 1fr; }
 TampilanBelajar { height: 1fr; }
-#jump, #jump-materi { layer: pop; position: absolute; display: none; width: 6; min-width: 0; height: 3; padding: 0; content-align: center middle; background: $panel; border-top: tall $panel; border-bottom: tall $background; }
+#jump, #jump-materi { layer: pop; position: absolute; display: none; width: 7; min-width: 0; height: 3; padding: 0; content-align: center middle; background: $panel; border-top: tall $panel; border-bottom: tall $background; }
 #jump.-show, #jump-materi.-show { display: block; }
 #jump:hover, #jump-materi:hover { background: $panel 80%; }
 .center { align-horizontal: center; }
@@ -99,7 +95,7 @@ TampilanBelajar { height: 1fr; }
 .tcard.open { border: tall $success; }
 .thead { width: 100%; height: 3; }
 .tcard.open .thead { background: $surface; }
-.ttile { width: 6; height: 3; margin: 0 1; content-align: center middle; background: $success; }
+.ttile { width: 7; height: 3; margin: 0 1; content-align: center middle; background: $success; }
 .ttext { width: 1fr; height: 3; content-align: left middle; }
 .tarrow { width: 4; height: 3; content-align: center middle; }
 .tbody { width: 100%; height: auto; padding: 1 2 0 2; border-top: hkey $panel; }
@@ -121,8 +117,6 @@ TampilanBelajar { height: 1fr; }
 /* pembaca materi */
 .rd-title { height: 3; content-align: left middle; width: 1fr; }
 #rbody { height: 1fr; }
-.three { height: auto; margin-top: 1; }
-.three Button { width: 1fr; margin-right: 1; min-width: 0; }
 .center-box { height: 1fr; align: center middle; }
 .bigicon { width: 100%; text-align: center; height: 3; content-align: center middle; }
 
@@ -149,8 +143,7 @@ TampilanBelajar { height: 1fr; }
 .chip { width: auto; min-width: 0; height: 3; padding: 0 1; margin-right: 1; }
 #editor { height: 8; border: tall $panel; background: $surface; margin-bottom: 1; }
 #sandbox { height: 7; border: tall $panel; background: $surface; margin-bottom: 1; }
-DialogKeluar { align: center middle; background: $background 70%; }
-#dlg { width: 36; height: auto; border: tall $panel; background: $surface; padding: 1 2; }
+DialogKeluar, DialogKonfirmasi { align: center middle; background: #000000 65%; }
 #dlg Button { width: 100%; margin-top: 1; }
 
 
@@ -194,25 +187,22 @@ PyLearn.-mob .pane.off { display: none; }
 .cardhead.pad { margin-top: 1; height: 1; }
 .fname { color: $primary; border: tall $primary; padding: 0 1; width: auto; height: 3; content-align: left middle; }
 .mini { width: auto; min-width: 0; height: 3; padding: 0 1; margin-left: 1; }
-.nopad { padding: 0 1; }
 .term { width: 100%; height: auto; background: $surface; padding: 0; margin-bottom: 1; }
 .term.err { background: $error 8%; }
-#sed, #ced { height: 12; border: tall $panel; background: $surface; margin-bottom: 0; }
-#editor:focus, #sandbox:focus, #sed:focus, #ced:focus { border: tall $primary; }
+#area { height: 12; border: tall $panel; background: $surface; margin-bottom: 0; }
+#editor:focus, #sandbox:focus, #area:focus { border: tall $primary; }
 .obj { width: 100%; height: 3; border: tall $panel; padding: 0 1; margin-bottom: 0; }
 .obj.met { border: tall $success; color: $success; background: $success 12%; }
 #timer { width: 11; height: 3; border: tall $panel; content-align: center middle; margin-right: 1; }
-#etag { color: #58cc02; text-style: bold; margin-top: 1; }
 /* gelembung "lompat" di tengah atas tile-nya */
 .badge { padding: 0 1; offset: 0 0; }
-.badge-blue { offset: 0 0; }
 /* lencana melayang di lapisan sendiri, tepat di atas tile-nya */
 .path-col { layers: jalur lencana; }
 .path-col > .badge { layer: lencana; position: absolute; }
 /* kolom jalur = jalur + 7 sel ruang kosong di tiap sisi, supaya lencana lebar bisa ditaruh di tengah tile kolom kiri */
 .path-col, PyLearn.-desk .path-col { align-horizontal: left; }
-.path-col { width: 40; }
-PyLearn.-desk .path-col { width: 48; }
+.path-col { width: 43; }
+PyLearn.-desk .path-col { width: 51; }
 .path-col .path { margin: 0 0 0 7; }
 .path-col .badge-line { width: 100%; height: 1; }
 /* popup level */
@@ -228,12 +218,11 @@ LayarUtama { layers: base pop; }
 #card #card-go:hover { background: #f1f1f1; border-top: tall #f1f1f1; }
 #card #card-go.-active { background: #dcdcdc; border-top: tall #b4b4b4; border-bottom: tall #dcdcdc; }
 /* dialog keluar: kartu di tengah pada layar lebar, panel dari bawah pada layar sempit */
-DialogKeluar { background: #000000 65%; }
-#dlg { width: 52; padding: 1 3; border: tall $panel; background: $background; }
+#dlg { width: 52; height: auto; padding: 1 3; border: tall $panel; background: $background; }
 #dlg .h1 { margin-bottom: 1; }
-#dlg #stay, #dlg #quit { height: 3; }
-#dlg #quit { color: $error; text-style: bold; }
-PyLearn.-mob DialogKeluar { align: center bottom; }
+#dlg #stay, #dlg #quit, #dlg #kf-no, #dlg #kf-yes { height: 3; }
+#dlg #quit, #dlg #kf-yes { color: $error; text-style: bold; }
+PyLearn.-mob DialogKeluar, PyLearn.-mob DialogKonfirmasi { align: center bottom; }
 PyLearn.-mob #dlg { width: 100%; border: none; border-top: tall $panel; }
 #einfo { grid-size: 2; grid-gutter: 1; height: auto; width: 100%; margin-bottom: 1; }
 .ecard { height: 4; border: tall $panel; content-align: center middle; text-align: center; }
@@ -244,11 +233,11 @@ PyLearn.-mob #dlg { width: 100%; border: none; border-top: tall $panel; }
 /* hasil */
 .stats { height: auto; margin-bottom: 1; }
 .stat { width: 1fr; height: 6; text-align: center; border: tall $panel; margin-right: 1; content-align: center middle; }
-.stat.g { border: tall #58cc02; } .stat.u { border: tall #1b8fcd; } .stat.b { border: tall $primary; } .stat.r { border: tall $error; }
+.stat.g { border: tall #58cc02; } .stat.b { border: tall #1b8fcd; } .stat.p { border: tall $primary; } .stat.r { border: tall $error; }
 
 /* tombol netral kecil: tutup, salin, reset */
 .mini { height: 1; min-width: 0; width: 6; padding: 0; border: none; background: $panel; content-align: center middle; }
-.lbtn { height: 3; min-width: 0; width: 6; padding: 0; margin: 0 1 0 0; content-align: center middle; }
+.lbtn { height: 3; min-width: 0; width: 7; padding: 0; margin: 0 1 0 0; content-align: center middle; }
 #content { padding-bottom: 2; }
 .cardhead { height: auto; }
 .cardhead .mini { margin: 1 0 0 1; }
@@ -256,10 +245,8 @@ PyLearn.-mob #dlg { width: 100%; border: none; border-top: tall $panel; }
 .cardhead .fname { margin: 0; }
 .end { margin: 1 0; }
 .end Button, #lgo, .two Button { height: 3; min-width: 0; }
-#etag { width: auto; border: tall #58cc02; padding: 0 1; }
 #timer { border: tall $warning; color: $warning; }
 .qhead { height: 3; margin-bottom: 1; }
-.tgt { width: auto; text-align: right; color: $text-muted; }
 .q { width: 1fr; height: 3; content-align: left middle; }
 .ans { border: tall $panel; padding: 0 1; margin-bottom: 1; }
 .why { color: $text-muted; }
@@ -293,7 +280,6 @@ PyLearn.-mob #dlg { width: 100%; border: none; border-top: tall $panel; }
 TextArea { border: tall $panel; background: $surface; padding: 0; }
 TextArea:focus { border: tall $primary; background: $surface; }
 TextArea > .text-area--cursor-line { background: $panel 40%; }
-.card.nopad { border: tall $panel; background: $surface; }
 .codebox, .codebox:focus { border: tall $panel; background: $surface; }
 .panel { border: tall $panel; }
 .panel .codebox, .panel .codebox:focus { border: none; }
@@ -303,7 +289,7 @@ TextArea > .text-area--cursor-line { background: $panel 40%; }
 .edcard { border: none; padding: 0; background: transparent; }
 .mission.exam { border: tall $primary; }
 #hint-card, #sol-card { border: tall $panel; }
-#spos, #cpos { margin: 1 0 1 0; height: 1; }
+#posisi { margin: 1 0 1 0; height: 1; }
 .panel .codebox { padding: 0; }
 #ed-run, #sb-run { margin-bottom: 1; }
 #lbody .h1 { margin-bottom: 1; }
@@ -317,8 +303,6 @@ TextArea > .text-area--cursor-line { background: $panel 40%; }
 .lesson { border: tall $panel; }
 .mission { border: tall $primary; }
 .edcard { border: tall $panel; background: $surface; padding: 0 1; }
-#lt-row { width: 100%; height: auto; align-horizontal: center; margin-top: 1; }
-#lt-ok { width: 30; }
 .rd-intro { border: tall $success; }
 #rbody .lesson { margin-bottom: 1; }
 #rbody .lesson .panel { margin-bottom: 1; }
@@ -327,7 +311,6 @@ TextArea > .text-area--cursor-line { background: $panel 40%; }
 /* kolom nomor baris + panel kode */
 TextArea > .text-area--gutter { background: $background; color: $text-muted; }
 TextArea > .text-area--cursor-gutter { background: $background; color: $text; }
-.end Button:first-child { background: transparent; border: tall $panel; }
 /* Benar / Salah / jumlah error = strip label (tampilan sama dengan tag topik) */
 .pill { width: auto; height: 1; padding: 0 1; border: none; content-align: left middle; text-style: bold; color: #58cc02; background: #58cc02 18%; }
 .pill.bad { color: $error; background: $error 18%; }
@@ -341,7 +324,6 @@ TextArea > .text-area--cursor-gutter { background: $background; color: $text; }
 .tcard.open { border-top: none; }
 .tcard.open .thead { height: 5; background: $surface; border-top: hkey $success; border-bottom: hkey $panel; }
 .tcard.open .tbody { border-top: none; }
-#dlg { border: tall $panel; }
 /* panel kode di bawah header: kotak kode memegang tepi bawah, sehingga kolom nomor sampai ke border bawah */
 .panel { border-bottom: none; }
 .panel .codebox, .panel .codebox:focus { border: none; border-bottom: tall $panel; }
@@ -349,7 +331,6 @@ TextArea > .text-area--cursor-gutter { background: $background; color: $text; }
 .topbar { margin: 1 0 1 0; }
 
 .obj, .obj.met { height: auto; }
-#obj1 { margin-bottom: 0; }
 #rbody .run-ex { margin-bottom: 0; }
 #rbody .outbox { margin-top: 1; }
 .qhead { height: auto; padding: 0; margin-bottom: 1; }
@@ -432,9 +413,7 @@ TextArea > .text-area--cursor-gutter { background: $background; color: $text; }
 #unit-10 { grid-rows: 3 2 3 2 3 2 3; }
 #unit-10 .hlink.done, #unit-10 .vlink.done { color: #3d7580; }
 .badge { background: #1b8fcd 20%; color: #1b8fcd; }
-.badge-blue { background: #14a38b 20%; color: #14a38b; }
 .ttile.lock { background: $surface; }
-#unit-2 { grid-rows: 3 2 3 2 3 2 3; }
 #unit-3 { grid-rows: 3 2 3 2 3 2 3; }
 #unit-4 { grid-rows: 3 2 3 2 3 2 3; }
 #unit-5 { grid-rows: 3 2 3 2 3 2 3; }
@@ -454,3 +433,9 @@ TextArea > .text-area--cursor-gutter { background: $background; color: $text; }
 
 /* baris ketikan untuk input() di panel output */
 .masukan { width: 100%; }
+
+/* panel contoh masukan/output (nilai berbeda dari soal) */
+.panel.contoh { margin: 1 0 1 0; }
+/* jarak 1 baris di bawah objektif terakhir pada kartu studi kasus ujian */
+.mission.exam { padding-bottom: 1; }
+.contoh-isi { width: 100%; height: auto; padding: 1 2; }

@@ -9,9 +9,8 @@ from textual.widgets import Button, Label, Static, TextArea
 from pylearn_tui.content.loader import muat_kurikulum, muat_materi
 from pylearn_tui.core.progress import hitung_status
 from pylearn_tui.ui.icons import IKON, ikon
-from pylearn_tui.ui.screens.learn import SpandukLebar, label_spanduk
 from pylearn_tui.ui.theme import GRAY, GRAY_LIGHT, MODUL_WARNA, WHITE
-from pylearn_tui.ui.widgets import AreaKode, TERKUNCI, KotakKeluaran, kotak_kode, bilah_bawah, bilah_atas, warnai_blok, warnai_tag, warnai_kode, jalankan_di_panel, paksa_label
+from pylearn_tui.ui.widgets import AreaKode, SpandukLebar, label_spanduk, TERKUNCI, KotakKeluaran, kotak_kode, bilah_bawah, bilah_atas, warnai_blok, warnai_tag, warnai_kode, jalankan_di_panel, paksa_label
 
 
 class SpandukMateri(SpandukLebar):
@@ -44,17 +43,11 @@ class JudulTopik(Horizontal):
             warnai_blok(ubin, warna)
 
         # Judul dan subjudul
-        if state == "lock":
-            gaya_judul = f"bold {GRAY_LIGHT}"
-        else:
-            gaya_judul = "bold"
+        gaya_judul = f"bold {GRAY_LIGHT}" if state == "lock" else "bold"
         teks = Static(Text.assemble((f"{num} {judul}\n", gaya_judul), (sub, "dim")), classes="ttext")
 
         # Panah buka/tutup
-        if terbuka:
-            ikon_panah = IKON["up"]
-        else:
-            ikon_panah = IKON["down"]
+        ikon_panah = IKON["up"] if terbuka else IKON["down"]
         panah = Static(Text(ikon_panah, style=GRAY_LIGHT), classes="tarrow")
 
         super().__init__(ubin, teks, panah, classes="thead")
@@ -131,10 +124,7 @@ class TampilanMateri(VerticalScroll):
                     if state == "lock":
                         sub = "Terkunci · selesaikan level sebelumnya"
                     else:
-                        if state == "done":
-                            label = "Selesai"
-                        else:
-                            label = "Level saat ini"
+                        label = "Selesai" if state == "done" else "Level saat ini"
                         sub = f"{label} · {len(data.daftar_bagian)} bagian"
 
                     terbuka = self.indeks_terbuka == id_pelajaran and state != "lock"
@@ -175,19 +165,16 @@ class PembacaMateri(Screen):
         super().__init__()
         self.indeks = indeks
 
-    def baris_tag(self, tag):
+    def baris_tag(self, daftar_tag):
         """Membagi tag ke beberapa baris yang muat di kartu (Textual tidak punya flex-wrap)."""
         width = self.app.size.width
-        if width >= 100:
-            lebar_kartu = 72
-        else:
-            lebar_kartu = min(width, 44)
+        lebar_kartu = 72 if width >= 100 else min(width, 44)
         tersedia_lebar = lebar_kartu - 2 - 2 - 2 - 3
 
         daftar_baris = []
         baris_sekarang = []
         terpakai = 0
-        for tag in tag:
+        for tag in daftar_tag:
             tag = tag.strip()
             if not tag:
                 continue
@@ -282,7 +269,7 @@ class PembacaMateri(Screen):
             Button("BERIKUTNYA", id="rd-next", disabled=self.indeks == order[-1]),
         )
 
-    @on(Button.Pressed, "#rd-back, #rd-back2")
+    @on(Button.Pressed, "#rd-back")
     def kembali(self):
         self.app.pop_screen()
 

@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Apa itu fungsi?",
-      "isi": "Blok kode bernama yang bisa dipakai ulang.",
+      "isi": "Fungsi adalah blok kode bernama yang bisa dipakai ulang, dibuat dengan kata kunci def.",
       "kode": [
         "def sapa():",
         "    print(\"Hai\")",
@@ -15,7 +15,7 @@
     {
       "jenis": "study",
       "judul": "Tanpa mengulang",
-      "isi": "Cukup panggil lagi.",
+      "isi": "Setelah dibuat, fungsi cukup dipanggil lagi (nama diikuti kurung) tanpa menulis ulang kodenya.",
       "kode": [
         "def garis():",
         "    print(\"---\")",
@@ -54,7 +54,7 @@
     {
       "jenis": "study",
       "judul": "Belum jalan",
-      "isi": "Definisi saja tidak menjalankan isi.",
+      "isi": "Menulis definisi (def) saja belum menjalankan isinya; fungsi baru berjalan saat dipanggil.",
       "kode": [
         "def f():",
         "    print(1)",
@@ -84,7 +84,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Lengkapi fungsi salam(nama) agar mengembalikan teks Halo diikuti nama (dipisah satu spasi).",
+      "soal": "Lengkapi fungsi salam(nama) agar mengembalikan teks \"Halo\" diikuti spasi dan nama (dengan return, bukan print).",
       "tujuan": "Contoh: salam(\"Ani\") menghasilkan 'Halo Ani'.",
       "awal": [
         "def salam(nama):",
@@ -106,7 +106,16 @@
           "harapan": "Halo Edo"
         }
       ],
-      "penjelasan": "Gunakan return."
+      "penjelasan": "return mengirim hasil ke pemanggil fungsi: return \"Halo \" + nama.",
+      "contoh": {
+        "data": [
+          "print(salam(\"Budi\"))"
+        ],
+        "keluaran": [
+          "Halo Budi"
+        ],
+        "panggil": true
+      }
     }
   ],
   "id": "1001_pengantar-fungsi"

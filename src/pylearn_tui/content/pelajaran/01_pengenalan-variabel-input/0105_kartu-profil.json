@@ -8,12 +8,12 @@
     "Satu input untuk satu data.",
     "Koma di print memberi spasi."
   ],
-  "teks_misi": "Sebuah program membuat kartu profil. Baca nama, lalu baca kota. Tampilkan dua baris: pertama \"Nama:\" diikuti nama, kedua \"Kota:\" diikuti kota.",
+  "teks_misi": "Buat program kartu profil. Pertama, minta pengguna mengetik namanya dengan input() dan simpan di variabel nama. Kedua, minta pengguna mengetik kotanya dengan input() dan simpan di variabel kota. Lalu tampilkan dengan print() dua baris: \"Nama: <nama>\" dan \"Kota: <kota>\".",
   "kode_contoh": [
     "hobi = input()",
     "print(\"Hobi:\", hobi)"
   ],
-  "catatan_misi": "Contoh: jika nama Ani dan kota Bogor, output yang diharapkan adalah Nama: Ani pada baris pertama dan Kota: Bogor pada baris kedua.",
+  "catatan_misi": "Contoh: jika pengguna mengetik Ani lalu Bogor, baris pertama output adalah Nama: Ani dan baris kedua adalah Kota: Bogor.",
   "masukan": [
     "Ani",
     "Bogor"
@@ -22,7 +22,7 @@
     "# Kartu profil",
     ""
   ],
-  "teks_petunjuk": "Panggil input() dua kali.",
+  "teks_petunjuk": "Panggil input() dua kali (nama dulu, lalu kota), kemudian print(\"Nama:\", nama) dan print(\"Kota:\", kota).",
   "kode_solusi": [
     "nama = input()",
     "kota = input()",
@@ -59,6 +59,16 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0105_kartu-profil"
+  "pesan_sukses": "Kartu profilmu jadi!",
+  "id": "0105_kartu-profil",
+  "contoh": {
+    "masukan": [
+      "Citra",
+      "Medan"
+    ],
+    "keluaran": [
+      "Nama: Citra",
+      "Kota: Medan"
+    ]
+  }
 }

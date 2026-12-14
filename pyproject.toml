@@ -5,6 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "pylearn-tui"
 version = "0.1.0"
+description = "Aplikasi belajar Python di terminal (TUI) bergaya Duolingo, berbahasa Indonesia."
+readme = "README.md"
+authors = [
+    { name = "Kelompok 9" },
+]
 requires-python = ">=3.11"
 dependencies = ["textual[syntax]==8.2.8", "pydantic>=2", "platformdirs>=4"]
 

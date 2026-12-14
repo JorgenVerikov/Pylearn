@@ -24,7 +24,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(2 ** 4)"
       ],
@@ -86,7 +86,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Tampilkan nilai basis dipangkatkan pangkat dengan operator **.",
+      "soal": "Variabel basis dan pangkat sudah tersedia. Hitung basis pangkat pangkat dengan operator **, lalu tampilkan hasilnya dengan print().",
       "tujuan": "Output yang diharapkan: 16",
       "data": [
         "basis = 2",
@@ -122,7 +122,16 @@
           ]
         }
       ],
-      "penjelasan": "Operator pangkat adalah **."
+      "penjelasan": "Operator pangkat adalah **.",
+      "contoh": {
+        "data": [
+          "basis = 3",
+          "pangkat = 3"
+        ],
+        "keluaran": [
+          "27"
+        ]
+      }
     }
   ],
   "id": "0302_aritmetika"

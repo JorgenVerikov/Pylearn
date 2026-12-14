@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Isi Stok",
   "paragraf_belajar": [
-    "+= bekerja pada nilai dictionary."
+    "Nilai dictionary bisa diubah lewat kuncinya, termasuk dengan += : stok[\"teh\"] += 3."
   ],
   "poin": [
-    "stok[\"teh\"] += masuk"
+    "Bentuk: stok[\"teh\"] += masuk",
+    "Kunci yang diubah harus sudah ada."
   ],
-  "teks_misi": "Sebuah toko menerima kiriman barang. Tambahkan jumlah masuk ke stok teh pada dictionary stok, lalu tampilkan stok teh.",
+  "teks_misi": "Variabel stok adalah dictionary stok barang, dan masuk berisi jumlah kiriman baru. Tambahkan masuk ke stok teh (stok[\"teh\"]), lalu tampilkan stok teh dengan print().",
   "kode_contoh": [
     "d = {\"a\": 1}",
     "d[\"a\"] += 2",
@@ -21,7 +22,7 @@
   "awal": [
     "# Perbarui lalu cetak"
   ],
-  "teks_petunjuk": "stok[\"teh\"] += masuk",
+  "teks_petunjuk": "stok[\"teh\"] += masuk, lalu print(stok[\"teh\"]).",
   "kode_solusi": [
     "stok[\"teh\"] += masuk",
     "print(stok[\"teh\"])"
@@ -43,6 +44,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0905_mengubah-nilai"
+  "pesan_sukses": "Stok tehnya bertambah!",
+  "id": "0905_mengubah-nilai",
+  "contoh": {
+    "data": [
+      "stok = {\"teh\": 10}",
+      "masuk = 4"
+    ],
+    "keluaran": [
+      "14"
+    ]
+  }
 }

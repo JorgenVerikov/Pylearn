@@ -8,13 +8,13 @@
     "* untuk kali.",
     "+ untuk tambah."
   ],
-  "teks_misi": "Seorang pembeli membeli beberapa barang dengan harga yang sama dan membayar ongkos kirim. Hitung total, yaitu harga dikali jumlah ditambah ongkir, simpan di total, lalu tampilkan total.",
+  "teks_misi": "Variabel harga, jumlah, dan ongkir sudah tersedia. Hitung total belanja = harga dikali jumlah, ditambah ongkir. Simpan hasilnya di variabel total, lalu tampilkan total dengan print().",
   "kode_contoh": [
     "a = 3",
     "b = a * 10",
     "print(b)"
   ],
-  "catatan_misi": "Output yang diharapkan: 35000",
+  "catatan_misi": "Output yang diharapkan: 35000 (15000 x 2 + 5000)",
   "data": [
     "harga = 15000",
     "jumlah = 2",
@@ -25,7 +25,7 @@
     "total = 0",
     "print(total)"
   ],
-  "teks_petunjuk": "total = harga * jumlah + ongkir",
+  "teks_petunjuk": "Gunakan * untuk kali dan + untuk tambah: total = harga * jumlah + ongkir",
   "kode_solusi": [
     "total = harga * jumlah + ongkir",
     "print(total)"
@@ -54,6 +54,16 @@
       "harapan": 35000
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0106_total-belanja"
+  "pesan_sukses": "Total belanjanya tepat!",
+  "id": "0106_total-belanja",
+  "contoh": {
+    "data": [
+      "harga = 20000",
+      "jumlah = 3",
+      "ongkir = 8000"
+    ],
+    "keluaran": [
+      "68000"
+    ]
+  }
 }

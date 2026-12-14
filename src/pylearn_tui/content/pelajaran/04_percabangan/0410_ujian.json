@@ -55,7 +55,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "x = 4",
         "if x > 5:",
@@ -75,7 +75,7 @@
     }
   ],
   "judul_kasus": "Status Kelulusan",
-  "skenario_kasus": "Seorang siswa dinyatakan lulus jika nilainya minimal 60 dan kehadirannya minimal 75. Jika salah satu syarat tidak terpenuhi, siswa dinyatakan tidak lulus. Tampilkan Lulus atau Tidak lulus sesuai kondisi tersebut.",
+  "skenario_kasus": "Seorang siswa lulus jika nilainya minimal 60 DAN kehadirannya minimal 75. Variabel nilai dan hadir sudah tersedia. Gunakan if dan else dengan operator and: tampilkan Lulus jika kedua syarat terpenuhi, selain itu tampilkan Tidak lulus (dengan print()).",
   "data": [
     "nilai = 78",
     "hadir = 90"
@@ -92,7 +92,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Hasil benar",
+      "label": "Output sesuai (Lulus / Tidak lulus)",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -142,7 +142,7 @@
       ]
     },
     {
-      "label": "Memakai and",
+      "label": "Syarat digabung dengan and",
       "daftar_cek": [
         {
           "jenis": "sintaks",
@@ -153,5 +153,14 @@
       ]
     }
   ],
-  "id": "0410_ujian"
+  "id": "0410_ujian",
+  "contoh": {
+    "data": [
+      "nilai = 55",
+      "hadir = 90"
+    ],
+    "keluaran": [
+      "Tidak lulus"
+    ]
+  }
 }

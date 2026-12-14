@@ -20,25 +20,17 @@ from textual.widget import Widget
 from textual.widgets import Button, Static, TextArea, Input
 from textual.widgets.text_area import TextAreaTheme
 
-from pylearn_tui.services.runner import gabung_teks, jalankan_interaktif
+from pylearn_tui.services.runner import gabung_teks, jalankan_interaktif, teks_galat
 from pylearn_tui.ui.icons import IKON, IKON_LEBAR, ikon
-from pylearn_tui.ui.theme import GRAY, GRAY_LIGHT, RED, WHITE
+from pylearn_tui.ui.theme import GRAY, GRAY_LIGHT, KELUARAN, MODUL_WARNA, RED, WHITE
 
 # ---- Ukuran jalur belajar ----
 # Lebar tile. Dibuat genap supaya ikon 2 sel tepat di dua kolom tengah.
-if IKON_LEBAR:
-    TW = 6
-    LW = 4  # lebar garis penghubung horizontal
-else:
-    TW = 7
-    LW = 5
+TW = 6 if IKON_LEBAR else 7
+LW = 4  # lebar garis penghubung horizontal
 
 PW = 3 * TW + 2 * LW  # lebar seluruh jalur (3 tile + 2 garis)
 
-# Sel terminal kira-kira dua kali lebih tinggi daripada lebarnya, jadi tile yang
-# tampak persegi tingginya TW / 2 baris. Dibuat ganjil supaya ikon dan garis
-# horizontal tepat di baris tengah tile.
-TH = 3
 VH = 2  # tinggi garis penghubung vertikal (jumlah baris)
 
 TERKUNCI = "Terkunci! Selesaikan level sebelumnya."
@@ -73,6 +65,24 @@ class Ubin(Button):
             self.screen.action_close_card()
 
 
+def label_spanduk(judul, width, divider_color):
+    """Membuat label banner: judul di kiri, garis pemisah dan ikon terminal di kanan."""
+    label = Text()
+    label.append(f" {judul}".ljust(width), style=f"bold {WHITE}")
+    label.append("│ ", style=divider_color)
+    label.append(f"{IKON['term']} ", style=f"bold {WHITE}")
+    return label
+
+
+def salin_ke_papan(app, teks):
+    """Menyalin teks ke clipboard (diam-diam gagal di terminal yang tidak mendukung) lalu memberi tahu."""
+    try:
+        app.copy_to_clipboard(teks)
+    except Exception:
+        pass  # tidak semua terminal mendukung clipboard
+    app.notify("Kode disalin")
+
+
 class Spanduk(Button):
     """Kartu unit satu baris: judul, garis pemisah, lalu ikon terminal."""
 
@@ -80,20 +90,42 @@ class Spanduk(Button):
     PEMISAH = "#1071ab"
 
     def __init__(self, judul: str):
-        label = Text()
-        label.append(f" {judul}".ljust(self.LEBAR_TEKS), style=f"bold {WHITE}")
-        label.append("│ ", style=self.PEMISAH)
-        label.append(f"{IKON['term']} ", style=f"bold {WHITE}")
+        label = label_spanduk(judul, self.LEBAR_TEKS, self.PEMISAH)
         super().__init__(label, variant="success", classes="banner")
+
+
+class SpandukLebar(Spanduk):
+    """Banner unit yang melebar mengikuti wadahnya; warnanya mengikuti modul unit."""
+
+    def __init__(self, judul, nomor=None):
+        super().__init__(judul)
+        self.judul = judul
+        self.nomor = None
+        self.pemisah = self.PEMISAH
+        self.add_class("wide-banner")
+        if nomor is not None:
+            self.warnai(judul, nomor, self.LEBAR_TEKS)
+
+    def warnai(self, judul, nomor, width=None):
+        """Mengganti judul dan warna banner sesuai modul unit ke-`nomor` (mulai 0)."""
+        warna = MODUL_WARNA[nomor]
+        self.judul = judul
+        self.nomor = nomor
+        self.pemisah = warna["bawah"]
+        self.styles.background = warna["base"]
+        self.styles.border_top = ("tall", warna["atas"])
+        self.styles.border_bottom = ("tall", warna["bawah"])
+        self.label = label_spanduk(judul, width or max(self.size.width - 7, 10), self.pemisah)
+
+    def on_resize(self, event):
+        width = max(event.size.width - 7, 10)
+        self.label = label_spanduk(self.judul, width, self.pemisah)
 
 
 def garis_vertikal(selesai=False):
     """Garis penghubung vertikal antar baris tile."""
-    if IKON_LEBAR:
-        # Dua blok 1/8 berdampingan membentuk garis tipis tepat di tengah tile selebar 8
-        baris = "▕▏"
-    else:
-        baris = "┃"
+    # Dua blok 1/8 berdampingan membentuk garis tipis tepat di tengah tile selebar 8
+    baris = "▕▏" if IKON_LEBAR else "┃"
 
     teks = "\n".join([baris] * VH)
     if selesai:
@@ -146,7 +178,7 @@ def bernomor(teks, start=1):
 
     nomor = start
     for baris in daftar_baris:
-        tabel.add_row(Text(f"{nomor}", style="#8fa8bf"), Text(" "), Text(" ") + baris)
+        tabel.add_row(Text(f"{nomor}", style=GRAY_LIGHT), Text(" "), Text(" ") + baris)
         nomor += 1
 
     tabel.lebar_nomor = lebar_nomor_kolom + 2  # lebar kolom nomor, dipakai CodeBox
@@ -219,10 +251,7 @@ class KotakKode(Static):
         if not self.lebar_nomor:
             return daftar_baris
 
-        if self.styles.border_left[0] not in ("", "none"):
-            x0 = 1
-        else:
-            x0 = 0
+        x0 = 1 if self.styles.border_left[0] not in ("", "none") else 0
         warna_gutter = Color.parse(self.app.current_theme.background).rich_color
         return perpanjang_gutter(self, daftar_baris, crop, self.lebar_nomor, warna_gutter, x0)
 
@@ -306,6 +335,8 @@ class AreaKode(TextArea):
         # Baris `data` diletakkan di atas editor: abu-abu dan tidak bisa diubah
         self.terkunci = len(data.split("\n")) if data else 0
         bahasa = "python" if _tree_sitter_python_siap() else None
+        # Tab menyisipkan indentasi (4 spasi), bukan memindah fokus. Esc melepas fokus editor.
+        kwargs.setdefault("tab_behavior", "indent")
         super().__init__(f"{data}\n{text}" if data else text, language=bahasa, **kwargs)
         self.move_cursor((self.terkunci, 0))
 
@@ -405,6 +436,10 @@ class Bilah(Widget):
     value = reactive(0.0)  # 0.0 (kosong) sampai 1.0 (penuh)
     DEFAULT_CSS = "Bilah { width: 1fr; height: 3; padding: 0 1; }"
 
+    def __init__(self, value=0.0, **kwargs):
+        super().__init__(**kwargs)
+        self.value = value
+
     def render(self):
         width = max(self.size.width - 2, 1)
         filled = round(width * self.value)
@@ -473,21 +508,15 @@ class KotakKeluaran(TerimaMasukan):
         yield Static(self.judul, classes="outhead")
         yield Static(classes="outbody")
 
-    def update(self, content):
-        """Mengganti isi output. Teks merah kalau mengandung 'Error:'."""
-        if isinstance(content, Text):
-            plain = content.plain
-        else:
-            plain = str(content)
+    def update(self, content, is_error=False):
+        """Mengganti isi output. Teks merah hanya kalau `is_error` (bukan karena isi teksnya)."""
+        plain = content.plain if isinstance(content, Text) else str(content)
 
         plain = plain.rstrip("\n")
         if plain == "":
             plain = "(tidak ada output)"
 
-        if "Error:" in plain:
-            style = f"bold {RED}"
-        else:
-            style = "bold #bcd9f2"
+        style = f"bold {RED}" if is_error else f"bold {KELUARAN}"
         self.query_one(".outbody", Static).update(Text(plain, style=style))
 
 
@@ -518,11 +547,11 @@ class IsiTerminal(TerimaMasukan):
         teks_utama = Text()
 
         if keluaran.strip():
-            teks_utama.append(keluaran.rstrip("\n"), style="bold #bcd9f2")
+            teks_utama.append(keluaran.rstrip("\n"), style=f"bold {KELUARAN}")
 
         if galat:
             pemisah = "\n" if teks_utama.plain else ""
-            pesan = f"Baris {galat['line']}: {galat['kind']}: {galat['msg']}"
+            pesan = teks_galat(galat)
             teks_utama.append(pemisah + pesan, style=f"bold {RED}")
 
         if catatan:
@@ -551,6 +580,37 @@ class IsiTerminal(TerimaMasukan):
 def panel_kode(judul, kode):
     """Panel berisi judul dan kotak kode."""
     return Vertical(Static(judul, classes="outhead"), kotak_kode(kode), classes="panel")
+
+
+def teks_contoh(contoh):
+    """Isi panel contoh: nilai masukan (data / ketikan / pemanggilan) lalu output yang muncul."""
+    teks = Text()
+
+    def bagian(judul, isi, gaya=None):
+        if teks.plain:
+            teks.append("\n\n")
+        teks.append(judul, style="bold")
+        teks.append("\n")
+        teks.append_text(isi) if isinstance(isi, Text) else teks.append(isi, style=gaya or "")
+
+    if contoh.data.strip():
+        judul = "Misalnya kamu memanggil:" if contoh.panggil else "Misalnya datanya:"
+        bagian(judul, warnai_kode(contoh.data))
+    if contoh.masukan:
+        bagian("Misalnya pengguna mengetik:", "\n".join(contoh.masukan), f"bold {KELUARAN}")
+    bagian("Maka output di terminal:", contoh.keluaran, f"bold {KELUARAN}")
+    teks.append("\n\nIni cuma contoh dengan nilai lain. Programmu harus tetap benar untuk nilai apa pun.",
+                style="dim italic")
+    return teks
+
+
+def panel_contoh(contoh):
+    """Panel 'Contoh' berisi masukan dan output dengan nilai berbeda dari soal."""
+    return Vertical(
+        Static("Contoh · nilai berbeda dari soal", classes="outhead"),
+        Static(teks_contoh(contoh), classes="contoh-isi"),
+        classes="panel contoh",
+    )
 
 
 def paksa_label(tombol, label):
@@ -587,14 +647,14 @@ def bilah_bawah(*daftar_tombol):
     return Container(Horizontal(*daftar_tombol, classes="fin"), classes="footbar")
 
 
-def jalankan_di_panel(panel, kode: str, data: str = ""):
+def jalankan_di_panel(panel, kode: str, data: str = "", offset_baris: int = 0):
     """Menjalankan kode di KotakKeluaran, meminta ketikan kalau perlu."""
     def jalan(masukan):
-        keluaran, error, butuh = jalankan_interaktif(kode, data, masukan)
+        keluaran, error, butuh = jalankan_interaktif(kode, data, masukan, offset_baris)
         teks = gabung_teks(keluaran, error)
         if butuh and not teks:
             teks = "Menunggu ketikan..."
-        panel.update(Text(teks))
+        panel.update(Text(teks), is_error=bool(error))
         return butuh
 
     panel.remove_class("hidden")

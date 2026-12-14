@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Panggil",
-      "isi": "Nama diikuti kurung.",
+      "isi": "Panggil fungsi dengan menulis namanya diikuti kurung: halo().",
       "kode": [
         "def f():",
         "    print(\"ya\")",
@@ -15,7 +15,7 @@
     {
       "jenis": "study",
       "judul": "Berkali-kali",
-      "isi": "Bisa dalam loop.",
+      "isi": "Satu fungsi bisa dipanggil berkali-kali, termasuk di dalam loop.",
       "kode": [
         "def f():",
         "    print(\"x\")",
@@ -55,7 +55,7 @@
     {
       "jenis": "study",
       "judul": "Urutan",
-      "isi": "Definisikan sebelum dipanggil.",
+      "isi": "Fungsi harus didefinisikan (def) sebelum dipanggil.",
       "kode": [
         "def g():",
         "    print(\"g\")",
@@ -82,7 +82,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Buat fungsi tiga_kali(t) yang mengembalikan teks t diulang tiga kali.",
+      "soal": "Buat fungsi tiga_kali(t) yang mengembalikan teks t diulang tiga kali (pakai return dan operator *).",
       "tujuan": "Contoh: tiga_kali(\"ha\") menghasilkan 'hahaha'.",
       "awal": [
         "def tiga_kali(t):",
@@ -104,7 +104,16 @@
           "harapan": "---"
         }
       ],
-      "penjelasan": "Gunakan return."
+      "penjelasan": "t * 3 mengulang teks tiga kali, lalu return mengirimnya keluar.",
+      "contoh": {
+        "data": [
+          "print(tiga_kali(\"ab\"))"
+        ],
+        "keluaran": [
+          "ababab"
+        ],
+        "panggil": true
+      }
     }
   ],
   "id": "1003_memanggil"

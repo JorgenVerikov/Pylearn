@@ -9,7 +9,7 @@
     "Cocok untuk memilih satu nilai.",
     "Hasilnya bisa disimpan di variabel."
   ],
-  "teks_misi": "Sebuah program menentukan status siswa. Simpan di variabel status: Lulus jika nilai minimal 60, selain itu Remedial. Tulis dalam satu baris dengan ekspresi kondisional, lalu tampilkan status.",
+  "teks_misi": "Variabel nilai sudah tersedia. Simpan status siswa di variabel status: Lulus jika nilai minimal 60, selain itu Remedial. Tulis dalam satu baris dengan ekspresi kondisional (A if kondisi else B), lalu tampilkan status dengan print().",
   "kode_contoh": [
     "x = \"A\" if 2 > 1 else \"B\""
   ],
@@ -21,7 +21,7 @@
     "# Isi status lalu cetak",
     ""
   ],
-  "teks_petunjuk": "status = ... if ... else ...",
+  "teks_petunjuk": "Bentuknya: status = \"Lulus\" if nilai >= 60 else \"Remedial\"",
   "kode_solusi": [
     "status = \"Lulus\" if nilai >= 60 else \"Remedial\"",
     "print(status)"
@@ -61,6 +61,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0408_ekspresi-kondisional"
+  "pesan_sukses": "Statusnya benar!",
+  "id": "0408_ekspresi-kondisional",
+  "contoh": {
+    "data": [
+      "nilai = 40"
+    ],
+    "keluaran": [
+      "Remedial"
+    ]
+  }
 }

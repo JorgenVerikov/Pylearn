@@ -9,6 +9,7 @@ from textual.containers import Container, Horizontal, Vertical, VerticalScroll
 from textual.screen import Screen
 from textual.widgets import Button, ContentSwitcher, Footer, Input, Label
 
+from pylearn_tui.ui.components import DialogKonfirmasi
 from pylearn_tui.ui.icons import ikon
 from pylearn_tui.ui.screens.learn import TombolLompat, TampilanBelajar, KartuPopup
 from pylearn_tui.ui.screens.materi import TampilanMateri, PembacaMateri
@@ -40,10 +41,7 @@ class LayarUtama(Screen):
             with Vertical(id="side"):
                 for i, (kunci, icon_name, judul) in enumerate(self.TAB):
                     is_first = i == 0
-                    if is_first:
-                        variant = "primary"
-                    else:
-                        variant = "default"
+                    variant = "primary" if is_first else "default"
                     yield Button(self.label_sisi(icon_name, judul, is_first),
                                  id=f"side-{kunci}", classes="snav", variant=variant)
 
@@ -233,4 +231,8 @@ class LayarUtama(Screen):
 
     @on(Button.Pressed, "#reset")
     def atur_ulang(self):
-        self.app.atur_ulang()
+        def setelah(ya):
+            if ya:
+                self.app.atur_ulang()
+
+        self.app.push_screen(DialogKonfirmasi("Hapus semua progres? Ini tidak bisa dibatalkan.", "YA, HAPUS", "BATAL"), setelah)

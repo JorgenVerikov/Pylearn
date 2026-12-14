@@ -24,3 +24,10 @@ def hitung_status(daftar_unit: list[Unit], completed: list[str]) -> dict[str, st
                 sudah_ketemu = True
 
     return hasil
+
+
+def id_berikutnya(daftar_unit: list[Unit], id_pelajaran: str) -> str | None:
+    """Id pelajaran sesudah `id_pelajaran` menurut urutan kurikulum; None kalau sudah yang terakhir."""
+    urutan = [p.id for unit in daftar_unit for p in unit.daftar_pelajaran]
+    posisi = urutan.index(id_pelajaran) + 1
+    return urutan[posisi] if posisi < len(urutan) else None

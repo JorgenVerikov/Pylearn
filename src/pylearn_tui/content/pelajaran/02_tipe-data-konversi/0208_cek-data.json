@@ -7,7 +7,7 @@
   "poin": [
     "Satu print untuk satu pemeriksaan."
   ],
-  "teks_misi": "Variabel nilai berisi sebuah angka. Tampilkan hasil pemeriksaan apakah nilai bertipe int, lalu pada baris berikutnya apakah nilai bertipe str.",
+  "teks_misi": "Variabel nilai berisi angka 5. Dengan print(), tampilkan hasil isinstance(nilai, int) pada baris pertama, lalu hasil isinstance(nilai, str) pada baris kedua.",
   "kode_contoh": [
     "v = 2.0",
     "print(isinstance(v, float))"
@@ -60,6 +60,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0208_cek-data"
+  "pesan_sukses": "Pemeriksaan tipenya benar!",
+  "id": "0208_cek-data",
+  "contoh": {
+    "data": [
+      "nilai = \"lima\""
+    ],
+    "keluaran": [
+      "False",
+      "True"
+    ]
+  }
 }

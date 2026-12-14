@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Klub",
   "paragraf_belajar": [
-    "& irisan, | gabungan, - selisih."
+    "& mengambil irisan (anggota yang sama), | gabungan, dan - selisih (ada di kiri saja)."
   ],
   "poin": [
-    "set(a) & set(b) dan set(a) - set(b)"
+    "Irisan: set(a) & set(b)",
+    "Selisih: set(a) - set(b)"
   ],
-  "teks_misi": "Dua klub memiliki daftar anggota a dan b. Pada baris pertama, tampilkan anggota yang ikut kedua klub. Pada baris kedua, tampilkan anggota yang hanya ikut klub a. Keduanya dalam bentuk list yang terurut.",
+  "teks_misi": "Variabel a dan b berisi list anggota dua klub. Dengan print(), tampilkan di baris pertama anggota yang ikut kedua klub (irisan), lalu di baris kedua anggota yang hanya ikut klub a (selisih). Keduanya dalam bentuk list terurut (sorted).",
   "kode_contoh": [
     "print(sorted({1, 2} | {3}))"
   ],
@@ -19,7 +20,7 @@
   "awal": [
     "# & dan -"
   ],
-  "teks_petunjuk": "set(a) & set(b) dan set(a) - set(b)",
+  "teks_petunjuk": "Baris 1: sorted(set(a) & set(b)). Baris 2: sorted(set(a) - set(b)).",
   "kode_solusi": [
     "print(sorted(set(a) & set(b)))",
     "print(sorted(set(a) - set(b)))"
@@ -48,6 +49,16 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0808_operasi-himpunan"
+  "pesan_sukses": "Operasi himpunannya tepat!",
+  "id": "0808_operasi-himpunan",
+  "contoh": {
+    "data": [
+      "a = [5, 6, 7, 8]",
+      "b = [7, 8, 9]"
+    ],
+    "keluaran": [
+      "[7, 8]",
+      "[5, 6]"
+    ]
+  }
 }

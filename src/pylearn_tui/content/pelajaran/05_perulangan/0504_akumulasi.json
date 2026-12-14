@@ -85,7 +85,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Jumlahkan semua bilangan dari 1 sampai n ke dalam variabel total, lalu tampilkan total.",
+      "soal": "Variabel n sudah tersedia. Siapkan variabel total bernilai 0, lalu gunakan for untuk menjumlahkan semua bilangan dari 1 sampai n ke total. Setelah loop, tampilkan total dengan print().",
       "tujuan": "Contoh: jika n = 4, output yang diharapkan adalah 10.",
       "data": [
         "n = 4"
@@ -124,7 +124,15 @@
           ]
         }
       ],
-      "penjelasan": "Kumpulkan di total."
+      "penjelasan": "Kumpulkan di total.",
+      "contoh": {
+        "data": [
+          "n = 6"
+        ],
+        "keluaran": [
+          "21"
+        ]
+      }
     }
   ],
   "id": "0504_akumulasi"

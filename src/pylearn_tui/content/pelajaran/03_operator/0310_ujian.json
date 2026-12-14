@@ -47,7 +47,7 @@
     },
     {
       "jenis": "choice",
-      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "soal": "Apa output (yang tampil di layar) dari kode berikut?",
       "kode": [
         "print(2 + 3 * 4)"
       ],
@@ -61,7 +61,7 @@
     }
   ],
   "judul_kasus": "Syarat Lulus",
-  "skenario_kasus": "Seseorang dinyatakan layak jika umurnya minimal 17 tahun dan nilainya minimal 60. Simpan hasil pemeriksaan (True atau False) di variabel layak, lalu tampilkan layak.",
+  "skenario_kasus": "Seseorang dinyatakan layak jika umurnya minimal 17 tahun DAN nilainya minimal 60. Variabel umur dan nilai sudah tersedia. (1) Periksa kedua syarat itu dengan operator and dan simpan hasilnya (True atau False) di variabel layak. (2) Tampilkan layak dengan print().",
   "data": [
     "umur = 18",
     "nilai = 75"
@@ -76,7 +76,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "layak benar",
+      "label": "Variabel layak berisi True/False",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -111,7 +111,7 @@
       ]
     },
     {
-      "label": "Memakai and",
+      "label": "Syarat digabung dengan and",
       "daftar_cek": [
         {
           "jenis": "sintaks",
@@ -122,7 +122,7 @@
       ]
     },
     {
-      "label": "Mencetak layak",
+      "label": "Output: nilai layak (print)",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -139,5 +139,14 @@
       ]
     }
   ],
-  "id": "0310_ujian"
+  "id": "0310_ujian",
+  "contoh": {
+    "data": [
+      "umur = 16",
+      "nilai = 80"
+    ],
+    "keluaran": [
+      "False"
+    ]
+  }
 }

@@ -59,7 +59,7 @@
     }
   ],
   "judul_kasus": "Jumlah Genap",
-  "skenario_kasus": "Sebuah program menghitung jumlah bilangan genap. Jumlahkan semua bilangan genap dari 1 sampai n ke dalam variabel total, lalu tampilkan total.",
+  "skenario_kasus": "Variabel n sudah tersedia. Gunakan for dan if untuk menjumlahkan semua bilangan genap dari 1 sampai n (n ikut dihitung) ke dalam variabel total (mulai dari 0). Setelah loop, tampilkan total dengan print().",
   "data": [
     "n = 10"
   ],
@@ -76,7 +76,7 @@
   ],
   "daftar_objektif": [
     {
-      "label": "Total benar",
+      "label": "Variabel total = jumlah bilangan genap",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "label": "Output dan loop",
+      "label": "Output total dan memakai for/while",
       "daftar_cek": [
         {
           "jenis": "testcase",
@@ -121,5 +121,13 @@
       ]
     }
   ],
-  "id": "0510_ujian"
+  "id": "0510_ujian",
+  "contoh": {
+    "data": [
+      "n = 6"
+    ],
+    "keluaran": [
+      "12"
+    ]
+  }
 }

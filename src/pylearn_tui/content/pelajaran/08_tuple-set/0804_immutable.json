@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Tetap",
-      "isi": "Mengganti item tuple menimbulkan TypeError.",
+      "isi": "Tuple tidak bisa diubah: mengganti itemnya (t[0] = 9) menimbulkan TypeError.",
       "kode": [
         "t = (1, 2)",
         "print(t)"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "Gabung",
-      "isi": "+ membuat tuple baru.",
+      "isi": "Operator + membuat tuple baru dari dua tuple.",
       "kode": [
         "print((1,) + (2,))"
       ],
@@ -49,7 +49,7 @@
     {
       "jenis": "study",
       "judul": "Ganti variabel",
-      "isi": "Variabel boleh diisi tuple baru.",
+      "isi": "Variabelnya boleh diisi tuple baru, walau isi tuple lama tidak bisa diubah.",
       "kode": [
         "t = (1,)",
         "t = t + (2,)",
@@ -81,7 +81,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Tuple tidak bisa diubah. Buat tuple baru yang berisi isi warna ditambah satu item tambahan, lalu tampilkan tuple baru tersebut.",
+      "soal": "Tuple tidak bisa diubah, jadi buat tuple baru: gabungkan tuple warna dengan satu item tambahan (ingat koma agar item itu jadi tuple), lalu tampilkan tuple baru dengan print().",
       "tujuan": "Output yang diharapkan: ('merah', 'biru')",
       "data": [
         "warna = (\"merah\",)",
@@ -110,7 +110,16 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "warna + (tambahan,) menggabungkan dua tuple menjadi tuple baru.",
+      "contoh": {
+        "data": [
+          "warna = (\"hijau\", \"kuning\")",
+          "tambahan = \"ungu\""
+        ],
+        "keluaran": [
+          "('hijau', 'kuning', 'ungu')"
+        ]
+      }
     }
   ],
   "id": "0804_immutable"

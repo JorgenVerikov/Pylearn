@@ -8,13 +8,13 @@
     "Sisi kanan dihitung dulu.",
     "Nilai lama diganti."
   ],
-  "teks_misi": "Seorang pemain mendapat bonus lalu terkena penalti. Tambahkan bonus ke skor, kurangi skor dengan penalti, lalu tampilkan skor akhir.",
+  "teks_misi": "Variabel skor, bonus, dan penalti sudah tersedia. Tambahkan bonus ke skor, lalu kurangi skor dengan penalti (simpan hasilnya kembali di variabel skor). Terakhir, tampilkan skor dengan print().",
   "kode_contoh": [
     "koin = 5",
     "koin = koin + 1",
     "print(koin)"
   ],
-  "catatan_misi": "Output yang diharapkan: 115",
+  "catatan_misi": "Output yang diharapkan: 115 (100 + 25 - 10)",
   "data": [
     "skor = 100",
     "bonus = 25",
@@ -24,7 +24,7 @@
     "# Perbarui skor",
     "print(skor)"
   ],
-  "teks_petunjuk": "Dua baris pembaruan sebelum print.",
+  "teks_petunjuk": "Dua baris pembaruan sebelum print: skor = skor + bonus, lalu skor = skor - penalti.",
   "kode_solusi": [
     "skor = skor + bonus",
     "skor = skor - penalti",
@@ -60,6 +60,16 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0107_skor-game"
+  "pesan_sukses": "Skor akhirnya benar!",
+  "id": "0107_skor-game",
+  "contoh": {
+    "data": [
+      "skor = 50",
+      "bonus = 30",
+      "penalti = 5"
+    ],
+    "keluaran": [
+      "75"
+    ]
+  }
 }

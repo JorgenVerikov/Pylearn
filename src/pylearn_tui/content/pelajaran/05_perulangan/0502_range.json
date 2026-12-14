@@ -85,7 +85,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel n sudah berisi bilangan bulat. Tampilkan angka 1 sampai n, satu angka per baris.",
+      "soal": "Variabel n sudah berisi bilangan bulat. Gunakan for dengan range() untuk menampilkan angka 1 sampai n (n ikut tampil), satu angka per baris dengan print().",
       "tujuan": "Contoh: jika n = 3, output yang diharapkan adalah 1, 2, 3 pada tiga baris.",
       "data": [
         "n = 3"
@@ -124,7 +124,19 @@
           ]
         }
       ],
-      "penjelasan": "Akhir range harus n + 1."
+      "penjelasan": "Akhir range harus n + 1.",
+      "contoh": {
+        "data": [
+          "n = 5"
+        ],
+        "keluaran": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
     }
   ],
   "id": "0502_range"

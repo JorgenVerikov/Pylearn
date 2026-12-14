@@ -4,9 +4,8 @@ from textual.color import Color
 from textual.containers import Grid, Horizontal, Vertical, VerticalScroll
 from textual.widgets import Button, Input, Label
 
-from pylearn_tui.services.store import AKSEN
 from pylearn_tui.ui.icons import ikon
-from pylearn_tui.ui.theme import WHITE
+from pylearn_tui.ui.theme import AKSEN, WHITE
 
 
 def buat_kotak_warna(color, terpilih):

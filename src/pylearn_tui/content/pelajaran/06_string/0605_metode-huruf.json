@@ -9,7 +9,7 @@
     "nama.title().",
     "String asli tidak berubah."
   ],
-  "teks_misi": "Variabel nama berisi nama lengkap yang ditulis dengan huruf kecil. Tampilkan nama tersebut dengan huruf awal tiap kata menjadi kapital memakai title().",
+  "teks_misi": "Variabel nama berisi nama lengkap dengan huruf kecil. Ubah supaya huruf awal tiap kata menjadi kapital dengan metode title(), lalu tampilkan hasilnya dengan print().",
   "kode_contoh": [
     "print(\"abc\".upper())"
   ],
@@ -21,7 +21,7 @@
     "# Cetak nama.title()",
     ""
   ],
-  "teks_petunjuk": "print(nama.title()).",
+  "teks_petunjuk": "Panggil metodenya pada variabel: print(nama.title())",
   "kode_solusi": [
     "print(nama.title())"
   ],
@@ -57,6 +57,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0605_metode-huruf"
+  "pesan_sukses": "Hurufnya sudah rapi!",
+  "id": "0605_metode-huruf",
+  "contoh": {
+    "data": [
+      "nama = \"siti nurhaliza\""
+    ],
+    "keluaran": [
+      "Siti Nurhaliza"
+    ]
+  }
 }

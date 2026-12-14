@@ -9,7 +9,7 @@
     "kalimat.find(\"a\") mengembalikan -1 bila tidak ada.",
     "Indeks mulai dari 0."
   ],
-  "teks_misi": "Variabel kalimat berisi sebuah kalimat. Pada baris pertama, tampilkan berapa kali kata kopi muncul dengan count(). Pada baris kedua, tampilkan posisi (indeks) kata suka dengan find().",
+  "teks_misi": "Variabel kalimat berisi sebuah kalimat. Dengan print(), tampilkan di baris pertama berapa kali kata \"kopi\" muncul (pakai count()), lalu di baris kedua posisi (indeks) kata \"suka\" (pakai find()).",
   "kode_contoh": [
     "print(\"banana\".count(\"a\"))",
     "print(\"banana\".find(\"n\"))"
@@ -22,7 +22,7 @@
     "# Cetak count lalu find",
     ""
   ],
-  "teks_petunjuk": "Dua print: count(\"kopi\") dan find(\"suka\").",
+  "teks_petunjuk": "Dua print: kalimat.count(\"kopi\") dan kalimat.find(\"suka\")",
   "kode_solusi": [
     "print(kalimat.count(\"kopi\"))",
     "print(kalimat.find(\"suka\"))"
@@ -68,6 +68,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0606_metode-pencarian"
+  "pesan_sukses": "Pencarian kata berhasil!",
+  "id": "0606_metode-pencarian",
+  "contoh": {
+    "data": [
+      "kalimat = \"kopi dan teh, saya suka kopi\""
+    ],
+    "keluaran": [
+      "2",
+      "19"
+    ]
+  }
 }

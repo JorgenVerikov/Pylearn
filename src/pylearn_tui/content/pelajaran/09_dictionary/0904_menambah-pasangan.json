@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Kunci baru",
-      "isi": "d[kunci] = nilai menambah pasangan.",
+      "isi": "d[kunci] = nilai menambah pasangan baru (atau mengganti nilai bila kunci sudah ada).",
       "kode": [
         "d = {}",
         "d[\"a\"] = 1",
@@ -15,7 +15,7 @@
     {
       "jenis": "study",
       "judul": "update",
-      "isi": "Menambah banyak sekaligus.",
+      "isi": "update() menambah banyak pasangan sekaligus dari dictionary lain.",
       "kode": [
         "d = {}",
         "d.update({\"b\": 2})",
@@ -53,7 +53,7 @@
     {
       "jenis": "study",
       "judul": "setdefault",
-      "isi": "Hanya menambah bila belum ada.",
+      "isi": "setdefault(kunci, nilai) hanya menambah pasangan bila kunci belum ada.",
       "kode": [
         "d = {\"a\": 1}",
         "d.setdefault(\"a\", 9)",
@@ -85,7 +85,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Papan skor masih kosong. Tambahkan pasangan dengan kunci dari nama dan nilai dari skor ke papan, lalu tampilkan papan.",
+      "soal": "Variabel papan adalah dictionary kosong, nama berisi nama pemain, dan skor berisi skornya. Tambahkan pasangan ke papan dengan nama sebagai kunci dan skor sebagai nilai, lalu tampilkan papan dengan print().",
       "tujuan": "Contoh: jika nama = \"Ani\" dan skor = 90, output yang diharapkan adalah {'Ani': 90}.",
       "data": [
         "papan = {}",
@@ -117,7 +117,17 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "papan[nama] = skor menambah pasangan baru ke dictionary.",
+      "contoh": {
+        "data": [
+          "papan = {}",
+          "nama = \"Budi\"",
+          "skor = 75"
+        ],
+        "keluaran": [
+          "{'Budi': 75}"
+        ]
+      }
     }
   ],
   "id": "0904_menambah-pasangan"

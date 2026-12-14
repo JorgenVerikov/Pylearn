@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Diskon",
   "paragraf_belajar": [
-    "Parameter default dipakai bila argumen tidak dikirim."
+    "Parameter default punya nilai bawaan yang dipakai bila argumennya tidak dikirim: def bayar(harga, diskon=10):"
   ],
   "poin": [
-    "harga - harga * diskon / 100"
+    "Rumus harga setelah diskon: harga - harga * diskon / 100",
+    "Argumen diskon boleh tidak dikirim."
   ],
-  "teks_misi": "Sebuah toko memberi diskon standar 10 persen. Buat fungsi bayar(harga, diskon=10) yang mengembalikan harga setelah dipotong diskon persen.",
+  "teks_misi": "Sebuah toko memberi diskon standar 10 persen. Buat fungsi bayar(harga, diskon=10) yang mengembalikan harga setelah dipotong diskon persen (pakai return).",
   "kode_contoh": [
     "def f(a, b=2):",
     "    return a * b",
@@ -18,7 +19,7 @@
     "def bayar(harga, diskon=10):",
     "    pass"
   ],
-  "teks_petunjuk": "harga - harga * diskon / 100",
+  "teks_petunjuk": "return harga - harga * diskon / 100",
   "kode_solusi": [
     "def bayar(harga, diskon=10):",
     "    return harga - harga * diskon / 100"
@@ -35,6 +36,17 @@
       "harapan": 100.0
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "1007_parameter-default"
+  "pesan_sukses": "Hitungan diskonnya tepat!",
+  "id": "1007_parameter-default",
+  "contoh": {
+    "data": [
+      "print(bayar(200))",
+      "print(bayar(200, 25))"
+    ],
+    "keluaran": [
+      "180.0",
+      "150.0"
+    ],
+    "panggil": true
+  }
 }

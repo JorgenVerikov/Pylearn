@@ -2,12 +2,13 @@
   "jenis": "studio",
   "judul": "Daftar Belanja",
   "paragraf_belajar": [
-    "append menambah di akhir, insert di posisi tertentu."
+    "append(x) menambah item x di akhir list. insert(i, x) menyisipkan x di posisi indeks i."
   ],
   "poin": [
-    "belanja.append(baru)"
+    "Bentuk: belanja.append(baru)",
+    "append menambah di akhir list."
   ],
-  "teks_misi": "Sebuah daftar belanja sudah berisi satu barang. Tambahkan barang baru ke bagian akhir list belanja, lalu tampilkan belanja.",
+  "teks_misi": "Variabel belanja berisi list satu barang, dan variabel baru berisi barang tambahan. Tambahkan isi baru ke bagian akhir list belanja dengan append(), lalu tampilkan belanja dengan print().",
   "kode_contoh": [
     "a = [1]",
     "a.append(2)",
@@ -22,7 +23,7 @@
     "# Tambah item",
     "print(belanja)"
   ],
-  "teks_petunjuk": "belanja.append(baru)",
+  "teks_petunjuk": "Panggil metode pada list: belanja.append(baru), lalu print(belanja).",
   "kode_solusi": [
     "belanja.append(baru)",
     "print(belanja)"
@@ -51,6 +52,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0705_menambah-item"
+  "pesan_sukses": "Barang baru masuk daftar!",
+  "id": "0705_menambah-item",
+  "contoh": {
+    "data": [
+      "belanja = [\"roti\", \"susu\"]",
+      "baru = \"telur\""
+    ],
+    "keluaran": [
+      "['roti', 'susu', 'telur']"
+    ]
+  }
 }

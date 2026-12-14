@@ -8,7 +8,7 @@
     "f\"Halo {nama}\"",
     ":.1f memberi satu angka desimal."
   ],
-  "teks_misi": "Sebuah program menampilkan hasil ujian. Dengan f-string, tampilkan kalimat \"<nama> mendapat <nilai>\", dengan nilai ditulis memakai satu angka desimal.",
+  "teks_misi": "Variabel nama dan nilai sudah tersedia. Dengan f-string dan print(), tampilkan kalimat \"<nama> mendapat <nilai>\", dengan nilai ditulis memakai satu angka desimal (format :.1f).",
   "kode_contoh": [
     "x = 3",
     "print(f\"Nilai {x}\")"
@@ -22,7 +22,7 @@
     "# Pakai f-string",
     ""
   ],
-  "teks_petunjuk": "f\"{nama} mendapat {nilai:.1f}\"",
+  "teks_petunjuk": "Awali dengan f lalu isi variabel dalam kurung kurawal: f\"{nama} mendapat {nilai:.1f}\"",
   "kode_solusi": [
     "print(f\"{nama} mendapat {nilai:.1f}\")"
   ],
@@ -50,6 +50,15 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0609_f-string-dan-format"
+  "pesan_sukses": "Kalimat hasil ujiannya tepat!",
+  "id": "0609_f-string-dan-format",
+  "contoh": {
+    "data": [
+      "nama = \"Rudi\"",
+      "nilai = 72"
+    ],
+    "keluaran": [
+      "Rudi mendapat 72.0"
+    ]
+  }
 }

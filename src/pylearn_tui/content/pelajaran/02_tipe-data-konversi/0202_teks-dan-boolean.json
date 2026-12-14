@@ -61,7 +61,7 @@
     },
     {
       "jenis": "arrange",
-      "soal": "Susun potongan berikut menjadi ekspresi yang menyambung teks a dan teks b.",
+      "soal": "Susun potongan berikut menjadi satu ekspresi yang menyambung teks di variabel a dengan teks di variabel b.",
       "potongan": [
         "a",
         "+",
@@ -77,7 +77,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel kata berisi sebuah teks. Tampilkan jumlah karakter pada teks tersebut dengan fungsi len().",
+      "soal": "Variabel kata berisi teks \"pisang\". Tampilkan jumlah karakternya dengan print() dan len().",
       "tujuan": "Output yang diharapkan: 6",
       "data": [
         "kata = \"pisang\""
@@ -112,7 +112,15 @@
           ]
         }
       ],
-      "penjelasan": "len menghitung karakter."
+      "penjelasan": "len menghitung karakter.",
+      "contoh": {
+        "data": [
+          "kata = \"semangka\""
+        ],
+        "keluaran": [
+          "8"
+        ]
+      }
     }
   ],
   "id": "0202_teks-dan-boolean"

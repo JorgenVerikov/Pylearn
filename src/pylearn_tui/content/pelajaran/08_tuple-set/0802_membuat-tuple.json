@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Kurung",
-      "isi": "Item dipisah koma.",
+      "isi": "Tulis item di dalam kurung biasa, dipisah koma: (1, 2, 3).",
       "kode": [
         "t = (\"a\", \"b\")",
         "print(t)"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "Satu item",
-      "isi": "Butuh koma di belakang.",
+      "isi": "Tuple satu item butuh koma di belakang: (5,). Tanpa koma, (5) hanya angka biasa.",
       "kode": [
         "t = (5,)",
         "print(type(t))"
@@ -50,7 +50,7 @@
     {
       "jenis": "study",
       "judul": "tuple()",
-      "isi": "Mengubah list menjadi tuple.",
+      "isi": "tuple(daftar) mengubah list menjadi tuple.",
       "kode": [
         "print(tuple([1, 2]))"
       ],
@@ -76,7 +76,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel daftar berisi sebuah list. Ubah menjadi tuple, lalu tampilkan tuple tersebut.",
+      "soal": "Variabel daftar sudah berisi sebuah list. Ubah menjadi tuple dengan tuple(), lalu tampilkan tuple itu dengan print().",
       "tujuan": "Contoh: jika daftar = [1, 2], output yang diharapkan adalah (1, 2).",
       "data": [
         "daftar = [1, 2]"
@@ -112,7 +112,15 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "tuple(daftar) menghasilkan tuple dari isi list.",
+      "contoh": {
+        "data": [
+          "daftar = [7, 8, 9]"
+        ],
+        "keluaran": [
+          "(7, 8, 9)"
+        ]
+      }
     }
   ],
   "id": "0802_membuat-tuple"

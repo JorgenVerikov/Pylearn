@@ -5,12 +5,13 @@ from textual.app import App
 from textual.binding import Binding
 
 from pylearn_tui.content.loader import muat_kurikulum, muat_pelajaran
+from pylearn_tui.core.progress import id_berikutnya
 from pylearn_tui.services import store
 from pylearn_tui.ui.screens.exam import LayarPengantarUjian, LayarUjian
 from pylearn_tui.ui.screens.lesson import LayarPelajaran, LayarStudio
 from pylearn_tui.ui.screens.main import LayarUtama
 from pylearn_tui.ui.screens.onboarding import LayarAwal
-from pylearn_tui.ui.theme import buat_tema
+from pylearn_tui.ui.theme import AKSEN, AKSEN_BAWAAN, buat_tema
 
 
 class Pengaturan:
@@ -51,13 +52,11 @@ class Pengaturan:
     @property
     def accent(self):
         name = self.app.pengguna.accent
-        if name in store.AKSEN:
-            return store.AKSEN[name]
-        return store.AKSEN["blue"]
+        return AKSEN.get(name, AKSEN[AKSEN_BAWAAN])
 
     @accent.setter
     def accent(self, color):
-        for name, kode in store.AKSEN.items():
+        for name, kode in AKSEN.items():
             if kode == color:
                 self._atur("accent", name)
                 return
@@ -90,7 +89,8 @@ class PyLearn(App):
 
     def simpan(self):
         """Menyimpan data pengguna ke file."""
-        store.simpan(self.pengguna, self.lokasi_simpan)
+        if not store.simpan(self.pengguna, self.lokasi_simpan):
+            self.notify("Progres gagal disimpan (cek ruang disk / izin folder).", severity="error")
 
     def tandai_selesai(self, ids):
         """Menandai pelajaran-pelajaran dengan id di `ids` sebagai selesai."""
@@ -100,9 +100,10 @@ class PyLearn(App):
         self.simpan()
 
     def atur_ulang(self):
-        """Menghapus progres (tema dan aksen tetap) lalu kembali ke onboarding."""
-        self.pengguna = store.DataPengguna(theme=self.pengguna.theme, accent=self.pengguna.accent)
+        """Menghapus progres dan mengembalikan warna aksen ke bawaan (mode gelap/terang tetap), lalu kembali ke onboarding."""
+        self.pengguna = store.DataPengguna(theme=self.pengguna.theme)
         self.simpan()
+        self.pasang_tema()
         self.switch_screen(LayarAwal())
 
     def pasang_tema(self):
@@ -129,11 +130,10 @@ class PyLearn(App):
 
     def lanjut_berikutnya(self, id_pelajaran):
         """Menutup layar hasil lalu membuka level sesudah `id_pelajaran` (kalau masih ada)."""
-        urutan = [p.id for unit in muat_kurikulum() for p in unit.daftar_pelajaran]
-        posisi = urutan.index(id_pelajaran) + 1
+        berikutnya = id_berikutnya(muat_kurikulum(), id_pelajaran)
         self.pop_screen()
-        if posisi < len(urutan):
-            self.mulai_pelajaran(urutan[posisi])
+        if berikutnya:
+            self.mulai_pelajaran(berikutnya)
 
     def mulai_ujian(self, spek, lompat=None):
         """Memulai ujian (mengganti layar pengantar ujian)."""

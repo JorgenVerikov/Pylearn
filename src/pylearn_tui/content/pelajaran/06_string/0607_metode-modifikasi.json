@@ -9,7 +9,7 @@
     "replace(\"a\", \"b\") mengganti semua a.",
     "Rantai metode dibaca dari kiri ke kanan."
   ],
-  "teks_misi": "Variabel teks memiliki spasi berlebih di awal dan akhir. Buang spasi tersebut dengan strip(), lalu ganti kata dunia dengan python memakai replace(). Tampilkan hasilnya.",
+  "teks_misi": "Variabel teks punya spasi berlebih di awal dan akhir. Buang spasi itu dengan strip(), lalu ganti kata \"dunia\" dengan \"python\" memakai replace(). Tampilkan hasilnya dengan print().",
   "kode_contoh": [
     "print(\" a \".strip())"
   ],
@@ -21,7 +21,7 @@
     "# Cetak hasil strip lalu replace",
     ""
   ],
-  "teks_petunjuk": "print(teks.strip().replace(\"dunia\", \"python\")).",
+  "teks_petunjuk": "Rantai dua metode: teks.strip().replace(\"dunia\", \"python\")",
   "kode_solusi": [
     "print(teks.strip().replace(\"dunia\", \"python\"))"
   ],
@@ -63,6 +63,14 @@
       ]
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0607_metode-modifikasi"
+  "pesan_sukses": "Teksnya sudah bersih dan terganti!",
+  "id": "0607_metode-modifikasi",
+  "contoh": {
+    "data": [
+      "teks = \"  halo dunia indah  \""
+    ],
+    "keluaran": [
+      "halo python indah"
+    ]
+  }
 }

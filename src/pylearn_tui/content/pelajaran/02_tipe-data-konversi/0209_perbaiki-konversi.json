@@ -7,7 +7,7 @@
   "poin": [
     "Periksa jenis sebelum menghitung."
   ],
-  "teks_misi": "Kode berikut menampilkan 105 karena a dan b berupa teks, sehingga keduanya disambung dan tidak dijumlahkan. Perbaiki kode agar menampilkan hasil penjumlahan, yaitu 15.",
+  "teks_misi": "Kode berikut menampilkan 105 (bukan 15) karena a dan b berupa teks, sehingga keduanya disambung, bukan dijumlahkan. Ubah a dan b menjadi bilangan bulat dengan int() agar print() menampilkan hasil penjumlahan 15.",
   "kode_contoh": [
     "print(int(\"1\") + int(\"1\"))"
   ],
@@ -20,7 +20,7 @@
     "total = a + b",
     "print(total)"
   ],
-  "teks_petunjuk": "Konversi a dan b.",
+  "teks_petunjuk": "Bungkus a dan b dengan int(): int(a) + int(b).",
   "kode_solusi": [
     "total = int(a) + int(b)",
     "print(total)"
@@ -48,6 +48,15 @@
       "harapan": 15
     }
   ],
-  "pesan_sukses": "Lulus!",
-  "id": "0209_perbaiki-konversi"
+  "pesan_sukses": "Hasilnya sudah 15!",
+  "id": "0209_perbaiki-konversi",
+  "contoh": {
+    "data": [
+      "a = \"7\"",
+      "b = \"20\""
+    ],
+    "keluaran": [
+      "27"
+    ]
+  }
 }

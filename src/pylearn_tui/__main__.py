@@ -2,10 +2,13 @@
 from pylearn_tui.app import PyLearn
 
 
-def utama() -> None:
+def main() -> None:
     """Membuat aplikasi lalu menjalankannya."""
     PyLearn().run()
 
 
+utama = main  # nama lama
+
+
 if __name__ == "__main__":
-    utama()
+    main()

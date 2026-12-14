@@ -4,7 +4,7 @@
     {
       "jenis": "study",
       "judul": "Indeks",
-      "isi": "Sama seperti list.",
+      "isi": "Item tuple diambil dengan indeks seperti list: t[0] adalah item pertama.",
       "kode": [
         "t = (4, 5, 6)",
         "print(t[0])"
@@ -14,7 +14,7 @@
     {
       "jenis": "study",
       "judul": "Negatif",
-      "isi": "-1 item terakhir.",
+      "isi": "Indeks -1 adalah item terakhir.",
       "kode": [
         "t = (4, 5)",
         "print(t[-1])"
@@ -51,7 +51,7 @@
     {
       "jenis": "study",
       "judul": "Slicing",
-      "isi": "Hasilnya tetap tuple.",
+      "isi": "Slicing tuple (t[1:]) menghasilkan tuple baru.",
       "kode": [
         "print((1, 2, 3)[1:])"
       ],
@@ -77,7 +77,7 @@
     },
     {
       "jenis": "code",
-      "soal": "Variabel titik berisi sebuah tuple. Tampilkan item terakhir dari tuple tersebut.",
+      "soal": "Variabel titik sudah berisi sebuah tuple. Ambil item terakhirnya dengan indeks negatif, lalu tampilkan dengan print().",
       "tujuan": "Contoh: jika titik = (3, 7), output yang diharapkan adalah 7.",
       "data": [
         "titik = (3, 7)"
@@ -109,7 +109,15 @@
           ]
         }
       ],
-      "penjelasan": "Lihat contoh pada slide."
+      "penjelasan": "titik[-1] adalah item terakhir tuple.",
+      "contoh": {
+        "data": [
+          "titik = (10, 20, 30)"
+        ],
+        "keluaran": [
+          "30"
+        ]
+      }
     }
   ],
   "id": "0803_akses-tuple"
