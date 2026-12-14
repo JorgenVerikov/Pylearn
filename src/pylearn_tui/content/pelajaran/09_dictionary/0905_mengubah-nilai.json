@@ -1,0 +1,48 @@
+{
+  "jenis": "studio",
+  "judul": "Isi Stok",
+  "paragraf_belajar": [
+    "+= bekerja pada nilai dictionary."
+  ],
+  "poin": [
+    "stok[\"teh\"] += masuk"
+  ],
+  "teks_misi": "Sebuah toko menerima kiriman barang. Tambahkan jumlah masuk ke stok teh pada dictionary stok, lalu tampilkan stok teh.",
+  "kode_contoh": [
+    "d = {\"a\": 1}",
+    "d[\"a\"] += 2",
+    "print(d[\"a\"])"
+  ],
+  "catatan_misi": "Contoh: jika stok teh 5 dan masuk 3, output yang diharapkan adalah 8.",
+  "data": [
+    "stok = {\"teh\": 5}",
+    "masuk = 3"
+  ],
+  "awal": [
+    "# Perbarui lalu cetak"
+  ],
+  "teks_petunjuk": "stok[\"teh\"] += masuk",
+  "kode_solusi": [
+    "stok[\"teh\"] += masuk",
+    "print(stok[\"teh\"])"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "8"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "masuk": 10
+      },
+      "keluaran": [
+        "15"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0905_mengubah-nilai"
+}

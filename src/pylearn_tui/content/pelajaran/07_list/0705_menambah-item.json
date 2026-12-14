@@ -1,0 +1,56 @@
+{
+  "jenis": "studio",
+  "judul": "Daftar Belanja",
+  "paragraf_belajar": [
+    "append menambah di akhir, insert di posisi tertentu."
+  ],
+  "poin": [
+    "belanja.append(baru)"
+  ],
+  "teks_misi": "Sebuah daftar belanja sudah berisi satu barang. Tambahkan barang baru ke bagian akhir list belanja, lalu tampilkan belanja.",
+  "kode_contoh": [
+    "a = [1]",
+    "a.append(2)",
+    "print(a)"
+  ],
+  "catatan_misi": "Output yang diharapkan: ['teh', 'gula']",
+  "data": [
+    "belanja = [\"teh\"]",
+    "baru = \"gula\""
+  ],
+  "awal": [
+    "# Tambah item",
+    "print(belanja)"
+  ],
+  "teks_petunjuk": "belanja.append(baru)",
+  "kode_solusi": [
+    "belanja.append(baru)",
+    "print(belanja)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "['teh', 'gula']"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "belanja": [],
+        "baru": "kopi"
+      },
+      "keluaran": [
+        "['kopi']"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:.append"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0705_menambah-item"
+}

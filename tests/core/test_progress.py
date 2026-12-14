@@ -1,7 +1,10 @@
-from pylearn_tui.content.loader import load_curriculum
-from pylearn_tui.core.progress import statuses
+from pylearn_tui.content.loader import muat_kurikulum
+from pylearn_tui.core.progress import hitung_status
 
 
 def test_statuses() -> None:
-    got = statuses(load_curriculum(), ["u1l1"])
-    assert (got["u1l1"], got["u1l2"], got["u1l3"]) == ("done", "current", "locked")
+    """Pelajaran 1 selesai -> pelajaran 2 jadi "current", sisanya terkunci."""
+    got = hitung_status(muat_kurikulum(), ["0101_program-pertama"])
+    assert got["0101_program-pertama"] == "done"
+    assert got["0102_membuat-variabel"] == "current"
+    assert got["0103_aturan-penamaan"] == "locked"

@@ -1,74 +1,146 @@
+"""Kelas utama aplikasi PyLearn."""
 from pathlib import Path
 
 from textual.app import App
+from textual.binding import Binding
 
-from pylearn_tui.content.loader import load_lesson
+from pylearn_tui.content.loader import muat_kurikulum, muat_pelajaran
 from pylearn_tui.services import store
-from pylearn_tui.ui.screens.exam import ExamScreen
-from pylearn_tui.ui.screens.main import MainScreen
-from pylearn_tui.ui.screens.narrow import MIN_WIDTH, NarrowScreen
-from pylearn_tui.ui.screens.onboarding import OnboardingScreen
-from pylearn_tui.ui.theme import NAMES, themes
+from pylearn_tui.ui.screens.exam import LayarPengantarUjian, LayarUjian
+from pylearn_tui.ui.screens.lesson import LayarPelajaran, LayarStudio
+from pylearn_tui.ui.screens.main import LayarUtama
+from pylearn_tui.ui.screens.onboarding import LayarAwal
+from pylearn_tui.ui.theme import buat_tema
 
 
-class PylearnApp(App):
+class Pengaturan:
+    """Pembungkus data pengguna: setiap nilai diubah, langsung disimpan ke file."""
+
+    tingkat = ""  # tingkat kemampuan yang dipilih saat onboarding (tidak disimpan)
+
+    def __init__(self, app):
+        self.app = app
+
+    def _atur(self, kunci, value):
+        """Mengubah satu data pengguna lalu menyimpannya."""
+        setattr(self.app.pengguna, kunci, value)
+        self.app.simpan()
+
+    # ---- nama ----
+    @property
+    def name(self):
+        return self.app.pengguna.name
+
+    @name.setter
+    def name(self, value):
+        self._atur("name", value)
+
+    # ---- mode gelap / terang ----
+    @property
+    def dark(self):
+        return self.app.pengguna.theme == "dark"
+
+    @dark.setter
+    def dark(self, value):
+        if value:
+            self._atur("theme", "dark")
+        else:
+            self._atur("theme", "light")
+
+    # ---- warna aksen (disimpan sebagai nama, dipakai sebagai kode warna) ----
+    @property
+    def accent(self):
+        name = self.app.pengguna.accent
+        if name in store.AKSEN:
+            return store.AKSEN[name]
+        return store.AKSEN["blue"]
+
+    @accent.setter
+    def accent(self, color):
+        for name, kode in store.AKSEN.items():
+            if kode == color:
+                self._atur("accent", name)
+                return
+
+
+class PyLearn(App):
+    """Aplikasi utama. Mengatur layar, tema, dan penyimpanan progres."""
+
     CSS_PATH = Path(__file__).parent / "ui" / "app.tcss"
-    BINDINGS = [("d", "toggle_mode", "Tema"), ("q", "quit", "Keluar")]
+    AUTO_FOCUS = ""
+    # Seleksi teks bawaan Textual dimatikan: klik pada widget yang sedang disusun ulang
+    # membuat aplikasi crash (container = None di screen._forward_event).
+    ALLOW_SELECT = False
+    ENABLE_COMMAND_PALETTE = False
+    BINDINGS = [Binding("d", "toggle_mode", "Tema", show=False), ("q", "quit", "Keluar")]
 
-    def __init__(self, state_path: Path | None = None):
+    def __init__(self, lokasi_simpan: Path | None = None):
         super().__init__()
-        self.state_path = state_path
-        self.user = store.load(state_path)
+        self.lokasi_simpan = lokasi_simpan
+        self.pengguna = store.muat(lokasi_simpan)
+        self.pengaturan = Pengaturan(self)
 
     def on_mount(self):
-        self.apply_theme()
-        self.push_screen(MainScreen() if self.user.onboarded else OnboardingScreen())
-        self.call_after_refresh(self.check_width)
+        """Dipanggil saat aplikasi mulai: pasang tema lalu buka layar pertama."""
+        self.pasang_tema()
+        if self.pengguna.onboarded:
+            self.push_screen(LayarUtama())
+        else:
+            self.push_screen(LayarAwal())
 
-    def on_resize(self):
-        self.call_after_refresh(self.check_width)
+    def simpan(self):
+        """Menyimpan data pengguna ke file."""
+        store.simpan(self.pengguna, self.lokasi_simpan)
 
-    def check_width(self):
-        narrow = self.size.width < MIN_WIDTH
-        covered = isinstance(self.screen, NarrowScreen)
-        if narrow and not covered:
-            self.push_screen(NarrowScreen())
-        elif covered and not narrow:
-            self.pop_screen()
+    def tandai_selesai(self, ids):
+        """Menandai pelajaran-pelajaran dengan id di `ids` sebagai selesai."""
+        for id_pelajaran in ids:
+            if id_pelajaran not in self.pengguna.completed:
+                self.pengguna.completed.append(id_pelajaran)
+        self.simpan()
 
-    def apply_theme(self):
-        for theme in themes(store.ACCENTS.get(self.user.accent, store.ACCENTS["blue"])):
-            self.register_theme(theme)
-        name = NAMES.get(self.user.theme, "learn-dark")
-        if self.theme == name:  # paksa muat ulang warna aksen
-            self.theme = "textual-dark"
-        self.theme = name
+    def atur_ulang(self):
+        """Menghapus progres (tema dan aksen tetap) lalu kembali ke onboarding."""
+        self.pengguna = store.DataPengguna(theme=self.pengguna.theme, accent=self.pengguna.accent)
+        self.simpan()
+        self.switch_screen(LayarAwal())
 
-    def save(self):
-        store.save(self.user, self.state_path)
-
-    def set_accent(self, accent: str):
-        self.user.accent = accent
-        self.save()
-        self.apply_theme()
-
-    def reset(self):
-        self.user = store.UserState(theme=self.user.theme, accent=self.user.accent)
-        self.save()
-        self.switch_screen(OnboardingScreen())
-
-    def finish_onboarding(self, name: str, exam_id: str | None, target: str | None):
-        self.user.name, self.user.onboarded = name, True
-        self.save()
-        self.switch_screen(MainScreen())
-        if exam_id:
-            self.push_screen(ExamScreen(load_lesson(exam_id), target))
-
-    def complete(self, ids: list[str]):
-        self.user.completed += [i for i in ids if i not in self.user.completed]
-        store.save(self.user, self.state_path)
+    def pasang_tema(self):
+        """Membuat dan memasang tema sesuai mode gelap/terang dan warna aksen."""
+        theme = buat_tema(self.pengaturan.dark, self.pengaturan.accent)
+        self.register_theme(theme)
+        self.theme = theme.name
 
     def action_toggle_mode(self):
-        self.user.theme = "light" if self.user.theme == "dark" else "dark"
-        self.theme = NAMES[self.user.theme]
-        store.save(self.user, self.state_path)
+        """Tombol 'd': ganti mode gelap/terang."""
+        self.pengaturan.dark = not self.pengaturan.dark
+        self.pasang_tema()
+
+    def mulai_pelajaran(self, id_pelajaran, lompat=None):
+        """Membuka layar yang sesuai dengan jenis pelajaran."""
+        pelajaran = muat_pelajaran(id_pelajaran)
+
+        if pelajaran.jenis == "exam":
+            self.push_screen(LayarPengantarUjian(pelajaran, lompat))
+        elif pelajaran.jenis == "studio":
+            self.push_screen(LayarStudio(pelajaran))
+        else:
+            self.push_screen(LayarPelajaran(pelajaran))
+
+    def lanjut_berikutnya(self, id_pelajaran):
+        """Menutup layar hasil lalu membuka level sesudah `id_pelajaran` (kalau masih ada)."""
+        urutan = [p.id for unit in muat_kurikulum() for p in unit.daftar_pelajaran]
+        posisi = urutan.index(id_pelajaran) + 1
+        self.pop_screen()
+        if posisi < len(urutan):
+            self.mulai_pelajaran(urutan[posisi])
+
+    def mulai_ujian(self, spek, lompat=None):
+        """Memulai ujian (mengganti layar pengantar ujian)."""
+        self.switch_screen(LayarUjian(spek, lompat))
+
+    def on_resize(self, event):
+        """Memberi kelas CSS sesuai lebar terminal: '-desk' (lebar) atau '-mob' (sempit)."""
+        is_wide = event.size.width >= 100
+        self.set_class(is_wide, "-desk")
+        self.set_class(not is_wide, "-mob")

@@ -1,0 +1,44 @@
+{
+  "jenis": "studio",
+  "judul": "Rata-rata Aman",
+  "paragraf_belajar": [
+    "Satu fungsi satu tugas. Tangani kasus list kosong."
+  ],
+  "poin": [
+    "cek len(data) == 0 dulu"
+  ],
+  "teks_misi": "Buat fungsi rata(data) yang mengembalikan nilai rata-rata dari list data. Jika list kosong, kembalikan 0 agar program tidak error.",
+  "kode_contoh": [
+    "def f(d):",
+    "    if not d:",
+    "        return 0",
+    "    return d[0]",
+    "print(f([]))"
+  ],
+  "catatan_misi": "Contoh: rata([2, 4]) menghasilkan 3.0.",
+  "awal": [
+    "def rata(data):",
+    "    pass"
+  ],
+  "teks_petunjuk": "cek len(data) == 0 dulu",
+  "kode_solusi": [
+    "def rata(data):",
+    "    if len(data) == 0:",
+    "        return 0",
+    "    return sum(data) / len(data)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "ekspresi": "rata([2, 4])",
+      "harapan": 3.0
+    },
+    {
+      "jenis": "testcase",
+      "ekspresi": "rata([])",
+      "harapan": 0
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "1009_desain-fungsi"
+}

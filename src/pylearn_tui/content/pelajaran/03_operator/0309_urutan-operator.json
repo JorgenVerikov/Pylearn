@@ -1,0 +1,58 @@
+{
+  "jenis": "studio",
+  "judul": "Urutan Operator",
+  "paragraf_belajar": [
+    "Python mengerjakan ** dulu, lalu * / // %, lalu + -, lalu perbandingan, lalu not, and, or. Kurung ( ) mengubah urutan: yang di dalam kurung dikerjakan lebih dulu."
+  ],
+  "poin": [
+    "2 + 3 * 4 = 14.",
+    "(2 + 3) * 4 = 20.",
+    "Pakai kurung agar maksudmu jelas."
+  ],
+  "teks_misi": "Jumlahkan a dan b terlebih dahulu, lalu kalikan hasilnya dengan c. Gunakan tanda kurung agar penjumlahan dikerjakan lebih dulu, lalu tampilkan hasilnya.",
+  "kode_contoh": [
+    "print(2 + 3 * 4)",
+    "print((2 + 3) * 4)"
+  ],
+  "catatan_misi": "Output yang diharapkan: 20",
+  "data": [
+    "a = 2",
+    "b = 3",
+    "c = 4"
+  ],
+  "awal": [
+    "# Cetak (a + b) * c",
+    ""
+  ],
+  "teks_petunjuk": "print((a + b) * c).",
+  "kode_solusi": [
+    "print((a + b) * c)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "20"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "a": 1,
+        "b": 1,
+        "c": 5
+      },
+      "keluaran": [
+        "10"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:print"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0309_urutan-operator"
+}

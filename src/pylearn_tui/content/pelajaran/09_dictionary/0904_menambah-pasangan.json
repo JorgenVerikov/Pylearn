@@ -1,0 +1,124 @@
+{
+  "jenis": "classic",
+  "daftar_slide": [
+    {
+      "jenis": "study",
+      "judul": "Kunci baru",
+      "isi": "d[kunci] = nilai menambah pasangan.",
+      "kode": [
+        "d = {}",
+        "d[\"a\"] = 1",
+        "print(d)"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "study",
+      "judul": "update",
+      "isi": "Menambah banyak sekaligus.",
+      "kode": [
+        "d = {}",
+        "d.update({\"b\": 2})",
+        "print(d)"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai d[\"a\"] setelah kode berikut dijalankan? (setdefault hanya mengisi jika kunci belum ada.)",
+      "opsi": [
+        "1",
+        "5",
+        "None"
+      ],
+      "jawaban": "1",
+      "penjelasan": "Sudah ada."
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan metode yang menambahkan banyak pasangan sekaligus dari dictionary lain.",
+      "kode": [
+        "d = {}",
+        "d.___({\"x\": 1})"
+      ],
+      "opsi": [
+        "update",
+        "add",
+        "append",
+        "push"
+      ],
+      "jawaban": "update",
+      "penjelasan": "update menggabungkan."
+    },
+    {
+      "jenis": "study",
+      "judul": "setdefault",
+      "isi": "Hanya menambah bila belum ada.",
+      "kode": [
+        "d = {\"a\": 1}",
+        "d.setdefault(\"a\", 9)",
+        "print(d)"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi satu baris yang menambahkan pasangan kunci \"k\" dengan nilai 1 ke dictionary d.",
+      "potongan": [
+        "d",
+        "[",
+        "\"k\"",
+        "]",
+        "=",
+        "1",
+        "("
+      ],
+      "jawaban": [
+        "d",
+        "[",
+        "\"k\"",
+        "]",
+        "=",
+        "1"
+      ],
+      "penjelasan": "Pakai [ ]."
+    },
+    {
+      "jenis": "code",
+      "soal": "Papan skor masih kosong. Tambahkan pasangan dengan kunci dari nama dan nilai dari skor ke papan, lalu tampilkan papan.",
+      "tujuan": "Contoh: jika nama = \"Ani\" dan skor = 90, output yang diharapkan adalah {'Ani': 90}.",
+      "data": [
+        "papan = {}",
+        "nama = \"Ani\"",
+        "skor = 90"
+      ],
+      "awal": [
+        "print(papan)"
+      ],
+      "kode_solusi": [
+        "papan[nama] = skor",
+        "print(papan)"
+      ],
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "{'Ani': 90}"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "nama": "B",
+            "skor": 1
+          },
+          "keluaran": [
+            "{'B': 1}"
+          ]
+        }
+      ],
+      "penjelasan": "Lihat contoh pada slide."
+    }
+  ],
+  "id": "0904_menambah-pasangan"
+}

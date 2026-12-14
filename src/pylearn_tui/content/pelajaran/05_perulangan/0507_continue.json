@@ -1,0 +1,64 @@
+{
+  "jenis": "studio",
+  "judul": "Lewati Putaran",
+  "paragraf_belajar": [
+    "continue melompat ke putaran berikutnya."
+  ],
+  "poin": [
+    "Baris setelahnya dilewati."
+  ],
+  "teks_misi": "Tampilkan bilangan dari 1 sampai n, satu per baris, tetapi lewati bilangan yang merupakan kelipatan 3. Gunakan continue.",
+  "kode_contoh": [
+    "for i in range(5):",
+    "    if i == 2:",
+    "        continue",
+    "    print(i)"
+  ],
+  "catatan_misi": "Contoh: jika n = 5, output yang diharapkan adalah 1, 2, 4, 5 pada empat baris.",
+  "data": [
+    "n = 5"
+  ],
+  "awal": [
+    "# Lewati kelipatan 3",
+    ""
+  ],
+  "teks_petunjuk": "if i % 3 == 0: continue",
+  "kode_solusi": [
+    "for i in range(1, n + 1):",
+    "    if i % 3 == 0:",
+    "        continue",
+    "    print(i)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "1",
+        "2",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "n": 7
+      },
+      "keluaran": [
+        "1",
+        "2",
+        "4",
+        "5",
+        "7"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "continue"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0507_continue"
+}

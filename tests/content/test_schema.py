@@ -2,29 +2,45 @@ import pytest
 from pydantic import ValidationError
 
 from pylearn_tui.content import loader
-from pylearn_tui.core.models import Arrange, Choice
+from pylearn_tui.core.models import Susun, PilihanGanda
 
 
 def test_curriculum() -> None:
-    units = loader.load_curriculum()
-    assert len(units) == 7
-    assert all(len(u.lessons) == 10 and u.lessons[-1].is_exam for u in units)
+    """Ada 10 unit; tiap unit berisi 10 pelajaran dan yang terakhir adalah ujian."""
+    daftar_unit = loader.muat_kurikulum()
+    assert len(daftar_unit) == 10
+    for unit in daftar_unit:
+        assert len(unit.daftar_pelajaran) == 10
+        assert unit.daftar_pelajaran[-1].is_ujian
 
 
-@pytest.mark.parametrize("path", sorted((loader.ROOT / "lessons").glob("*.json")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", sorted((loader.AKAR / "pelajaran").rglob("*.json")), ids=lambda p: p.stem)
 def test_lesson(path) -> None:
-    assert loader.load_lesson(path.stem).id == path.stem
+    """Setiap file lesson harus lolos validasi."""
+    assert loader.muat_pelajaran(path.stem).id == path.stem
 
 
-@pytest.mark.parametrize("path", sorted((loader.ROOT / "materi").glob("*.json")), ids=lambda p: p.stem)
+@pytest.mark.parametrize("path", sorted((loader.AKAR / "materi").rglob("*.json")), ids=lambda p: p.stem)
 def test_materi(path) -> None:
-    assert loader.load_materi(path.stem).id == path.stem
+    """Setiap file materi harus lolos validasi."""
+    assert loader.muat_materi(path.stem).id == path.stem
 
 
 def test_tolak_data_salah() -> None:
+    """Data yang tidak masuk akal harus ditolak."""
     with pytest.raises(ValidationError):
-        Choice(kind="choice", prompt="?", options=["a"], answer="b")
+        PilihanGanda(jenis="choice", soal="?", opsi=["a"], jawaban="b")
     with pytest.raises(ValidationError):
-        Arrange(kind="arrange", prompt="?", tokens=["a"], answer=["a", "a"])
+        Susun(jenis="arrange", soal="?", potongan=["a"], jawaban=["a", "a"])
     with pytest.raises(ValidationError):
-        Choice(kind="choice", prompt="?", options=["a"], answer="a", code="bukan daftar")
+        PilihanGanda(jenis="choice", soal="?", opsi=["a"], jawaban="a", kode="bukan daftar")
+
+
+def test_nama_folder_dan_file() -> None:
+    """Folder unit NN_nama dan file NNMM_nama, urut sesuai config.json."""
+    for nomor, unit in enumerate(loader.muat_kurikulum(), 1):
+        for urutan, rujukan in enumerate(unit.daftar_pelajaran, 1):
+            assert rujukan.id.startswith(f"{nomor:02d}{urutan:02d}_")
+            for folder in ("pelajaran", "materi"):
+                induk = loader.daftar_berkas(folder)[rujukan.id].parent.name
+                assert induk.startswith(f"{nomor:02d}_")

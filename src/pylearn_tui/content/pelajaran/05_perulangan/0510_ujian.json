@@ -1,0 +1,125 @@
+{
+  "jenis": "exam",
+  "id_unit": "u5",
+  "judul": "Ujian Unit 5",
+  "judul_modul": "Unit 5 (Perulangan)",
+  "detik": 240,
+  "daftar_kuis": [
+    {
+      "jenis": "choice",
+      "soal": "Apa angka terakhir yang dihasilkan oleh range(5)?",
+      "opsi": [
+        "4",
+        "5",
+        "0"
+      ],
+      "jawaban": "4"
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan perintah yang menghentikan perulangan.",
+      "kode": [
+        "while True:",
+        "    ___"
+      ],
+      "opsi": [
+        "break",
+        "continue"
+      ],
+      "jawaban": "break"
+    },
+    {
+      "jenis": "choice",
+      "soal": "Perintah apa yang dipakai untuk melewati satu putaran dan langsung lanjut ke putaran berikutnya?",
+      "opsi": [
+        "continue",
+        "break",
+        "stop"
+      ],
+      "jawaban": "continue"
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi baris pembuka perulangan while yang berjalan selama x lebih dari 0.",
+      "potongan": [
+        "while",
+        "x",
+        ">",
+        "0",
+        ":",
+        "for"
+      ],
+      "jawaban": [
+        "while",
+        "x",
+        ">",
+        "0",
+        ":"
+      ]
+    }
+  ],
+  "judul_kasus": "Jumlah Genap",
+  "skenario_kasus": "Sebuah program menghitung jumlah bilangan genap. Jumlahkan semua bilangan genap dari 1 sampai n ke dalam variabel total, lalu tampilkan total.",
+  "data": [
+    "n = 10"
+  ],
+  "awal": [
+    "total = 0",
+    ""
+  ],
+  "kode_solusi": [
+    "total = 0",
+    "for i in range(1, n + 1):",
+    "    if i % 2 == 0:",
+    "        total += i",
+    "print(total)"
+  ],
+  "daftar_objektif": [
+    {
+      "label": "Total benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "ekspresi": "total",
+          "harapan": 30
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "n": 5
+          },
+          "ekspresi": "total",
+          "harapan": 6
+        }
+      ]
+    },
+    {
+      "label": "Output dan loop",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "30"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "n": 7
+          },
+          "keluaran": [
+            "12"
+          ]
+        },
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "for",
+            "while"
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "0510_ujian"
+}

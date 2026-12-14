@@ -1,0 +1,113 @@
+{
+  "jenis": "classic",
+  "daftar_slide": [
+    {
+      "jenis": "study",
+      "judul": "Apa itu fungsi?",
+      "isi": "Blok kode bernama yang bisa dipakai ulang.",
+      "kode": [
+        "def sapa():",
+        "    print(\"Hai\")",
+        "sapa()"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "study",
+      "judul": "Tanpa mengulang",
+      "isi": "Cukup panggil lagi.",
+      "kode": [
+        "def garis():",
+        "    print(\"---\")",
+        "garis()",
+        "garis()"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "choice",
+      "soal": "Kata kunci apa yang dipakai di Python untuk membuat sebuah fungsi?",
+      "opsi": [
+        "def",
+        "fun",
+        "function"
+      ],
+      "jawaban": "def",
+      "penjelasan": "Python memakai def."
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan kata kunci untuk mendefinisikan fungsi bernama halo.",
+      "kode": [
+        "___ halo():",
+        "    print(\"x\")"
+      ],
+      "opsi": [
+        "def",
+        "for",
+        "if",
+        "fn"
+      ],
+      "jawaban": "def",
+      "penjelasan": "def mendefinisikan."
+    },
+    {
+      "jenis": "study",
+      "judul": "Belum jalan",
+      "isi": "Definisi saja tidak menjalankan isi.",
+      "kode": [
+        "def f():",
+        "    print(1)",
+        "print(2)"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi baris pembuka fungsi bernama f yang tidak memiliki parameter.",
+      "potongan": [
+        "def",
+        "f",
+        "(",
+        ")",
+        ":",
+        "="
+      ],
+      "jawaban": [
+        "def",
+        "f",
+        "(",
+        ")",
+        ":"
+      ],
+      "penjelasan": "Akhiri titik dua."
+    },
+    {
+      "jenis": "code",
+      "soal": "Lengkapi fungsi salam(nama) agar mengembalikan teks Halo diikuti nama (dipisah satu spasi).",
+      "tujuan": "Contoh: salam(\"Ani\") menghasilkan 'Halo Ani'.",
+      "awal": [
+        "def salam(nama):",
+        "    pass"
+      ],
+      "kode_solusi": [
+        "def salam(nama):",
+        "    return \"Halo \" + nama"
+      ],
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "ekspresi": "salam(\"Ani\")",
+          "harapan": "Halo Ani"
+        },
+        {
+          "jenis": "testcase",
+          "ekspresi": "salam(\"Edo\")",
+          "harapan": "Halo Edo"
+        }
+      ],
+      "penjelasan": "Gunakan return."
+    }
+  ],
+  "id": "1001_pengantar-fungsi"
+}

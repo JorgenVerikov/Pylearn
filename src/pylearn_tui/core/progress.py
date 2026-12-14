@@ -1,17 +1,26 @@
-"""Selesai / saat ini / terkunci."""
-from collections.abc import Collection
-
+"""Menentukan status tiap pelajaran: selesai, saat ini, atau terkunci."""
 from pylearn_tui.core.models import Unit
 
 
-def statuses(units: list[Unit], completed: Collection[str]) -> dict[str, str]:
-    result: dict[str, str] = {}
-    current_found = False
-    for unit in units:
-        for lesson in unit.lessons:
-            if lesson.id in completed:
-                result[lesson.id] = "done"
+def hitung_status(daftar_unit: list[Unit], completed: list[str]) -> dict[str, str]:
+    """Mengembalikan dict {id_pelajaran: status}.
+
+    Aturannya:
+    - pelajaran yang ada di daftar `completed` berstatus "done"
+    - pelajaran pertama yang belum selesai berstatus "current"
+    - semua pelajaran setelahnya berstatus "locked"
+    """
+    hasil = {}
+    sudah_ketemu = False  # sudah ketemu pelajaran "current" atau belum
+
+    for unit in daftar_unit:
+        for pelajaran in unit.daftar_pelajaran:
+            if pelajaran.id in completed:
+                hasil[pelajaran.id] = "done"
+            elif sudah_ketemu:
+                hasil[pelajaran.id] = "locked"
             else:
-                result[lesson.id] = "locked" if current_found else "current"
-                current_found = True
-    return result
+                hasil[pelajaran.id] = "current"
+                sudah_ketemu = True
+
+    return hasil

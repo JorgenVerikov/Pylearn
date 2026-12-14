@@ -1,0 +1,55 @@
+{
+  "jenis": "studio",
+  "judul": "Ringkasan",
+  "paragraf_belajar": [
+    "keys() dan values() mengambil kunci atau nilai."
+  ],
+  "poin": [
+    "list(jual.keys()), sum(jual.values())"
+  ],
+  "teks_misi": "Dictionary jual berisi jumlah penjualan tiap produk. Pada baris pertama, tampilkan daftar nama produk (kunci) dalam bentuk list. Pada baris kedua, tampilkan total seluruh penjualan.",
+  "kode_contoh": [
+    "print(list({\"a\": 1}.keys()))"
+  ],
+  "catatan_misi": "Contoh: jika jual = {\"teh\": 4, \"kopi\": 6}, output yang diharapkan adalah ['teh', 'kopi'] lalu 10.",
+  "data": [
+    "jual = {\"teh\": 4, \"kopi\": 6}"
+  ],
+  "awal": [
+    "# keys dan values"
+  ],
+  "teks_petunjuk": "list(jual.keys()), sum(jual.values())",
+  "kode_solusi": [
+    "print(list(jual.keys()))",
+    "print(sum(jual.values()))"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "['teh', 'kopi']",
+        "10"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "jual": {
+          "x": 1
+        }
+      },
+      "keluaran": [
+        "['x']",
+        "1"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:.values"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0907_method-dictionary"
+}

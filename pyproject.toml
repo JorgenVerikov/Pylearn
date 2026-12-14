@@ -6,13 +6,16 @@ build-backend = "hatchling.build"
 name = "pylearn-tui"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["textual==8.2.8", "pydantic>=2", "platformdirs>=4"]
+dependencies = ["textual[syntax]==8.2.8", "pydantic>=2", "platformdirs>=4"]
 
 [project.scripts]
 pylearn = "pylearn_tui.__main__:main"
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-asyncio", "textual-dev"]
+dev = ["pytest", "pytest-asyncio", "pytest-xdist", "textual-dev"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pylearn_tui"]

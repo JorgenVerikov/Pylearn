@@ -1,0 +1,57 @@
+{
+  "jenis": "studio",
+  "judul": "Statistik",
+  "paragraf_belajar": [
+    "sum, max, dan len meringkas list angka."
+  ],
+  "poin": [
+    "sum(data) / len(data)"
+  ],
+  "teks_misi": "Variabel data berisi list nilai siswa. Tampilkan nilai tertinggi pada baris pertama, lalu nilai rata-rata (jumlah dibagi banyaknya) pada baris kedua.",
+  "kode_contoh": [
+    "a = [2, 4]",
+    "print(sum(a))"
+  ],
+  "catatan_misi": "Contoh: jika data = [60, 90, 75], output yang diharapkan adalah 90 lalu 75.0.",
+  "data": [
+    "data = [60, 90, 75]"
+  ],
+  "awal": [
+    "# max, lalu rata-rata"
+  ],
+  "teks_petunjuk": "sum(data) / len(data)",
+  "kode_solusi": [
+    "print(max(data))",
+    "print(sum(data) / len(data))"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "90",
+        "75.0"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "data": [
+          2,
+          4
+        ]
+      },
+      "keluaran": [
+        "4",
+        "3.0"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:max"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0708_fungsi-list"
+}

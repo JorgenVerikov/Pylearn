@@ -1,0 +1,46 @@
+{
+  "jenis": "studio",
+  "judul": "Kontak",
+  "paragraf_belajar": [
+    "Nilai dictionary bisa berupa dictionary."
+  ],
+  "poin": [
+    "data[siapa][\"kota\"]"
+  ],
+  "teks_misi": "Dictionary data menyimpan informasi tiap orang, dan setiap orang punya dictionary berisi kota. Tampilkan kota milik orang yang namanya ada di variabel siapa.",
+  "kode_contoh": [
+    "d = {\"a\": {\"b\": 1}}",
+    "print(d[\"a\"][\"b\"])"
+  ],
+  "catatan_misi": "Contoh: jika siapa = \"ani\", output yang diharapkan adalah Banjar.",
+  "data": [
+    "data = {\"ani\": {\"kota\": \"Banjar\"}, \"edo\": {\"kota\": \"Solo\"}}",
+    "siapa = \"ani\""
+  ],
+  "awal": [
+    "# Dua kunci"
+  ],
+  "teks_petunjuk": "data[siapa][\"kota\"]",
+  "kode_solusi": [
+    "print(data[siapa][\"kota\"])"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "Banjar"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "siapa": "edo"
+      },
+      "keluaran": [
+        "Solo"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0909_dictionary-bersarang"
+}

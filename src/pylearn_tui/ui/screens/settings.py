@@ -1,40 +1,72 @@
-"""Nama, tema, aksen, reset progres."""
-from textual.containers import Horizontal, VerticalScroll
-from textual.widgets import Input
+"""Tab Pengaturan: nama, tema, warna aksen, dan reset progres."""
+from textual.app import ComposeResult
+from textual.color import Color
+from textual.containers import Grid, Horizontal, Vertical, VerticalScroll
+from textual.widgets import Button, Input, Label
 
-from pylearn_tui.services.store import ACCENTS
-from pylearn_tui.ui.screens.lesson import button, text
+from pylearn_tui.services.store import AKSEN
+from pylearn_tui.ui.icons import ikon
+from pylearn_tui.ui.theme import WHITE
 
-LABELS = dict(zip(ACCENTS, "Merah Oranye Kuning Hijau Toska Biru Nila Ungu".split() + ["Merah Muda", "Mawar"]))
+
+def buat_kotak_warna(color, terpilih):
+    """Membuat tombol kotak warna aksen. `picked` = True kalau warna ini sedang dipakai."""
+    if terpilih:
+        tombol = Button(ikon("check", WHITE), classes="swatch -picked")
+    else:
+        tombol = Button("", classes="swatch")
+
+    tombol.accent = color
+    tombol.styles.background = color
+
+    # Efek timbul seperti tombol Gelap / Terang: tepi atas terang, tepi bawah gelap
+    base = Color.parse(color)
+    light = base.lighten(0.2)
+    dark = base.darken(0.25)
+
+    if terpilih:
+        # Yang dipilih tampak "tertekan": efek timbulnya dibalik
+        tombol.styles.border_top = ("tall", dark)
+        tombol.styles.border_bottom = ("tall", light)
+    else:
+        tombol.styles.border_top = ("tall", light)
+        tombol.styles.border_bottom = ("tall", dark)
+    return tombol
 
 
-class SettingsView(VerticalScroll):
-    confirming = False
+class TampilanPengaturan(VerticalScroll):
+    """Isi tab Pengaturan."""
 
-    def compose(self):
-        user = self.app.user
-        yield text("Nama (Enter untuk simpan)", "h")
-        yield Input(user.name, placeholder="Nama panggilanmu", max_length=24)
-        yield text("Tema", "h")
-        yield button("Gelap / Terang", "mode")
-        yield text("Aksen", "h")
-        yield Horizontal(*(button(label, "accent", key) for key, label in LABELS.items()), classes="tokens")
-        yield text("Progres", "h")
-        yield button("Reset semua progres", "wipe", variant="error")
+    def compose(self) -> ComposeResult:
+        pengaturan = self.app.pengaturan
 
-    def on_input_submitted(self, event: Input.Submitted):
-        self.app.user.name = event.value.strip()
-        self.app.save()
-        self.notify("Tersimpan")
+        with Vertical(classes="mcol"):
+            # Kartu nama
+            with Vertical(classes="card"):
+                yield Label("Nama", classes="card-title")
+                with Horizontal(classes="two"):
+                    yield Input(pengaturan.name, id="name-in")
+                    yield Button("SIMPAN", id="name-save", disabled=True)
 
-    def on_button_pressed(self, event):
-        b = event.button
-        if b.has_class("mode"):
-            self.app.action_toggle_mode()
-        elif b.has_class("accent"):
-            self.app.set_accent(b.value)
-        elif self.confirming:
-            self.app.reset()
-        else:
-            self.confirming = True
-            b.label = "Tekan lagi untuk menghapus"
+            # Kartu tema
+            with Vertical(classes="card"):
+                yield Label("Tema", classes="card-title")
+                with Horizontal(classes="two"):
+                    if pengaturan.dark:
+                        yield Button("Gelap", id="th-dark", variant="primary")
+                        yield Button("Terang", id="th-light", variant="default")
+                    else:
+                        yield Button("Gelap", id="th-dark", variant="default")
+                        yield Button("Terang", id="th-light", variant="primary")
+
+            # Kartu warna aksen
+            with Vertical(classes="card"):
+                yield Label("Aksen", classes="card-title")
+                with Grid(id="swatches"):
+                    for color in AKSEN.values():
+                        yield buat_kotak_warna(color, color == pengaturan.accent)
+
+            # Kartu reset
+            with Vertical(classes="card"):
+                yield Label("Progres", classes="card-title")
+                yield Button("RESET PROGRES", id="reset", variant="error")

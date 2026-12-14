@@ -1,0 +1,53 @@
+{
+  "jenis": "studio",
+  "judul": "Klub",
+  "paragraf_belajar": [
+    "& irisan, | gabungan, - selisih."
+  ],
+  "poin": [
+    "set(a) & set(b) dan set(a) - set(b)"
+  ],
+  "teks_misi": "Dua klub memiliki daftar anggota a dan b. Pada baris pertama, tampilkan anggota yang ikut kedua klub. Pada baris kedua, tampilkan anggota yang hanya ikut klub a. Keduanya dalam bentuk list yang terurut.",
+  "kode_contoh": [
+    "print(sorted({1, 2} | {3}))"
+  ],
+  "catatan_misi": "Contoh: jika a = [1, 2, 3] dan b = [2, 3, 4], output yang diharapkan adalah [2, 3] lalu [1].",
+  "data": [
+    "a = [1, 2, 3]",
+    "b = [2, 3, 4]"
+  ],
+  "awal": [
+    "# & dan -"
+  ],
+  "teks_petunjuk": "set(a) & set(b) dan set(a) - set(b)",
+  "kode_solusi": [
+    "print(sorted(set(a) & set(b)))",
+    "print(sorted(set(a) - set(b)))"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "[2, 3]",
+        "[1]"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "a": [
+          1
+        ],
+        "b": [
+          2
+        ]
+      },
+      "keluaran": [
+        "[]",
+        "[1]"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0808_operasi-himpunan"
+}

@@ -1,0 +1,53 @@
+{
+  "jenis": "studio",
+  "judul": "Identitas",
+  "paragraf_belajar": [
+    "is memeriksa apakah dua nama menunjuk ke objek yang sama. Pemakaian paling umum: x is None untuk mengecek nilai kosong. Jangan memakai == untuk None."
+  ],
+  "poin": [
+    "x is None memeriksa kosong.",
+    "x is not None kebalikannya.",
+    "is berbeda dengan ==."
+  ],
+  "teks_misi": "Variabel x belum diisi nilai apa pun (None). Tampilkan hasil pemeriksaan apakah x bernilai None dengan operator is.",
+  "kode_contoh": [
+    "print(None is None)"
+  ],
+  "catatan_misi": "Output yang diharapkan: True",
+  "data": [
+    "x = None"
+  ],
+  "awal": [
+    "# Cetak x is None",
+    ""
+  ],
+  "teks_petunjuk": "print(x is None).",
+  "kode_solusi": [
+    "print(x is None)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "True"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "x": 5
+      },
+      "keluaran": [
+        "False"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:print"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0308_identitas"
+}

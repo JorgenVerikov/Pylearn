@@ -1,0 +1,74 @@
+{
+  "jenis": "studio",
+  "judul": "Validasi Input",
+  "paragraf_belajar": [
+    "while bisa meminta ulang sampai masukan benar."
+  ],
+  "poin": [
+    "Baca input di dalam loop."
+  ],
+  "teks_misi": "Sebuah program meminta pengguna mengetik bilangan yang lebih dari 0. Baca bilangan (sebagai bilangan bulat) dan ulangi pembacaan selama bilangan itu 0 atau kurang. Setelah bilangan valid, tampilkan bilangan tersebut.",
+  "kode_contoh": [
+    "p = \"\"",
+    "while p != \"ya\":",
+    "    p = input()",
+    "print(\"ok\")"
+  ],
+  "catatan_misi": "Contoh: jika pengguna mengetik -1, 0, lalu 7, output yang diharapkan adalah 7.",
+  "masukan": [
+    "-1",
+    "0",
+    "7"
+  ],
+  "awal": [
+    "# Minta ulang",
+    ""
+  ],
+  "teks_petunjuk": "while angka <= 0: baca lagi",
+  "kode_solusi": [
+    "angka = int(input())",
+    "while angka <= 0:",
+    "    angka = int(input())",
+    "print(angka)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "-1",
+        "0",
+        "7"
+      ],
+      "keluaran": [
+        "7"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "3"
+      ],
+      "keluaran": [
+        "3"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "-5",
+        "9"
+      ],
+      "keluaran": [
+        "9"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "while"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0509_validasi-input"
+}

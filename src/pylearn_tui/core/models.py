@@ -1,198 +1,265 @@
-"""Model konten. Tanpa Textual."""
+"""Model data konten (pelajaran, soal, materi, kurikulum).
+
+Semua kelas di sini memakai pydantic supaya isi file JSON otomatis diperiksa.
+File ini tidak bergantung pada Textual.
+"""
 from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
 
-def _join(value: Any) -> str:
-    if isinstance(value, list) and all(isinstance(line, str) for line in value):
+def _gabung(value: Any) -> str:
+    """Mengubah kode berbentuk daftar baris di JSON menjadi satu teks."""
+    if isinstance(value, list) and all(isinstance(baris, str) for baris in value):
         return "\n".join(value)
     raise ValueError("kode harus ditulis sebagai daftar baris")
 
 
-Code = Annotated[str, BeforeValidator(_join)]
+# Tipe "Code": di JSON ditulis sebagai daftar baris, di Python menjadi satu string
+Kode = Annotated[str, BeforeValidator(_gabung)]
 
 
-class Model(BaseModel):
+class ModelDasar(BaseModel):
+    """Kelas dasar: menolak field asing dan datanya tidak bisa diubah."""
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-class Study(Model):
-    kind: Literal["study"]
-    title: str
-    body: str
-    code: Code
-    tip: str | None = None
-    runnable: bool = False
+class SlideMateri(ModelDasar):
+    """Slide materi (hanya dibaca, tidak ada soal)."""
+    jenis: Literal["study"]
+    judul: str
+    isi: str
+    kode: Kode
+    tips: str | None = None
+    bisa_dijalankan: bool = False
 
 
-class Choice(Model):
-    kind: Literal["choice"]
-    prompt: str
-    options: list[str]
-    answer: str
-    code: Code | None = None
-    why: str | None = None
+class PilihanGanda(ModelDasar):
+    """Soal pilihan ganda."""
+    jenis: Literal["choice"]
+    soal: str
+    opsi: list[str]
+    jawaban: str
+    kode: Kode | None = None
+    penjelasan: str | None = None
 
     @model_validator(mode="after")
-    def _answer_listed(self) -> "Choice":
-        if self.answer not in self.options:
-            raise ValueError("answer tidak ada di options")
+    def _jawaban_ada(self) -> "PilihanGanda":
+        """Jawaban harus salah satu dari pilihan."""
+        if self.jawaban not in self.opsi:
+            raise ValueError("jawaban tidak ada di opsi")
         return self
 
 
-class Cloze(Choice):
-    kind: Literal["cloze"]  # type: ignore[assignment]
-    code: Code
+class IsianKosong(PilihanGanda):
+    """Soal isi bagian kosong (___) pada kode."""
+    jenis: Literal["cloze"]  # type: ignore[assignment]
+    kode: Kode
 
     @model_validator(mode="after")
-    def _has_blank(self) -> "Cloze":
-        if "___" not in self.code:
+    def _ada_kosong(self) -> "IsianKosong":
+        """Kode harus punya bagian kosong ___."""
+        if "___" not in self.kode:
             raise ValueError("cloze tanpa ___")
         return self
 
 
-class Arrange(Model):
-    kind: Literal["arrange"]
-    prompt: str
-    tokens: list[str]
-    answer: list[str]
-    why: str | None = None
+class Susun(ModelDasar):
+    """Soal menyusun potongan kode sesuai urutan."""
+    jenis: Literal["arrange"]
+    soal: str
+    potongan: list[str]
+    jawaban: list[str]
+    penjelasan: str | None = None
 
     @model_validator(mode="after")
-    def _tokens_cover_answer(self) -> "Arrange":
-        if any(self.answer.count(t) > self.tokens.count(t) for t in self.answer):
-            raise ValueError("tokens tidak cukup untuk answer")
+    def _token_cukup(self) -> "Susun":
+        """Potongan yang tersedia harus cukup untuk menyusun jawaban."""
+        if any(self.jawaban.count(t) > self.potongan.count(t) for t in self.jawaban):
+            raise ValueError("potongan tidak cukup untuk jawaban")
         return self
 
 
-class CodeSlide(Model):
-    kind: Literal["code"]
-    prompt: str
-    goal: str
-    starter: Code
-    expected_out: Code
-    why: str
+class Testcase(ModelDasar):
+    """Satu testcase untuk soal coding.
+
+    - `variabel`  : nilai awal variabel diganti sebelum kode dijalankan (opsional)
+    - `ekspresi`  : dievaluasi setelah kode jalan, misal "grade(75)" atau "total" (opsional)
+    - `harapan`   : nilai yang harus dihasilkan `ekspresi` (tipenya juga harus sama)
+    - `keluaran`  : teks yang harus dicetak. Kalau ada `ekspresi`, hanya yang dicetak
+                    saat ekspresi itu dievaluasi; kalau tidak, output seluruh program
+    - `tersembunyi`: isi testcase tidak diperlihatkan ke pelajar
+    """
+    jenis: Literal["testcase"]
+    nama: str | None = None
+    variabel: dict[str, Any] = {}
+    masukan: list[str] = []
+    ekspresi: str | None = None
+    harapan: Any = None
+    keluaran: Kode | None = None
+    tanpa_urutan: bool = False
+    tersembunyi: bool = False
+    pesan: str | None = None
+
+    @model_validator(mode="after")
+    def _ada_yang_diperiksa(self) -> "Testcase":
+        """Harus ada `harapan` (bersama `ekspresi`) atau `keluaran`."""
+        ada_harapan = "harapan" in self.model_fields_set
+        if ada_harapan and self.ekspresi is None:
+            raise ValueError("harapan butuh ekspresi")
+        if not ada_harapan and self.keluaran is None:
+            raise ValueError("testcase tidak memeriksa apa pun")
+        return self
 
 
-Slide = Annotated[Study | Choice | Cloze | Arrange | CodeSlide, Field(discriminator="kind")]
-Question = Annotated[Choice | Cloze | Arrange, Field(discriminator="kind")]
+class Sintaks(ModelDasar):
+    """Cek struktur kode (komentar dan isi teks tidak dihitung).
+
+    Isi `salah_satu`: "for", "while", "if", "break", "continue", "and", "or", "not",
+    "==", "+=", "fstring", "slice", "index_negatif", "call:nama" atau "call:.metode".
+    """
+    jenis: Literal["sintaks"]
+    salah_satu: list[str] = Field(min_length=1)
+    dilarang: bool = False
+    pesan: str | None = None
 
 
-class Stdout(Model):
-    type: Literal["stdout"]
-    equals: Code
-    msg: str | None = None
+class Gabungan(ModelDasar):
+    """Gabungan cek: "semua" harus lolos, atau cukup "salah_satu". Boleh bersarang."""
+    jenis: Literal["semua", "salah_satu"]
+    daftar: list["Cek"] = Field(min_length=1)
+    pesan: str | None = None
 
 
-class Global(Model):
-    type: Literal["global"]
-    name: str
-    equals: Any
-    unordered: bool = False
-    msg: str | None = None
+# Semua jenis pengecekan yang tersedia
+Cek = Annotated[Testcase | Sintaks | Gabungan, Field(discriminator="jenis")]
+Gabungan.model_rebuild()
 
 
-class CodeContains(Model):
-    type: Literal["code_contains"]
-    any: list[str] = Field(min_length=1)
-    msg: str | None = None
+class SlideKode(ModelDasar):
+    """Soal menulis kode sendiri."""
+    jenis: Literal["code"]
+    soal: str
+    tujuan: str
+    data: Kode = ""  # dijalankan sebelum kode pelajar, tidak bisa diedit
+    masukan: list[str] = []  # isi input() palsu saat kode dijalankan
+    awal: Kode
+    kode_solusi: Kode
+    daftar_cek: list[Cek] = Field(min_length=1)
+    penjelasan: str
 
 
-class RunWith(Model):
-    type: Literal["run_with"]
-    vars: dict[str, Any]
-    stdout: Code
-    msg: str | None = None
+# Jenis slide yang boleh muncul di pelajaran klasik (dibedakan lewat field "kind")
+Slide = Annotated[SlideMateri | PilihanGanda | IsianKosong | Susun | SlideKode, Field(discriminator="jenis")]
+# Jenis soal yang boleh muncul di kuis ujian
+Soal = Annotated[PilihanGanda | IsianKosong | Susun, Field(discriminator="jenis")]
 
 
-class Call(Model):
-    type: Literal["call"]
-    expr: str
-    last_line: str
-    msg: str | None = None
+# ---- Pelajaran ----
 
 
-Check = Annotated[Stdout | Global | CodeContains | RunWith | Call, Field(discriminator="type")]
-
-
-class ClassicLesson(Model):
-    kind: Literal["classic"]
+class PelajaranKlasik(ModelDasar):
+    """Pelajaran klasik: kumpulan slide."""
+    jenis: Literal["classic"]
     id: str
-    slides: list[Slide] = Field(min_length=1)
+    daftar_slide: list[Slide] = Field(min_length=1)
 
 
-class StudioLesson(Model):
-    kind: Literal["studio"]
+class PelajaranStudio(ModelDasar):
+    """Pelajaran studio: penjelasan, misi, dan editor kode."""
+    jenis: Literal["studio"]
     id: str
-    title: str
-    learn_paras: list[str]
-    bullets: list[str] = []
-    mission_text: str
-    example_code: Code
-    mission_note: str
-    starter: Code
-    hint_text: str
-    solution_code: Code
-    checks: list[Check] = Field(min_length=1)
-    success_msg: str
+    judul: str
+    paragraf_belajar: list[str]
+    poin: list[str] = []
+    teks_misi: str
+    kode_contoh: Kode
+    catatan_misi: str
+    data: Kode = ""
+    masukan: list[str] = []  # isi input() palsu saat kode dijalankan
+    awal: Kode
+    teks_petunjuk: str
+    kode_solusi: Kode
+    daftar_cek: list[Cek] = Field(min_length=1)
+    pesan_sukses: str
 
 
-class Objective(Model):
+class Objektif(ModelDasar):
+    """Satu objektif pada studi kasus ujian."""
     label: str
-    checks: list[Check] = Field(min_length=1)
+    daftar_cek: list[Cek] = Field(min_length=1)
 
 
-class ExamSpec(Model):
-    kind: Literal["exam"]
+class SpekUjian(ModelDasar):
+    """Ujian akhir unit: beberapa kuis + satu studi kasus."""
+    jenis: Literal["exam"]
     id: str
-    unit_id: str
-    title: str
-    module_title: str
-    target_module: str | None = None
-    seconds: int = Field(gt=0)
-    quizzes: list[Question] = Field(min_length=1)
-    case_title: str
-    case_scenario: str
-    starter: Code
-    solution_code: Code
-    objectives: list[Objective] = Field(min_length=1)
+    id_unit: str
+    judul: str
+    judul_modul: str
+    modul_tujuan: str | None = None
+    detik: int = Field(gt=0)
+    daftar_kuis: list[Soal] = Field(min_length=1)
+    judul_kasus: str
+    skenario_kasus: str
+    data: Kode = ""  # dijalankan sebelum kode pelajar, tidak bisa diedit
+    masukan: list[str] = []  # isi input() palsu saat kode dijalankan
+    awal: Kode
+    kode_solusi: Kode
+    daftar_objektif: list[Objektif] = Field(min_length=1)
 
 
-Lesson = Annotated[ClassicLesson | StudioLesson | ExamSpec, Field(discriminator="kind")]
+# Semua jenis pelajaran
+Pelajaran = Annotated[PelajaranKlasik | PelajaranStudio | SpekUjian, Field(discriminator="jenis")]
 
 
-class RefItem(Model):
+# ---- Materi bacaan ----
+
+
+class ItemRujukan(ModelDasar):
+    """Satu baris referensi (label, contoh, penjelasan)."""
     label: str
-    example: str
-    desc: str
+    contoh: str
+    deskripsi: str
 
 
-class Section(Model):
-    title: str
-    body: str
-    items: list[RefItem] = []
-    code: Code | None = None
-    pitfall: str | None = None
+class Bagian(ModelDasar):
+    """Satu bagian dalam materi."""
+    judul: str
+    isi: str
+    butir: list[ItemRujukan] = []
+    kode: Kode | None = None
+    jebakan: str | None = None
 
 
-class TopicMateri(Model):
+class MateriTopik(ModelDasar):
+    """Materi lengkap untuk satu pelajaran."""
     id: str
-    synopsis: str
-    tags: list[str]
-    sections: list[Section] = Field(min_length=1)
-    playground: Code
+    ringkasan: str
+    tag: list[str]
+    daftar_bagian: list[Bagian] = Field(min_length=1)
+    area_coba: Kode
 
 
-class LessonRef(Model):
+# ---- Kurikulum ----
+
+
+class RujukanPelajaran(ModelDasar):
+    """Data ringkas satu pelajaran di daftar kurikulum."""
     id: str
-    title: str
-    is_exam: bool = False
+    judul: str
+    is_ujian: bool = False
 
 
-class Unit(Model):
+class Unit(ModelDasar):
+    """Satu unit berisi beberapa pelajaran."""
     id: str
-    title: str
-    hue: str
-    shade: str
-    lessons: list[LessonRef]
+    judul: str
+    warna: str
+    nuansa: str
+    daftar_pelajaran: list[RujukanPelajaran]
+
+
+# Petunjuk terbuka setelah 3 kali salah, solusi setelah 6 kali salah
+PETUNJUK_DI = 3
+SOLUSI_DI = 6

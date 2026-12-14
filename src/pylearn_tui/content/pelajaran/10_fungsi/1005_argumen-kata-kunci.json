@@ -1,0 +1,40 @@
+{
+  "jenis": "studio",
+  "judul": "Kartu",
+  "paragraf_belajar": [
+    "Argumen bisa dikirim dengan nama parameter."
+  ],
+  "poin": [
+    "gabungkan dengan \" - \""
+  ],
+  "teks_misi": "Sebuah program membuat kartu nama. Buat fungsi kartu(nama, kota) yang mengembalikan teks dengan format \"nama - kota\".",
+  "kode_contoh": [
+    "def f(a, b):",
+    "    return a - b",
+    "print(f(b=1, a=5))"
+  ],
+  "catatan_misi": "Contoh: kartu(kota=\"Solo\", nama=\"Ani\") menghasilkan 'Ani - Solo'.",
+  "awal": [
+    "def kartu(nama, kota):",
+    "    pass"
+  ],
+  "teks_petunjuk": "gabungkan dengan \" - \"",
+  "kode_solusi": [
+    "def kartu(nama, kota):",
+    "    return nama + \" - \" + kota"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "ekspresi": "kartu(kota=\"Solo\", nama=\"Ani\")",
+      "harapan": "Ani - Solo"
+    },
+    {
+      "jenis": "testcase",
+      "ekspresi": "kartu(\"B\", \"C\")",
+      "harapan": "B - C"
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "1005_argumen-kata-kunci"
+}

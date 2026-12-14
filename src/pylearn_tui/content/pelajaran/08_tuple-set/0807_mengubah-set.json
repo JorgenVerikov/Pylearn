@@ -1,0 +1,58 @@
+{
+  "jenis": "studio",
+  "judul": "Koleksi Stiker",
+  "paragraf_belajar": [
+    "add menambah, discard menghapus tanpa error."
+  ],
+  "poin": [
+    "stiker.add(baru) lalu stiker.discard(lama)"
+  ],
+  "teks_misi": "Seorang kolektor mengelola set stiker. Tambahkan stiker baru ke set stiker, buang stiker lama, lalu tampilkan isi set dalam bentuk list yang terurut.",
+  "kode_contoh": [
+    "s = {1}",
+    "s.add(2)",
+    "print(sorted(s))"
+  ],
+  "catatan_misi": "Contoh: jika stiker = {\"a\", \"b\"}, baru = \"c\", dan lama = \"a\", output yang diharapkan adalah ['b', 'c'].",
+  "data": [
+    "stiker = {\"a\", \"b\"}",
+    "baru = \"c\"",
+    "lama = \"a\""
+  ],
+  "awal": [
+    "# add dan discard",
+    "print(sorted(stiker))"
+  ],
+  "teks_petunjuk": "stiker.add(baru) lalu stiker.discard(lama)",
+  "kode_solusi": [
+    "stiker.add(baru)",
+    "stiker.discard(lama)",
+    "print(sorted(stiker))"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "['b', 'c']"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "baru": "z",
+        "lama": "q"
+      },
+      "keluaran": [
+        "['a', 'b', 'z']"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:.add"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0807_mengubah-set"
+}

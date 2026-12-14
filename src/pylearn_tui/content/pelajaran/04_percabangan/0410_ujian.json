@@ -1,0 +1,157 @@
+{
+  "jenis": "exam",
+  "id_unit": "u4",
+  "judul": "Ujian Unit 4",
+  "judul_modul": "Unit 4 (Percabangan)",
+  "detik": 210,
+  "daftar_kuis": [
+    {
+      "jenis": "choice",
+      "soal": "Kata kunci apa yang dipakai untuk menambah pilihan di antara if dan else?",
+      "opsi": [
+        "elif",
+        "elseif",
+        "then",
+        "case"
+      ],
+      "jawaban": "elif"
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan kata kunci untuk pilihan yang dijalankan jika kondisi if tidak terpenuhi.",
+      "kode": [
+        "x = 1",
+        "if x > 5:",
+        "    print(\"A\")",
+        "___:",
+        "    print(\"B\")"
+      ],
+      "opsi": [
+        "else",
+        "elif",
+        "if",
+        "while"
+      ],
+      "jawaban": "else"
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi satu baris if yang memeriksa apakah x sama dengan 1.",
+      "potongan": [
+        "if",
+        "x",
+        "==",
+        "1",
+        ":",
+        "="
+      ],
+      "jawaban": [
+        "if",
+        "x",
+        "==",
+        "1",
+        ":"
+      ]
+    },
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "kode": [
+        "x = 4",
+        "if x > 5:",
+        "    print(\"A\")",
+        "elif x > 2:",
+        "    print(\"B\")",
+        "else:",
+        "    print(\"C\")"
+      ],
+      "opsi": [
+        "B",
+        "A",
+        "C",
+        "Tidak ada"
+      ],
+      "jawaban": "B"
+    }
+  ],
+  "judul_kasus": "Status Kelulusan",
+  "skenario_kasus": "Seorang siswa dinyatakan lulus jika nilainya minimal 60 dan kehadirannya minimal 75. Jika salah satu syarat tidak terpenuhi, siswa dinyatakan tidak lulus. Tampilkan Lulus atau Tidak lulus sesuai kondisi tersebut.",
+  "data": [
+    "nilai = 78",
+    "hadir = 90"
+  ],
+  "awal": [
+    "# Tulis programmu di bawah ini",
+    ""
+  ],
+  "kode_solusi": [
+    "if nilai >= 60 and hadir >= 75:",
+    "    print(\"Lulus\")",
+    "else:",
+    "    print(\"Tidak lulus\")"
+  ],
+  "daftar_objektif": [
+    {
+      "label": "Hasil benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "Lulus"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "nilai": 50
+          },
+          "keluaran": [
+            "Tidak lulus"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "hadir": 70
+          },
+          "keluaran": [
+            "Tidak lulus"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "nilai": 60,
+            "hadir": 75
+          },
+          "keluaran": [
+            "Lulus"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Memakai if",
+      "daftar_cek": [
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "if"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Memakai and",
+      "daftar_cek": [
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "and"
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "0410_ujian"
+}

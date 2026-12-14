@@ -1,0 +1,40 @@
+{
+  "jenis": "studio",
+  "judul": "Genap",
+  "paragraf_belajar": [
+    "return mengirim hasil keluar fungsi."
+  ],
+  "poin": [
+    "x % 2 == 0"
+  ],
+  "teks_misi": "Buat fungsi genap(x) yang mengembalikan True jika x adalah bilangan genap, dan False jika bukan.",
+  "kode_contoh": [
+    "def f(x):",
+    "    return x > 0",
+    "print(f(2))"
+  ],
+  "catatan_misi": "Contoh: genap(4) menghasilkan True.",
+  "awal": [
+    "def genap(x):",
+    "    pass"
+  ],
+  "teks_petunjuk": "x % 2 == 0",
+  "kode_solusi": [
+    "def genap(x):",
+    "    return x % 2 == 0"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "ekspresi": "genap(4)",
+      "harapan": true
+    },
+    {
+      "jenis": "testcase",
+      "ekspresi": "genap(5)",
+      "harapan": false
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "1006_return"
+}

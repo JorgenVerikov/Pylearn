@@ -1,0 +1,582 @@
+[
+  {
+    "id": "u1",
+    "judul": "Pengenalan dan Variabel",
+    "warna": "#1b8fcd",
+    "nuansa": "#1570a0",
+    "daftar_pelajaran": [
+      {
+        "id": "0101_program-pertama",
+        "judul": "Program Pertama",
+        "is_ujian": false
+      },
+      {
+        "id": "0102_membuat-variabel",
+        "judul": "Membuat Variabel",
+        "is_ujian": false
+      },
+      {
+        "id": "0103_aturan-penamaan",
+        "judul": "Aturan Penamaan",
+        "is_ujian": false
+      },
+      {
+        "id": "0104_membaca-input",
+        "judul": "Membaca Input",
+        "is_ujian": false
+      },
+      {
+        "id": "0105_kartu-profil",
+        "judul": "Misi: Kartu Profil",
+        "is_ujian": false
+      },
+      {
+        "id": "0106_total-belanja",
+        "judul": "Misi: Total Belanja",
+        "is_ujian": false
+      },
+      {
+        "id": "0107_skor-game",
+        "judul": "Misi: Skor Game",
+        "is_ujian": false
+      },
+      {
+        "id": "0108_tukar-isi",
+        "judul": "Misi: Tukar Isi",
+        "is_ujian": false
+      },
+      {
+        "id": "0109_perbaiki-error",
+        "judul": "Misi: Perbaiki Error",
+        "is_ujian": false
+      },
+      {
+        "id": "0110_ujian",
+        "judul": "Ujian Unit 1",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u2",
+    "judul": "Tipe Data dan Konversi",
+    "warna": "#14a38b",
+    "nuansa": "#107f6c",
+    "daftar_pelajaran": [
+      {
+        "id": "0201_angka",
+        "judul": "Angka: int dan float",
+        "is_ujian": false
+      },
+      {
+        "id": "0202_teks-dan-boolean",
+        "judul": "Teks dan Boolean",
+        "is_ujian": false
+      },
+      {
+        "id": "0203_memeriksa-tipe",
+        "judul": "Memeriksa Tipe",
+        "is_ujian": false
+      },
+      {
+        "id": "0204_konversi-tipe",
+        "judul": "Konversi Tipe",
+        "is_ujian": false
+      },
+      {
+        "id": "0205_hitung-umur",
+        "judul": "Misi: Hitung Umur",
+        "is_ujian": false
+      },
+      {
+        "id": "0206_kalkulator-belanja",
+        "judul": "Misi: Kalkulator Belanja",
+        "is_ujian": false
+      },
+      {
+        "id": "0207_menyusun-struk",
+        "judul": "Misi: Menyusun Struk",
+        "is_ujian": false
+      },
+      {
+        "id": "0208_cek-data",
+        "judul": "Misi: Cek Data",
+        "is_ujian": false
+      },
+      {
+        "id": "0209_perbaiki-konversi",
+        "judul": "Misi: Perbaiki Konversi",
+        "is_ujian": false
+      },
+      {
+        "id": "0210_ujian",
+        "judul": "Ujian Unit 2",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u3",
+    "judul": "Operator",
+    "warna": "#8f4fc4",
+    "nuansa": "#703e99",
+    "daftar_pelajaran": [
+      {
+        "id": "0301_pengantar-operator",
+        "judul": "Pengantar Operator",
+        "is_ujian": false
+      },
+      {
+        "id": "0302_aritmetika",
+        "judul": "Aritmetika",
+        "is_ujian": false
+      },
+      {
+        "id": "0303_penugasan",
+        "judul": "Penugasan",
+        "is_ujian": false
+      },
+      {
+        "id": "0304_perbandingan",
+        "judul": "Perbandingan",
+        "is_ujian": false
+      },
+      {
+        "id": "0305_logika-and-dan-or",
+        "judul": "Logika AND dan OR",
+        "is_ujian": false
+      },
+      {
+        "id": "0306_logika-not",
+        "judul": "Logika NOT",
+        "is_ujian": false
+      },
+      {
+        "id": "0307_keanggotaan",
+        "judul": "Keanggotaan",
+        "is_ujian": false
+      },
+      {
+        "id": "0308_identitas",
+        "judul": "Identitas",
+        "is_ujian": false
+      },
+      {
+        "id": "0309_urutan-operator",
+        "judul": "Urutan Operator",
+        "is_ujian": false
+      },
+      {
+        "id": "0310_ujian",
+        "judul": "Ujian Unit 3",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u4",
+    "judul": "Percabangan",
+    "warna": "#d9641e",
+    "nuansa": "#a94e17",
+    "daftar_pelajaran": [
+      {
+        "id": "0401_pengantar-percabangan",
+        "judul": "Pengantar Percabangan",
+        "is_ujian": false
+      },
+      {
+        "id": "0402_memahami-kondisi-boolean",
+        "judul": "Memahami Kondisi Boolean",
+        "is_ujian": false
+      },
+      {
+        "id": "0403_if",
+        "judul": "if",
+        "is_ujian": false
+      },
+      {
+        "id": "0404_else",
+        "judul": "else",
+        "is_ujian": false
+      },
+      {
+        "id": "0405_elif",
+        "judul": "elif",
+        "is_ujian": false
+      },
+      {
+        "id": "0406_percabangan-bersarang",
+        "judul": "Percabangan Bersarang",
+        "is_ujian": false
+      },
+      {
+        "id": "0407_banyak-kondisi",
+        "judul": "Banyak Kondisi",
+        "is_ujian": false
+      },
+      {
+        "id": "0408_ekspresi-kondisional",
+        "judul": "Ekspresi Kondisional",
+        "is_ujian": false
+      },
+      {
+        "id": "0409_match-case",
+        "judul": "Match-Case",
+        "is_ujian": false
+      },
+      {
+        "id": "0410_ujian",
+        "judul": "Ujian Unit 4",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u5",
+    "judul": "Perulangan",
+    "warna": "#c43a6b",
+    "nuansa": "#992d53",
+    "daftar_pelajaran": [
+      {
+        "id": "0501_perulangan-for",
+        "judul": "Perulangan for",
+        "is_ujian": false
+      },
+      {
+        "id": "0502_range",
+        "judul": "Fungsi range",
+        "is_ujian": false
+      },
+      {
+        "id": "0503_while",
+        "judul": "Perulangan while",
+        "is_ujian": false
+      },
+      {
+        "id": "0504_akumulasi",
+        "judul": "Akumulasi",
+        "is_ujian": false
+      },
+      {
+        "id": "0505_tabel-perkalian",
+        "judul": "Misi: Tabel Perkalian",
+        "is_ujian": false
+      },
+      {
+        "id": "0506_break",
+        "judul": "Misi: break",
+        "is_ujian": false
+      },
+      {
+        "id": "0507_continue",
+        "judul": "Misi: continue",
+        "is_ujian": false
+      },
+      {
+        "id": "0508_loop-bersarang",
+        "judul": "Misi: Loop Bersarang",
+        "is_ujian": false
+      },
+      {
+        "id": "0509_validasi-input",
+        "judul": "Misi: Validasi Input",
+        "is_ujian": false
+      },
+      {
+        "id": "0510_ujian",
+        "judul": "Ujian Unit 5",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u6",
+    "judul": "String",
+    "warna": "#2f7d4f",
+    "nuansa": "#25623e",
+    "daftar_pelajaran": [
+      {
+        "id": "0601_memahami-string",
+        "judul": "Memahami String",
+        "is_ujian": false
+      },
+      {
+        "id": "0602_indexing",
+        "judul": "Indexing",
+        "is_ujian": false
+      },
+      {
+        "id": "0603_slicing",
+        "judul": "Slicing",
+        "is_ujian": false
+      },
+      {
+        "id": "0604_penyambungan-dan-pengulangan",
+        "judul": "Penyambungan dan Pengulangan",
+        "is_ujian": false
+      },
+      {
+        "id": "0605_metode-huruf",
+        "judul": "Metode Huruf",
+        "is_ujian": false
+      },
+      {
+        "id": "0606_metode-pencarian",
+        "judul": "Metode Pencarian",
+        "is_ujian": false
+      },
+      {
+        "id": "0607_metode-modifikasi",
+        "judul": "Metode Modifikasi",
+        "is_ujian": false
+      },
+      {
+        "id": "0608_split-dan-join",
+        "judul": "Split dan Join",
+        "is_ujian": false
+      },
+      {
+        "id": "0609_f-string-dan-format",
+        "judul": "F-String dan Format",
+        "is_ujian": false
+      },
+      {
+        "id": "0610_ujian",
+        "judul": "Ujian Unit 6",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u7",
+    "judul": "List",
+    "warna": "#5566c9",
+    "nuansa": "#42509d",
+    "daftar_pelajaran": [
+      {
+        "id": "0701_pengantar-list",
+        "judul": "Pengantar List",
+        "is_ujian": false
+      },
+      {
+        "id": "0702_membuat-list",
+        "judul": "Membuat List",
+        "is_ujian": false
+      },
+      {
+        "id": "0703_indeks-list",
+        "judul": "Indeks List",
+        "is_ujian": false
+      },
+      {
+        "id": "0704_slicing-list",
+        "judul": "Slicing List",
+        "is_ujian": false
+      },
+      {
+        "id": "0705_menambah-item",
+        "judul": "Misi: Menambah Item",
+        "is_ujian": false
+      },
+      {
+        "id": "0706_menghapus-item",
+        "judul": "Misi: Menghapus Item",
+        "is_ujian": false
+      },
+      {
+        "id": "0707_mengubah-item",
+        "judul": "Misi: Mengubah Item",
+        "is_ujian": false
+      },
+      {
+        "id": "0708_fungsi-list",
+        "judul": "Misi: Statistik List",
+        "is_ujian": false
+      },
+      {
+        "id": "0709_list-comprehension",
+        "judul": "Misi: List Comprehension",
+        "is_ujian": false
+      },
+      {
+        "id": "0710_ujian",
+        "judul": "Ujian Unit 7",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u8",
+    "judul": "Tuple dan Set",
+    "warna": "#8a6d1d",
+    "nuansa": "#6b5416",
+    "daftar_pelajaran": [
+      {
+        "id": "0801_pengantar-tuple-set",
+        "judul": "Pengantar Tuple dan Set",
+        "is_ujian": false
+      },
+      {
+        "id": "0802_membuat-tuple",
+        "judul": "Membuat Tuple",
+        "is_ujian": false
+      },
+      {
+        "id": "0803_akses-tuple",
+        "judul": "Akses Tuple",
+        "is_ujian": false
+      },
+      {
+        "id": "0804_immutable",
+        "judul": "Tuple Tidak Bisa Diubah",
+        "is_ujian": false
+      },
+      {
+        "id": "0805_unpacking",
+        "judul": "Misi: Unpacking",
+        "is_ujian": false
+      },
+      {
+        "id": "0806_membuat-set",
+        "judul": "Misi: Membuang Duplikat",
+        "is_ujian": false
+      },
+      {
+        "id": "0807_mengubah-set",
+        "judul": "Misi: Mengubah Set",
+        "is_ujian": false
+      },
+      {
+        "id": "0808_operasi-himpunan",
+        "judul": "Misi: Operasi Himpunan",
+        "is_ujian": false
+      },
+      {
+        "id": "0809_keanggotaan-set",
+        "judul": "Misi: Daftar Hitam",
+        "is_ujian": false
+      },
+      {
+        "id": "0810_ujian",
+        "judul": "Ujian Unit 8",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u9",
+    "judul": "Dictionary",
+    "warna": "#b0473c",
+    "nuansa": "#89372f",
+    "daftar_pelajaran": [
+      {
+        "id": "0901_pengantar-dictionary",
+        "judul": "Pengantar Dictionary",
+        "is_ujian": false
+      },
+      {
+        "id": "0902_membuat-dictionary",
+        "judul": "Membuat Dictionary",
+        "is_ujian": false
+      },
+      {
+        "id": "0903_akses-dan-get",
+        "judul": "Akses dan get",
+        "is_ujian": false
+      },
+      {
+        "id": "0904_menambah-pasangan",
+        "judul": "Menambah Pasangan",
+        "is_ujian": false
+      },
+      {
+        "id": "0905_mengubah-nilai",
+        "judul": "Misi: Isi Stok",
+        "is_ujian": false
+      },
+      {
+        "id": "0906_menghapus-pasangan",
+        "judul": "Misi: Keluarkan Data",
+        "is_ujian": false
+      },
+      {
+        "id": "0907_method-dictionary",
+        "judul": "Misi: Ringkas Penjualan",
+        "is_ujian": false
+      },
+      {
+        "id": "0908_loop-dictionary",
+        "judul": "Misi: Loop items",
+        "is_ujian": false
+      },
+      {
+        "id": "0909_dictionary-bersarang",
+        "judul": "Misi: Data Bersarang",
+        "is_ujian": false
+      },
+      {
+        "id": "0910_ujian",
+        "judul": "Ujian Unit 9",
+        "is_ujian": true
+      }
+    ]
+  },
+  {
+    "id": "u10",
+    "judul": "Fungsi",
+    "warna": "#3d7580",
+    "nuansa": "#305b64",
+    "daftar_pelajaran": [
+      {
+        "id": "1001_pengantar-fungsi",
+        "judul": "Pengantar Fungsi",
+        "is_ujian": false
+      },
+      {
+        "id": "1002_mendefinisikan",
+        "judul": "Mendefinisikan Fungsi",
+        "is_ujian": false
+      },
+      {
+        "id": "1003_memanggil",
+        "judul": "Memanggil Fungsi",
+        "is_ujian": false
+      },
+      {
+        "id": "1004_parameter",
+        "judul": "Parameter dan Argumen",
+        "is_ujian": false
+      },
+      {
+        "id": "1005_argumen-kata-kunci",
+        "judul": "Misi: Argumen",
+        "is_ujian": false
+      },
+      {
+        "id": "1006_return",
+        "judul": "Misi: return",
+        "is_ujian": false
+      },
+      {
+        "id": "1007_parameter-default",
+        "judul": "Misi: Nilai Default",
+        "is_ujian": false
+      },
+      {
+        "id": "1008_scope",
+        "judul": "Misi: Scope",
+        "is_ujian": false
+      },
+      {
+        "id": "1009_desain-fungsi",
+        "judul": "Misi: Desain Fungsi",
+        "is_ujian": false
+      },
+      {
+        "id": "1010_ujian",
+        "judul": "Ujian Unit 10",
+        "is_ujian": true
+      }
+    ]
+  }
+]

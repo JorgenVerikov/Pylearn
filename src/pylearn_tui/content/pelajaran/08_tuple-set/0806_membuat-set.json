@@ -1,0 +1,53 @@
+{
+  "jenis": "studio",
+  "judul": "Tamu Unik",
+  "paragraf_belajar": [
+    "set() membuang duplikat, sorted() mengurutkan."
+  ],
+  "poin": [
+    "sorted(set(tamu))"
+  ],
+  "teks_misi": "Daftar tamu mencatat beberapa nama lebih dari sekali. Tampilkan nama-nama unik dari tamu dalam bentuk list yang terurut abjad. Gunakan set dan sorted.",
+  "kode_contoh": [
+    "print(sorted({3, 1, 3}))"
+  ],
+  "catatan_misi": "Contoh: jika tamu = [\"Budi\", \"Ani\", \"Budi\"], output yang diharapkan adalah ['Ani', 'Budi'].",
+  "data": [
+    "tamu = [\"Budi\", \"Ani\", \"Budi\"]"
+  ],
+  "awal": [
+    "# set lalu sorted"
+  ],
+  "teks_petunjuk": "sorted(set(tamu))",
+  "kode_solusi": [
+    "print(sorted(set(tamu)))"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "['Ani', 'Budi']"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "tamu": [
+          "C",
+          "C"
+        ]
+      },
+      "keluaran": [
+        "['C']"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:set"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0806_membuat-set"
+}

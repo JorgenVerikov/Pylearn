@@ -1,0 +1,145 @@
+{
+  "jenis": "exam",
+  "id_unit": "u6",
+  "judul": "Ujian Unit 6",
+  "judul_modul": "Unit 6 (String)",
+  "detik": 210,
+  "daftar_kuis": [
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai dari \"Python\"[-1]?",
+      "opsi": [
+        "n",
+        "P",
+        "o",
+        "Error"
+      ],
+      "jawaban": "n"
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan metode yang mengubah teks menjadi huruf besar semua, sehingga hasilnya HAI.",
+      "kode": [
+        "print(\"hai\".___())"
+      ],
+      "opsi": [
+        "upper",
+        "lower",
+        "title",
+        "strip"
+      ],
+      "jawaban": "upper"
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi satu pemanggilan metode yang memecah teks x berdasarkan tanda koma.",
+      "potongan": [
+        "x",
+        ".",
+        "split",
+        "(",
+        "\",\"",
+        ")",
+        "join"
+      ],
+      "jawaban": [
+        "x",
+        ".",
+        "split",
+        "(",
+        "\",\"",
+        ")"
+      ]
+    },
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai yang ditampilkan oleh kode berikut?",
+      "kode": [
+        "print(\"abcdef\"[1:4])"
+      ],
+      "opsi": [
+        "bcd",
+        "abcd",
+        "bcde",
+        "Error"
+      ],
+      "jawaban": "bcd"
+    }
+  ],
+  "judul_kasus": "Merapikan Email",
+  "skenario_kasus": "Seorang pengguna mengisi email dengan format berantakan. Buang spasi di awal dan akhir dengan strip(), ubah menjadi huruf kecil dengan lower(), simpan di variabel bersih, lalu tampilkan bersih.",
+  "data": [
+    "email = \"  Budi@Mail.com  \""
+  ],
+  "awal": [
+    "# Tulis programmu di bawah ini",
+    ""
+  ],
+  "kode_solusi": [
+    "bersih = email.strip().lower()",
+    "print(bersih)"
+  ],
+  "daftar_objektif": [
+    {
+      "label": "bersih benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "ekspresi": "bersih",
+          "harapan": "budi@mail.com"
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "email": " A@B.C "
+          },
+          "ekspresi": "bersih",
+          "harapan": "a@b.c"
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "email": "X@Y.ID"
+          },
+          "ekspresi": "bersih",
+          "harapan": "x@y.id"
+        }
+      ]
+    },
+    {
+      "label": "Memakai strip() dan lower()",
+      "daftar_cek": [
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "call:.strip"
+          ]
+        },
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "call:.lower"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Mencetak bersih",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "budi@mail.com"
+          ]
+        },
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "call:print"
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "0610_ujian"
+}

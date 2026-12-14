@@ -1,0 +1,50 @@
+{
+  "jenis": "studio",
+  "judul": "Perbaiki Nilai",
+  "paragraf_belajar": [
+    "Item list bisa diganti lewat indeksnya."
+  ],
+  "poin": [
+    "nilai[0] = nilai[0] + 5"
+  ],
+  "teks_misi": "Seorang siswa mendapat tambahan nilai. Tambahkan 5 ke item pertama list nilai, lalu tampilkan nilai.",
+  "kode_contoh": [
+    "a = [1, 2]",
+    "a[1] = 9",
+    "print(a)"
+  ],
+  "catatan_misi": "Output yang diharapkan: [75, 80]",
+  "data": [
+    "nilai = [70, 80]"
+  ],
+  "awal": [
+    "# Ubah indeks 0",
+    "print(nilai)"
+  ],
+  "teks_petunjuk": "nilai[0] = nilai[0] + 5",
+  "kode_solusi": [
+    "nilai[0] += 5",
+    "print(nilai)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "[75, 80]"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nilai": [
+          1
+        ]
+      },
+      "keluaran": [
+        "[6]"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0707_mengubah-item"
+}

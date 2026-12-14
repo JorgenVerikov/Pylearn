@@ -1,0 +1,89 @@
+{
+  "jenis": "studio",
+  "judul": "elif",
+  "paragraf_belajar": [
+    "elif menambah pilihan di antara if dan else. Python mengecek dari atas dan berhenti di kondisi pertama yang benar."
+  ],
+  "poin": [
+    "Urutan penting.",
+    "else paling akhir.",
+    "Hanya satu cabang yang dijalankan."
+  ],
+  "teks_misi": "Sebuah program menentukan predikat nilai. Tampilkan A jika nilai minimal 85, B jika nilai minimal 70, dan C jika selain itu. Gunakan if, elif, dan else.",
+  "kode_contoh": [
+    "x = 5",
+    "if x > 8:",
+    "    print(\"A\")",
+    "elif x > 3:",
+    "    print(\"B\")"
+  ],
+  "catatan_misi": "Output yang diharapkan: B",
+  "data": [
+    "nilai = 80"
+  ],
+  "awal": [
+    "# Tulis if, elif, else",
+    ""
+  ],
+  "teks_petunjuk": "Cek dari nilai tertinggi lebih dulu.",
+  "kode_solusi": [
+    "if nilai >= 85:",
+    "    print(\"A\")",
+    "elif nilai >= 70:",
+    "    print(\"B\")",
+    "else:",
+    "    print(\"C\")"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "B"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nilai": 90
+      },
+      "keluaran": [
+        "A"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nilai": 50
+      },
+      "keluaran": [
+        "C"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nilai": 85
+      },
+      "keluaran": [
+        "A"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nilai": 70
+      },
+      "keluaran": [
+        "B"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "if"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0405_elif"
+}

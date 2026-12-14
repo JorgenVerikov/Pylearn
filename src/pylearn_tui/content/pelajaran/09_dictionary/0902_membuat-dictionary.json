@@ -1,0 +1,122 @@
+{
+  "jenis": "classic",
+  "daftar_slide": [
+    {
+      "jenis": "study",
+      "judul": "Kurawal",
+      "isi": "Pasangan dipisah koma.",
+      "kode": [
+        "d = {\"a\": 1, \"b\": 2}",
+        "print(d)"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "study",
+      "judul": "dict()",
+      "isi": "Membuat dari argumen.",
+      "kode": [
+        "print(dict(x=1))"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "choice",
+      "soal": "Apa hasil dari dict(x=1)?",
+      "opsi": [
+        "{'x': 1}",
+        "{x: 1}",
+        "[1]"
+      ],
+      "jawaban": "{'x': 1}",
+      "penjelasan": "Kunci menjadi teks."
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan fungsi yang memasangkan isi dua list menjadi pasangan kunci dan nilai.",
+      "kode": [
+        "print(dict(___([\"a\"], [2])))"
+      ],
+      "opsi": [
+        "zip",
+        "len",
+        "set",
+        "sum"
+      ],
+      "jawaban": "zip",
+      "penjelasan": "zip memasangkan."
+    },
+    {
+      "jenis": "study",
+      "judul": "zip",
+      "isi": "Memasangkan dua list.",
+      "kode": [
+        "print(dict(zip([\"a\"], [1])))"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi dictionary kosong yang disimpan di variabel d.",
+      "potongan": [
+        "d",
+        "=",
+        "{",
+        "}",
+        "["
+      ],
+      "jawaban": [
+        "d",
+        "=",
+        "{",
+        "}"
+      ],
+      "penjelasan": "{} adalah dict."
+    },
+    {
+      "jenis": "code",
+      "soal": "Variabel kunci dan isi masing-masing berupa list. Buat dictionary dengan memasangkan keduanya, lalu tampilkan.",
+      "tujuan": "Contoh: jika kunci = [\"a\", \"b\"] dan isi = [1, 2], output yang diharapkan adalah {'a': 1, 'b': 2}.",
+      "data": [
+        "kunci = [\"a\", \"b\"]",
+        "isi = [1, 2]"
+      ],
+      "awal": [
+        "# zip"
+      ],
+      "kode_solusi": [
+        "print(dict(zip(kunci, isi)))"
+      ],
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "{'a': 1, 'b': 2}"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "kunci": [
+              "z"
+            ],
+            "isi": [
+              9
+            ]
+          },
+          "keluaran": [
+            "{'z': 9}"
+          ]
+        },
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "call:zip"
+          ]
+        }
+      ],
+      "penjelasan": "Lihat contoh pada slide."
+    }
+  ],
+  "id": "0902_membuat-dictionary"
+}

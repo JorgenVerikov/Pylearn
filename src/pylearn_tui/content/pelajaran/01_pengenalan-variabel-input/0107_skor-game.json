@@ -1,0 +1,65 @@
+{
+  "jenis": "studio",
+  "judul": "Skor Game",
+  "paragraf_belajar": [
+    "Variabel bisa diisi ulang memakai nilai lamanya: skor = skor + 10."
+  ],
+  "poin": [
+    "Sisi kanan dihitung dulu.",
+    "Nilai lama diganti."
+  ],
+  "teks_misi": "Seorang pemain mendapat bonus lalu terkena penalti. Tambahkan bonus ke skor, kurangi skor dengan penalti, lalu tampilkan skor akhir.",
+  "kode_contoh": [
+    "koin = 5",
+    "koin = koin + 1",
+    "print(koin)"
+  ],
+  "catatan_misi": "Output yang diharapkan: 115",
+  "data": [
+    "skor = 100",
+    "bonus = 25",
+    "penalti = 10"
+  ],
+  "awal": [
+    "# Perbarui skor",
+    "print(skor)"
+  ],
+  "teks_petunjuk": "Dua baris pembaruan sebelum print.",
+  "kode_solusi": [
+    "skor = skor + bonus",
+    "skor = skor - penalti",
+    "print(skor)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "115"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "skor": 5,
+        "bonus": 4,
+        "penalti": 2
+      },
+      "keluaran": [
+        "7"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "skor": 0,
+        "bonus": 1,
+        "penalti": 1
+      },
+      "keluaran": [
+        "0"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0107_skor-game"
+}

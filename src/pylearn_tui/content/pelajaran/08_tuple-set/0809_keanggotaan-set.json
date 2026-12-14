@@ -1,0 +1,54 @@
+{
+  "jenis": "studio",
+  "judul": "Cek Akses",
+  "paragraf_belajar": [
+    "in pada set memeriksa keanggotaan dengan cepat."
+  ],
+  "poin": [
+    "if nama in blokir"
+  ],
+  "teks_misi": "Sebuah sistem memeriksa akses masuk. Jika nama ada di dalam set blokir, tampilkan Ditolak. Jika tidak, tampilkan Masuk.",
+  "kode_contoh": [
+    "print(2 in {1, 2})"
+  ],
+  "catatan_misi": "Contoh: jika blokir = {\"x\", \"y\"} dan nama = \"x\", output yang diharapkan adalah Ditolak.",
+  "data": [
+    "blokir = {\"x\", \"y\"}",
+    "nama = \"x\""
+  ],
+  "awal": [
+    "# if dan in"
+  ],
+  "teks_petunjuk": "if nama in blokir",
+  "kode_solusi": [
+    "if nama in blokir:",
+    "    print(\"Ditolak\")",
+    "else:",
+    "    print(\"Masuk\")"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "Ditolak"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nama": "ani"
+      },
+      "keluaran": [
+        "Masuk"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "if"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0809_keanggotaan-set"
+}

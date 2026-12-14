@@ -1,0 +1,59 @@
+{
+  "jenis": "studio",
+  "judul": "Logika NOT",
+  "paragraf_belajar": [
+    "not membalik nilai bool: not True menjadi False, dan not False menjadi True."
+  ],
+  "poin": [
+    "not True = False.",
+    "not False = True.",
+    "Berguna menyatakan kebalikan kondisi."
+  ],
+  "teks_misi": "Variabel hujan menyatakan apakah sedang hujan. Tampilkan kebalikan nilai hujan dengan operator not.",
+  "kode_contoh": [
+    "print(not True)"
+  ],
+  "catatan_misi": "Output yang diharapkan: True",
+  "data": [
+    "hujan = False"
+  ],
+  "awal": [
+    "# Cetak kebalikan hujan",
+    ""
+  ],
+  "teks_petunjuk": "print(not hujan).",
+  "kode_solusi": [
+    "print(not hujan)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "True"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "hujan": true
+      },
+      "keluaran": [
+        "False"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:print"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "not"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0306_logika-not"
+}

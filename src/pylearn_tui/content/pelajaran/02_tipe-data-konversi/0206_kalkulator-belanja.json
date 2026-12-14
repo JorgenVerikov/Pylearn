@@ -1,0 +1,61 @@
+{
+  "jenis": "studio",
+  "judul": "Kalkulator Belanja",
+  "paragraf_belajar": [
+    "Harga bisa desimal, jumlah barang bulat."
+  ],
+  "poin": [
+    "float untuk harga.",
+    "int untuk jumlah."
+  ],
+  "teks_misi": "Sebuah kasir menghitung total belanja. Baca harga (bisa berupa bilangan desimal), lalu baca jumlah barang (bilangan bulat). Tampilkan total, yaitu harga dikali jumlah.",
+  "kode_contoh": [
+    "p = float(input())",
+    "print(p + 1)"
+  ],
+  "catatan_misi": "Contoh: jika harga 2500.5 dan jumlah 2, output yang diharapkan adalah 5001.0.",
+  "masukan": [
+    "2500.5",
+    "2"
+  ],
+  "awal": [
+    "# Baca dua nilai",
+    ""
+  ],
+  "teks_petunjuk": "float lalu int.",
+  "kode_solusi": [
+    "harga = float(input())",
+    "jumlah = int(input())",
+    "print(harga * jumlah)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "2500.5",
+        "2"
+      ],
+      "keluaran": [
+        "5001.0"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "10",
+        "3"
+      ],
+      "keluaran": [
+        "30.0"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:float"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0206_kalkulator-belanja"
+}

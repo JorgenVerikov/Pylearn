@@ -1,0 +1,120 @@
+{
+  "jenis": "exam",
+  "id_unit": "u9",
+  "judul": "Ujian Unit 9",
+  "judul_modul": "Unit 9 (Dictionary)",
+  "detik": 240,
+  "daftar_kuis": [
+    {
+      "jenis": "choice",
+      "soal": "Apa yang terjadi jika kunci yang tidak ada diakses dengan tanda []?",
+      "opsi": [
+        "KeyError",
+        "None",
+        "0"
+      ],
+      "jawaban": "KeyError"
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan metode yang mengakses kunci \"a\" secara aman.",
+      "kode": [
+        "d.___(\"a\")"
+      ],
+      "opsi": [
+        "get",
+        "add"
+      ],
+      "jawaban": "get"
+    },
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai dari len({\"a\": 1, \"a\": 2})? (Kunci yang sama ditulis dua kali.)",
+      "opsi": [
+        "1",
+        "2",
+        "0"
+      ],
+      "jawaban": "1"
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi ekspresi yang mengambil nilai dari kunci \"a\" pada dictionary d.",
+      "potongan": [
+        "d",
+        "[",
+        "\"a\"",
+        "]"
+      ],
+      "jawaban": [
+        "d",
+        "[",
+        "\"a\"",
+        "]"
+      ]
+    }
+  ],
+  "judul_kasus": "Hitung Suara",
+  "skenario_kasus": "Dalam pemilihan ketua kelas, setiap siswa menuliskan satu nama pada kertas suara (list suara). Hitung jumlah suara untuk tiap nama, simpan di dictionary hasil, lalu tampilkan hasil.",
+  "awal": [
+    "# Tulis programmu",
+    ""
+  ],
+  "kode_solusi": [
+    "hasil = {}",
+    "for s in suara:",
+    "    hasil[s] = hasil.get(s, 0) + 1",
+    "print(hasil)"
+  ],
+  "daftar_objektif": [
+    {
+      "label": "Hitungan benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "ekspresi": "hasil",
+          "harapan": {
+            "a": 2,
+            "b": 1
+          }
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "suara": [
+              "z"
+            ]
+          },
+          "ekspresi": "hasil",
+          "harapan": {
+            "z": 1
+          }
+        }
+      ]
+    },
+    {
+      "label": "Output benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "{'a': 2, 'b': 1}"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "suara": []
+          },
+          "keluaran": [
+            "{}"
+          ]
+        }
+      ]
+    }
+  ],
+  "data": [
+    "suara = [\"a\", \"b\", \"a\"]"
+  ],
+  "id": "0910_ujian"
+}

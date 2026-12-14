@@ -1,0 +1,55 @@
+{
+  "jenis": "studio",
+  "judul": "F-String dan Format",
+  "paragraf_belajar": [
+    "f-string menyisipkan variabel langsung di dalam teks: awali dengan f dan tulis variabel dalam kurung kurawal. Karakter \\n membuat baris baru."
+  ],
+  "poin": [
+    "f\"Halo {nama}\"",
+    ":.1f memberi satu angka desimal."
+  ],
+  "teks_misi": "Sebuah program menampilkan hasil ujian. Dengan f-string, tampilkan kalimat \"<nama> mendapat <nilai>\", dengan nilai ditulis memakai satu angka desimal.",
+  "kode_contoh": [
+    "x = 3",
+    "print(f\"Nilai {x}\")"
+  ],
+  "catatan_misi": "Contoh: jika nama Ani dan nilai 90, output yang diharapkan adalah Ani mendapat 90.0.",
+  "data": [
+    "nama = \"Ani\"",
+    "nilai = 90"
+  ],
+  "awal": [
+    "# Pakai f-string",
+    ""
+  ],
+  "teks_petunjuk": "f\"{nama} mendapat {nilai:.1f}\"",
+  "kode_solusi": [
+    "print(f\"{nama} mendapat {nilai:.1f}\")"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "Ani mendapat 90.0"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "nama": "Budi",
+        "nilai": 7.5
+      },
+      "keluaran": [
+        "Budi mendapat 7.5"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "fstring"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0609_f-string-dan-format"
+}

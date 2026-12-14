@@ -1,0 +1,56 @@
+{
+  "jenis": "studio",
+  "judul": "Hitung Umur",
+  "paragraf_belajar": [
+    "input() menghasilkan teks, jadi ubah dengan int() sebelum dihitung."
+  ],
+  "poin": [
+    "int(input()) membaca bilangan bulat."
+  ],
+  "teks_misi": "Sebuah program menghitung umur pengguna. Baca tahun lahir, lalu tampilkan umur pengguna pada tahun 2026.",
+  "kode_contoh": [
+    "n = int(input())",
+    "print(n * 2)"
+  ],
+  "catatan_misi": "Contoh: jika tahun lahir yang diketik 2008, output yang diharapkan adalah 18.",
+  "masukan": [
+    "2008"
+  ],
+  "awal": [
+    "# Hitung umur",
+    ""
+  ],
+  "teks_petunjuk": "umur = 2026 - tahun",
+  "kode_solusi": [
+    "tahun = int(input())",
+    "print(2026 - tahun)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "2008"
+      ],
+      "keluaran": [
+        "18"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "masukan": [
+        "2000"
+      ],
+      "keluaran": [
+        "26"
+      ]
+    },
+    {
+      "jenis": "sintaks",
+      "salah_satu": [
+        "call:int"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0205_hitung-umur"
+}

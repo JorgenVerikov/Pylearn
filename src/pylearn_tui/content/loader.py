@@ -1,24 +1,46 @@
-"""Baca dan validasi konten JSON."""
+"""Membaca dan memvalidasi file konten JSON.
+
+Struktur: config.json, pelajaran/<unit>/<id>.json, materi/<unit>/<id>.json.
+Nama file = id pelajaran, jadi file dicari lewat nama (rglob, di-cache).
+"""
+from functools import cache
 from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from pylearn_tui.core.models import Lesson, TopicMateri, Unit
+from pylearn_tui.core.models import Pelajaran, MateriTopik, Unit
 
-ROOT = Path(__file__).parent
+AKAR = Path(__file__).parent  # folder content/
 
 
-def _load(adapter: TypeAdapter, path: Path):
+def _muat(adapter: TypeAdapter, path: Path):
+    """Membaca file JSON lalu memeriksa bentuknya dengan pydantic."""
     return adapter.validate_json(path.read_text(encoding="utf-8"))
 
 
-def load_curriculum() -> list[Unit]:
-    return _load(TypeAdapter(list[Unit]), ROOT / "curriculum.json")
+@cache
+def daftar_berkas(folder: str) -> dict[str, Path]:
+    """Memetakan id (nama file tanpa .json) ke path, untuk semua file di folder (rekursif)."""
+    return {p.stem: p for p in sorted((AKAR / folder).rglob("*.json"))}
 
 
-def load_lesson(lesson_id: str) -> Lesson:
-    return _load(TypeAdapter(Lesson), ROOT / "lessons" / f"{lesson_id}.json")
+def _berkas(folder: str, id_pelajaran: str) -> Path:
+    try:
+        return daftar_berkas(folder)[id_pelajaran]
+    except KeyError:
+        raise FileNotFoundError(f"{folder}/{id_pelajaran}.json tidak ada") from None
 
 
-def load_materi(lesson_id: str) -> TopicMateri:
-    return _load(TypeAdapter(TopicMateri), ROOT / "materi" / f"{lesson_id}.json")
+def muat_kurikulum() -> list[Unit]:
+    """Memuat daftar unit beserta pelajarannya."""
+    return _muat(TypeAdapter(list[Unit]), AKAR / "config.json")
+
+
+def muat_pelajaran(id_pelajaran: str) -> Pelajaran:
+    """Memuat isi satu pelajaran (klasik, studio, atau ujian)."""
+    return _muat(TypeAdapter(Pelajaran), _berkas("pelajaran", id_pelajaran))
+
+
+def muat_materi(id_pelajaran: str) -> MateriTopik:
+    """Memuat bahan bacaan (materi) satu pelajaran."""
+    return _muat(TypeAdapter(MateriTopik), _berkas("materi", id_pelajaran))

@@ -1,0 +1,119 @@
+{
+  "jenis": "classic",
+  "daftar_slide": [
+    {
+      "jenis": "study",
+      "judul": "Kurung",
+      "isi": "Item dipisah koma.",
+      "kode": [
+        "t = (\"a\", \"b\")",
+        "print(t)"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "study",
+      "judul": "Satu item",
+      "isi": "Butuh koma di belakang.",
+      "kode": [
+        "t = (5,)",
+        "print(type(t))"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "choice",
+      "soal": "Manakah penulisan tuple yang berisi satu item saja, yaitu angka 5?",
+      "opsi": [
+        "(5,)",
+        "(5)",
+        "[5]"
+      ],
+      "jawaban": "(5,)",
+      "penjelasan": "Koma menandai tuple."
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan fungsi yang mengubah list menjadi tuple.",
+      "kode": [
+        "print(___([1]))"
+      ],
+      "opsi": [
+        "tuple",
+        "list",
+        "set",
+        "str"
+      ],
+      "jawaban": "tuple",
+      "penjelasan": "tuple() mengonversi."
+    },
+    {
+      "jenis": "study",
+      "judul": "tuple()",
+      "isi": "Mengubah list menjadi tuple.",
+      "kode": [
+        "print(tuple([1, 2]))"
+      ],
+      "bisa_dijalankan": true
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi tuple yang berisi satu item, yaitu angka 7.",
+      "potongan": [
+        "(",
+        "7",
+        ",",
+        ")",
+        "]"
+      ],
+      "jawaban": [
+        "(",
+        "7",
+        ",",
+        ")"
+      ],
+      "penjelasan": "Jangan lupa koma."
+    },
+    {
+      "jenis": "code",
+      "soal": "Variabel daftar berisi sebuah list. Ubah menjadi tuple, lalu tampilkan tuple tersebut.",
+      "tujuan": "Contoh: jika daftar = [1, 2], output yang diharapkan adalah (1, 2).",
+      "data": [
+        "daftar = [1, 2]"
+      ],
+      "awal": [
+        "# Konversi"
+      ],
+      "kode_solusi": [
+        "print(tuple(daftar))"
+      ],
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "(1, 2)"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "daftar": [
+              9
+            ]
+          },
+          "keluaran": [
+            "(9,)"
+          ]
+        },
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "call:tuple"
+          ]
+        }
+      ],
+      "penjelasan": "Lihat contoh pada slide."
+    }
+  ],
+  "id": "0802_membuat-tuple"
+}

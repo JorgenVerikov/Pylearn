@@ -1,0 +1,134 @@
+{
+  "jenis": "exam",
+  "id_unit": "u2",
+  "judul": "Ujian Unit 2",
+  "judul_modul": "Unit 2 (Tipe Data dan Konversi)",
+  "detik": 210,
+  "daftar_kuis": [
+    {
+      "jenis": "choice",
+      "soal": "Apa tipe data dari nilai \"7\" (angka 7 yang diapit tanda kutip)?",
+      "opsi": [
+        "str",
+        "int",
+        "float"
+      ],
+      "jawaban": "str"
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut agar ketikan pengguna diubah menjadi bilangan bulat.",
+      "kode": [
+        "n = ___(input())"
+      ],
+      "opsi": [
+        "int",
+        "str"
+      ],
+      "jawaban": "int"
+    },
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai yang ditampilkan oleh perintah print(int(4.8))?",
+      "opsi": [
+        "4",
+        "5",
+        "4.8"
+      ],
+      "jawaban": "4"
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi ekspresi yang menyambung teks dengan angka n yang sudah diubah menjadi teks.",
+      "potongan": [
+        "teks",
+        "+",
+        "str",
+        "(",
+        "n",
+        ")"
+      ],
+      "jawaban": [
+        "teks",
+        "+",
+        "str",
+        "(",
+        "n",
+        ")"
+      ]
+    }
+  ],
+  "judul_kasus": "Patungan",
+  "skenario_kasus": "Beberapa orang menanggung satu tagihan secara patungan. Baca total tagihan, lalu baca jumlah orang. Hitung bagian tiap orang, yaitu total dibagi jumlah orang, simpan di bagian, lalu tampilkan bagian.",
+  "masukan": [
+    "90000",
+    "3"
+  ],
+  "awal": [
+    "# Tulis programmu",
+    ""
+  ],
+  "kode_solusi": [
+    "total = int(input())",
+    "orang = int(input())",
+    "bagian = total / orang",
+    "print(bagian)"
+  ],
+  "daftar_objektif": [
+    {
+      "label": "Hitungan benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "masukan": [
+            "90000",
+            "3"
+          ],
+          "ekspresi": "bagian",
+          "harapan": 30000.0
+        },
+        {
+          "jenis": "testcase",
+          "masukan": [
+            "5",
+            "2"
+          ],
+          "ekspresi": "bagian",
+          "harapan": 2.5
+        }
+      ]
+    },
+    {
+      "label": "Output benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "masukan": [
+            "90000",
+            "3"
+          ],
+          "keluaran": [
+            "30000.0"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "masukan": [
+            "100",
+            "4"
+          ],
+          "keluaran": [
+            "25.0"
+          ]
+        },
+        {
+          "jenis": "sintaks",
+          "salah_satu": [
+            "call:int"
+          ]
+        }
+      ]
+    }
+  ],
+  "id": "0210_ujian"
+}

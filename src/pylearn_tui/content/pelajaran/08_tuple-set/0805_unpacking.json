@@ -1,0 +1,49 @@
+{
+  "jenis": "studio",
+  "judul": "Koordinat",
+  "paragraf_belajar": [
+    "Tuple bisa dipecah ke beberapa variabel."
+  ],
+  "poin": [
+    "x, y = titik"
+  ],
+  "teks_misi": "Variabel titik berisi koordinat berupa tuple dua angka. Pecah tuple tersebut menjadi variabel x dan y, lalu tampilkan jumlah x dan y.",
+  "kode_contoh": [
+    "a, b = (1, 2)",
+    "print(b)"
+  ],
+  "catatan_misi": "Contoh: jika titik = (3, 4), output yang diharapkan adalah 7.",
+  "data": [
+    "titik = (3, 4)"
+  ],
+  "awal": [
+    "# Unpacking"
+  ],
+  "teks_petunjuk": "x, y = titik",
+  "kode_solusi": [
+    "x, y = titik",
+    "print(x + y)"
+  ],
+  "daftar_cek": [
+    {
+      "jenis": "testcase",
+      "keluaran": [
+        "7"
+      ]
+    },
+    {
+      "jenis": "testcase",
+      "variabel": {
+        "titik": [
+          10,
+          5
+        ]
+      },
+      "keluaran": [
+        "15"
+      ]
+    }
+  ],
+  "pesan_sukses": "Lulus!",
+  "id": "0805_unpacking"
+}

@@ -1,0 +1,119 @@
+{
+  "jenis": "exam",
+  "id_unit": "u8",
+  "judul": "Ujian Unit 8",
+  "judul_modul": "Unit 8 (Tuple dan Set)",
+  "detik": 240,
+  "daftar_kuis": [
+    {
+      "jenis": "choice",
+      "soal": "Apa tipe data dari (1, 2)?",
+      "opsi": [
+        "tuple",
+        "list",
+        "set"
+      ],
+      "jawaban": "tuple"
+    },
+    {
+      "jenis": "cloze",
+      "soal": "Lengkapi kode berikut dengan metode yang menambahkan angka 1 ke set s.",
+      "kode": [
+        "s.___(1)"
+      ],
+      "opsi": [
+        "add",
+        "append"
+      ],
+      "jawaban": "add"
+    },
+    {
+      "jenis": "choice",
+      "soal": "Berapa nilai dari len({1, 1, 2})?",
+      "opsi": [
+        "2",
+        "3",
+        "1"
+      ],
+      "jawaban": "2"
+    },
+    {
+      "jenis": "arrange",
+      "soal": "Susun potongan berikut menjadi ekspresi yang mengambil irisan (anggota yang sama) dari set a dan set b.",
+      "potongan": [
+        "a",
+        "&",
+        "b"
+      ],
+      "jawaban": [
+        "a",
+        "&",
+        "b"
+      ]
+    }
+  ],
+  "judul_kasus": "Hadir",
+  "skenario_kasus": "Sebuah absen mencatat nama siswa, dan ada nama yang tercatat dua kali. Simpan nama-nama unik dari absen ke variabel unik (berupa set), lalu tampilkan banyaknya siswa yang hadir.",
+  "awal": [
+    "# Tulis programmu",
+    ""
+  ],
+  "kode_solusi": [
+    "unik = set(absen)",
+    "print(len(unik))"
+  ],
+  "daftar_objektif": [
+    {
+      "label": "Unik benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "ekspresi": "sorted(unik)",
+          "harapan": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "absen": [
+              "Z",
+              "Z"
+            ]
+          },
+          "ekspresi": "sorted(unik)",
+          "harapan": [
+            "Z"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Output benar",
+      "daftar_cek": [
+        {
+          "jenis": "testcase",
+          "keluaran": [
+            "2"
+          ]
+        },
+        {
+          "jenis": "testcase",
+          "variabel": {
+            "absen": [
+              "Q"
+            ]
+          },
+          "keluaran": [
+            "1"
+          ]
+        }
+      ]
+    }
+  ],
+  "data": [
+    "absen = [\"A\", \"B\", \"A\"]"
+  ],
+  "id": "0810_ujian"
+}
